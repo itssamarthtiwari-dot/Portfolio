@@ -16,6 +16,7 @@ The footer and command palette can share the current page through the native sha
 sheet, with a clipboard fallback for desktop browsers. Clipboard actions also fall
 back to a legacy copy path when the async clipboard API is unavailable.
 
+
 ## Requirements
 
 - Node.js **20.19+** (22 LTS recommended)
