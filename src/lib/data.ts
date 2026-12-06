@@ -109,10 +109,9 @@ export const PRINCIPLES = [
   'Think long term.',
 ];
 
-// Replace the email with the confirmed inbox before public launch.
-// Add the remaining profiles by uncommenting and filling in their URLs.
+// Contact email confirmed for the public portfolio.
 export const CONTACT = {
-  email: 'hello@samarthtiwari.com',
+  email: 'getsamarthtiwari@gmail.com',
   links: [
     // { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-handle' },
     { label: 'YouTube', href: 'https://www.youtube.com/@itssamarthtiwari' },
