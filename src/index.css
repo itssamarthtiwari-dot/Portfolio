@@ -462,3 +462,37 @@ img, canvas, video {
 .aurora-a, .aurora-b, .marquee-track, .orbit-slow {
   animation: none !important;
 }
+
+
+/* Titanium Minimal — graphite, slate, silver and white */
+:root {
+  color-scheme: light;
+  --apex-black: #08090B;
+  --apex-charcoal: #171A1F;
+  --apex-slate: #66717D;
+  --apex-silver: #AEB7C2;
+  --apex-silver-light: #DCE2E8;
+  --apex-white: #F8FAFC;
+}
+body { background: var(--apex-white); color: var(--apex-charcoal); }
+::selection { background: rgba(125,137,150,.24); color: var(--apex-black); }
+.text-gradient, .text-gradient-dark {
+  background-image: linear-gradient(112deg, #FFFFFF 4%, #C7CED6 52%, #7D8996 100%);
+}
+.eyebrow, .eyebrow-dark { color: #77828E; }
+.blue-grid, .dark-grid {
+  background-image: linear-gradient(rgba(105,116,128,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(105,116,128,.075) 1px, transparent 1px);
+}
+.glass {
+  background: linear-gradient(160deg, rgba(255,255,255,.86), rgba(226,231,236,.56));
+  border-color: rgba(40,48,58,.10);
+}
+.glass-dark {
+  background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
+  border-color: rgba(255,255,255,.14);
+}
+::-webkit-scrollbar-track { background: #F1F4F7; }
+::-webkit-scrollbar-thumb { background: #AEB7C2; border-color: #F1F4F7; }
+::-webkit-scrollbar-thumb:hover { background: #7D8996; }
+@supports (scrollbar-color: auto) { html { scrollbar-color: #AEB7C2 #F1F4F7; } }
