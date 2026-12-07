@@ -45,13 +45,10 @@ export default function Footer({ onOpenCommandPalette }: { onOpenCommandPalette:
               <BrandMark tileClassName="h-12 w-12 rounded-[0.95rem]" />
               <span className="flex flex-col leading-none">
                 <span className="font-display text-[17px] font-semibold tracking-[0.005em] text-white">
-                  Samarth{' '}
-                  <span className="text-gradient-dark font-serif text-[1.18em] font-normal italic tracking-[-0.01em]">
-                    Tiwari
-                  </span>
+                  samarthtiwari.com
                 </span>
                 <span className="mt-1.5 flex items-center gap-1.5 text-[8.5px] font-medium uppercase tracking-[0.26em] text-white/50">
-                  AI <span aria-hidden className="text-teal-300/80">·</span> Builder
+                  
                 </span>
               </span>
             </div>
