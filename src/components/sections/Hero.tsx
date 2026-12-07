@@ -1,14 +1,12 @@
-import { lazy, Suspense, useEffect, useState, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import MagneticButton from '@/components/ui/MagneticButton';
 import SceneFallback from '@/components/three/SceneFallback';
 import { scrollToSection } from '@/lib/navigation';
-import { useIsTouch, usePrefersReducedMotion } from '@/lib/hooks';
+import { usePrefersReducedMotion } from '@/lib/hooks';
 
 const HeroScene = lazy(() => import('@/components/three/HeroScene'));
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 function hasWebGL(): boolean {
   try {
@@ -19,314 +17,79 @@ function hasWebGL(): boolean {
   }
 }
 
-const ROLES = ['AI ENTHUSIAST', 'BUILDER', 'STARTUP EXPLORER', 'FUTURE FOUNDER'];
-
-const RIBBON = [
-  'STATIC APEX — IN DEVELOPMENT',
-  'LOCAL-FIRST AI',
-  'BUILDING IN PUBLIC',
-  'AI · TECHNOLOGY · ENTREPRENEURSHIP',
-  'DESIGNING WHAT COMES NEXT',
-];
-
-function RibbonRow() {
-  return (
-    <div className="flex shrink-0 items-center gap-7 pr-7">
-      {RIBBON.map((item) => (
-        <span
-          key={item}
-          className="flex items-center gap-7 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.3em] text-white/55"
-        >
-          <span aria-hidden className="h-1 w-1 rotate-45 bg-teal-300/80" />
-          {item}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function RoleRotator({ reduced }: { reduced: boolean }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduced) return;
-    const id = window.setInterval(() => setI((v) => (v + 1) % ROLES.length), 2800);
-    return () => window.clearInterval(id);
-  }, [reduced]);
-
-  if (reduced) return <span>{ROLES[0]}</span>;
-  return (
-    <span className="relative inline-block overflow-hidden align-bottom">
-      <motion.span
-        key={i}
-        initial={{ y: '100%', opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: '-100%', opacity: 0 }}
-        transition={{ duration: 0.5, ease: EASE }}
-        className="inline-block text-teal-300"
-      >
-        {ROLES[i]}
-      </motion.span>
-    </span>
-  );
-}
-
 export default function Hero() {
   const reduced = usePrefersReducedMotion();
-  const isTouch = useIsTouch();
   const [webgl, setWebgl] = useState<boolean | null>(null);
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const sceneY = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '12%']);
-  const fade = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
-  useEffect(() => {
-    setWebgl(hasWebGL());
-  }, []);
+  useEffect(() => setWebgl(hasWebGL()), []);
 
   return (
-    <section
-      ref={ref}
-      id="home"
-      aria-label="Introduction"
-      data-nav-theme="dark"
-      className="relative isolate overflow-hidden bg-ink-900 text-white"
-    >
-      {/* cinematic navy atmosphere */}
+    <section id="home" aria-label="Introduction" data-nav-theme="dark" className="relative isolate overflow-hidden bg-[#050F20] text-white">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(160deg,#04101F_0%,#081B33_42%,#0A2242_100%)]" />
-        <div className="aurora-a absolute -left-[14%] -top-[26%] h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.34),transparent_64%)] blur-[80px]" />
-        <div className="aurora-b absolute -right-[10%] top-[6%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(22,184,166,0.18),transparent_66%)] blur-[90px]" />
-        <div className="absolute bottom-[-24%] left-[34%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(91,155,255,0.16),transparent_66%)] blur-[90px]" />
-        <div
-          className="dark-grid absolute inset-0 opacity-60"
-          style={{
-            maskImage: 'radial-gradient(ellipse at 60% 42%, black 0%, rgba(0,0,0,0.35) 55%, transparent 82%)',
-            WebkitMaskImage: 'radial-gradient(ellipse at 60% 42%, black 0%, rgba(0,0,0,0.35) 55%, transparent 82%)',
-          }}
-        />
-        <div className="grain absolute inset-0 opacity-[0.14]" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent-400/40 to-transparent" />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,#040B18_0%,#071A35_52%,#062B3B_100%)]" />
+        <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-blue-600/20 blur-[110px]" />
+        <div className="absolute -bottom-48 right-0 h-[34rem] w-[34rem] rounded-full bg-teal-400/10 blur-[120px]" />
+        <div className="dark-grid absolute inset-0 opacity-35" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-teal-300/40 to-transparent" />
       </div>
 
-      <motion.div
-        style={{ opacity: fade }}
-        className="section-pad relative z-10 mx-auto grid w-full max-w-[110rem] items-center gap-14 pb-20 pt-28 sm:gap-16 min-[900px]:min-h-screen min-[900px]:grid-cols-[1.06fr_0.94fr] min-[900px]:gap-10 lg:pb-20 lg:pt-28"
-      >
-        {/* copy */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.05, ease: EASE }}
-            className="flex flex-wrap items-center gap-x-4 gap-y-3"
-          >
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur-md">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400/70" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-teal-400" />
-              </span>
-              <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/75">
-                Building in public
-              </span>
-            </span>
-            <span aria-hidden className="hidden h-px w-10 bg-gradient-to-r from-white/25 to-transparent sm:block" />
-            <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-white/55 sm:text-[10px] sm:tracking-[0.28em]">
-              AI · Technology · Entrepreneurship
-            </span>
+      <div className="section-pad relative z-10 mx-auto grid min-h-[min(900px,100svh)] w-full max-w-[110rem] items-center gap-8 pb-16 pt-28 sm:gap-12 sm:pb-20 lg:grid-cols-[1fr_1fr] lg:gap-8 lg:pt-24">
+        <div className="max-w-2xl">
+          <motion.div initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }} className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
+            <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-white/75">AI · Technology · Building</span>
           </motion.div>
 
-          <h1 className="mt-8 font-display font-bold leading-[0.9] tracking-[-0.035em]">
-            <span className="block overflow-hidden pb-1">
-              <motion.span
-                initial={{ y: '110%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1, delay: 0.16, ease: EASE }}
-                className="block text-[clamp(2.7rem,6.9vw,5.4rem)]"
-              >
-                BUILDING
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pb-3">
-              <motion.span
-                initial={{ y: '110%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1, delay: 0.3, ease: EASE }}
-                className="block text-[clamp(2.7rem,6.9vw,5.4rem)]"
-              >
-                WHAT'S{' '}
-                <span className="text-gradient-dark font-serif font-normal italic tracking-[-0.01em]">
-                  next.
-                </span>
-              </motion.span>
-            </span>
-          </h1>
+          <motion.h1 initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.08 }} className="mt-8 font-display text-[clamp(3.25rem,8.2vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.075em]">
+            IDEAS INTO<br />
+            <span className="bg-gradient-to-r from-[#DCEBFF] via-[#75A9FF] to-[#65E1D1] bg-clip-text font-serif font-normal italic tracking-[-0.045em] text-transparent">reality.</span>
+          </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.52, ease: EASE }}
-            className="mt-7 max-w-xl text-[15px] leading-[1.8] text-white/65 sm:text-lg"
-          >
-            I'm Samarth Tiwari — exploring AI, building technology, and documenting
-            the journey of turning ambitious ideas into reality.
+          <motion.p initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="mt-8 max-w-xl text-[15px] leading-[1.85] text-blue-50/65 sm:text-lg">
+            I'm Samarth Tiwari — exploring artificial intelligence, building technology, and turning ambitious ideas into real products. This is where I share the process.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.66, ease: EASE }}
-            className="mt-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/55"
-          >
-            <span className="h-1 w-1 rounded-full bg-teal-400" aria-hidden />
-            <RoleRotator reduced={reduced} />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.78, ease: EASE }}
-            className="mt-10 flex flex-wrap items-center gap-3"
-          >
-            <MagneticButton
-              onClick={() => scrollToSection('projects', reduced)}
-              ariaLabel="Explore my work"
-            >
-              Explore my work
-              <ArrowUpRight
-                size={16}
-                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden
-              />
+          <div className="mt-9 flex flex-wrap gap-3">
+            <MagneticButton onClick={() => scrollToSection('projects', reduced)} ariaLabel="Explore my work">
+              Explore my work <ArrowUpRight size={16} aria-hidden />
             </MagneticButton>
-            <MagneticButton
-              variant="ghostLight"
-              onClick={() => scrollToSection('contact', reduced)}
-              ariaLabel="Let's connect"
-            >
-              Let's connect
+            <MagneticButton variant="ghostLight" onClick={() => scrollToSection('contact', reduced)} ariaLabel="Get in touch">
+              Get in touch
             </MagneticButton>
-          </motion.div>
+          </div>
 
-          <motion.dl
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-            className="mt-12 grid max-w-lg grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-7 sm:grid-cols-3"
-          >
-            {[
-              ['Focus', 'AI & Technology'],
-              ['Currently', 'STATIC APEX'],
-              ['Approach', 'Build & document'],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-[9px] font-semibold uppercase tracking-[0.26em] text-white/45">{label}</dt>
-                <dd className="mt-2 font-display text-sm font-medium text-white/85">{value}</dd>
-              </div>
-            ))}
-          </motion.dl>
+          <div className="mt-12 grid max-w-lg grid-cols-2 gap-5 border-t border-white/10 pt-6 sm:grid-cols-3">
+            <div><p className="text-[9px] uppercase tracking-[0.24em] text-white/40">FOCUS</p><p className="mt-2 text-sm font-medium text-white/85">AI & technology</p></div>
+            <div><p className="text-[9px] uppercase tracking-[0.24em] text-white/40">CURRENT PROJECT</p><p className="mt-2 text-sm font-medium text-white/85">STATIC APEX</p></div>
+            <div className="col-span-2 sm:col-span-1"><p className="text-[9px] uppercase tracking-[0.24em] text-white/40">PHILOSOPHY</p><p className="mt-2 text-sm font-medium text-white/85">Learn · Build · Share</p></div>
+          </div>
         </div>
 
-        {/* interactive 3D centrepiece */}
-        <motion.div
-          style={{ y: sceneY }}
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
-          className="relative order-last mx-auto w-full max-w-[560px] min-[900px]:max-w-none"
-        >
-          <div className="relative h-[320px] overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(ellipse_at_50%_45%,rgba(37,99,235,0.16),rgba(4,16,31,0.4)_62%)] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.85)] sm:h-[420px] min-[900px]:h-[480px] xl:h-[560px]">
-            <div aria-hidden className="pointer-events-none absolute inset-0">
-              <div className="dark-grid absolute inset-0 opacity-30" />
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,rgba(22,184,166,0.16),transparent_55%)]" />
-            </div>
-
+        <div className="relative mx-auto w-full max-w-[620px]">
+          <div className="relative aspect-square max-h-[min(76vw,650px)] overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_50%_45%,rgba(30,91,180,0.25),rgba(4,14,29,0.8)_68%)] shadow-[0_45px_140px_-55px_rgba(0,0,0,0.95)] sm:rounded-[2.5rem]">
+            <div className="dark-grid absolute inset-0 opacity-30" />
             <div className="absolute inset-0" aria-hidden>
-              {webgl !== false && (
-                <Suspense fallback={<SceneFallback />}>
-                  {webgl === null ? null : <HeroScene reducedMotion={reduced} />}
-                </Suspense>
-              )}
+              {webgl !== false && <Suspense fallback={<SceneFallback />}>{webgl === null ? null : <HeroScene reducedMotion={reduced} />}</Suspense>}
               {webgl === false && <SceneFallback />}
             </div>
-
-            <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-teal-300" />
-              <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-white/60">
-                STATIC APEX
-              </span>
+            <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
+              <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-white/65">STATIC APEX · CORE CONCEPT</span>
             </div>
-            <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
-              <span className="text-[9px] font-semibold uppercase tracking-[0.24em] text-white/45">
-                In development
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.24em] text-white/40">
-                <Sparkles size={11} className="text-teal-300" aria-hidden />
-                {isTouch ? 'Touch to explore' : 'Move cursor'}
-              </span>
+            <div className="pointer-events-none absolute inset-x-5 bottom-5 flex items-end justify-between border-t border-white/10 pt-4 sm:inset-x-7 sm:bottom-7">
+              <span className="text-[9px] uppercase tracking-[0.22em] text-white/45">Private-first intelligence</span>
+              <span className="text-[9px] uppercase tracking-[0.22em] text-teal-200/70">In development</span>
             </div>
-
-            {/* corner ticks */}
-            {[
-              'left-3 top-3 border-l border-t',
-              'right-3 top-3 border-r border-t',
-              'bottom-3 left-3 border-b border-l',
-              'bottom-3 right-3 border-b border-r',
-            ].map((pos) => (
-              <span
-                key={pos}
-                aria-hidden
-                className={`pointer-events-none absolute h-3 w-3 border-white/20 ${pos}`}
-              />
-            ))}
           </div>
-
-          <div className="pointer-events-none absolute -left-3 bottom-20 hidden items-center gap-2 rounded-full border border-white/15 bg-ink-950/70 px-3 py-1.5 backdrop-blur-md sm:flex min-[900px]:-left-6 min-[900px]:bottom-24">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
-            <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-white/70">
-              Local-first intelligence
-            </span>
+          <div className="pointer-events-none absolute -bottom-5 right-5 rounded-full border border-teal-200/20 bg-[#071A2D]/90 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-teal-100/80 shadow-xl backdrop-blur sm:right-10">
+            Adaptive intelligence architecture
           </div>
-        </motion.div>
-      </motion.div>
-
-      <div
-        aria-hidden
-        className="marquee relative z-10 overflow-hidden border-t border-white/10 bg-ink-950/55 backdrop-blur-md"
-      >
-        <div className="marquee-track flex w-max py-3.5">
-          <RibbonRow />
-          <RibbonRow />
         </div>
       </div>
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 xl:flex"
-      >
-        <span className="text-[9px] font-semibold uppercase tracking-[0.4em] text-white/30 [writing-mode:vertical-rl]">
-          Scroll to explore
-        </span>
-        <span className="h-16 w-px bg-gradient-to-b from-white/30 to-transparent" />
-      </div>
-
-      <motion.button
-        type="button"
-        onClick={() => scrollToSection('about', reduced)}
-        aria-label="Scroll to about section"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="focus-ring absolute bottom-[4.75rem] right-7 z-10 hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white/55 backdrop-blur-md transition-all duration-300 hover:border-teal-300/60 hover:text-white sm:flex"
-      >
-        <motion.span
-          animate={reduced ? {} : { y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-          className="block"
-        >
-          <ArrowDown size={18} />
-        </motion.span>
-      </motion.button>
+      <button type="button" onClick={() => scrollToSection('about', reduced)} aria-label="Scroll to about section" className="focus-ring absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.24em] text-white/45 transition-colors hover:text-white sm:flex">
+        Scroll to explore <ArrowDown size={13} aria-hidden />
+      </button>
     </section>
   );
 }

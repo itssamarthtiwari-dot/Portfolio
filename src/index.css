@@ -345,3 +345,120 @@
     word-break: break-all;
   }
 }
+
+
+/* ----------------------- STATIC APEX visual refresh ----------------------- */
+:root {
+  --apex-navy: #050f20;
+  --apex-blue: #2563eb;
+  --apex-teal: #38d7c4;
+}
+
+html {
+  scroll-padding-top: 5rem;
+  scrollbar-color: #315b86 #061426;
+}
+
+body {
+  background: #f5f8fc;
+}
+
+::selection {
+  background: rgba(56, 215, 196, 0.24);
+  color: #071a2c;
+}
+
+.section-pad {
+  padding-left: clamp(1.1rem, 4.5vw, 4rem);
+  padding-right: clamp(1.1rem, 4.5vw, 4rem);
+}
+
+#home {
+  min-height: 100svh;
+}
+
+#home .dark-grid {
+  background-size: 64px 64px;
+  opacity: 0.24;
+}
+
+#about,
+#projects,
+#focus,
+#journey,
+#contact {
+  scroll-margin-top: 5rem;
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a {
+  touch-action: manipulation;
+}
+
+img, canvas, video {
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  #home .section-pad {
+    padding-top: 7.25rem;
+    padding-bottom: 4.5rem;
+  }
+
+  #home .section-pad > div:first-child {
+    min-width: 0;
+  }
+
+  #home h1 {
+    font-size: clamp(3.25rem, 16vw, 5.2rem);
+    line-height: 0.9;
+  }
+
+  #home .section-pad > div:last-child {
+    width: 100%;
+  }
+
+  #home .section-pad > div:last-child > div:first-child {
+    border-radius: 1.5rem;
+  }
+
+  #about, #projects, #focus, #journey, #philosophy, #contact {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .section-pad {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  /* Keep the signature scroll mark visible but out of the content's way. */
+  .apex-scroll-brand {
+    right: 0.45rem;
+    top: 16vh;
+    transform: scale(0.78);
+    transform-origin: top right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .aurora-a, .aurora-b, .orbit-slow,
+  .animate-ping, .animate-pulse, .animate-spin-slow {
+    animation: none !important;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cursor-hidden, .cursor-hidden * {
+    cursor: auto !important;
+  }
+}
+
+/* Motion is intentionally limited to the APEX core and the scroll brand mark. */
+.aurora-a, .aurora-b, .marquee-track, .orbit-slow {
+  animation: none !important;
+}
