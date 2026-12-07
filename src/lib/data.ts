@@ -2,7 +2,7 @@ export const NAV_LINKS = [
   { label: 'Home', id: 'home' },
   { label: 'About', id: 'about' },
   { label: 'Projects', id: 'projects' },
-  { label: 'Journey', id: 'journey' },
+  { label: 'Skills', id: 'focus' },
   { label: 'Contact', id: 'contact' },
 ] as const;
 
