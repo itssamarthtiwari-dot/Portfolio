@@ -147,10 +147,10 @@ export default function Cursor() {
         borderRadius: radius,
         opacity: state.visible ? 1 : 0,
         background:
-          'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.2), rgba(232,238,247,0.07) 52%, rgba(20,33,61,0.12) 100%)',
+          'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.2), rgba(232,238,247,0.07) 52%, rgba(7,22,46,0.12) 100%)',
         border: '1px solid rgba(232,238,247,0.72)',
         boxShadow:
-          '0 0 0 1px rgba(20,33,61,0.32), inset 0 0 18px rgba(255,255,255,0.1), 0 8px 30px -10px rgba(20,33,61,0.4)',
+          '0 0 0 1px rgba(7,22,46,0.32), inset 0 0 18px rgba(255,255,255,0.1), 0 8px 30px -10px rgba(7,22,46,0.4)',
         backdropFilter: isLink
           ? 'blur(2px) saturate(1.9) brightness(1.06)'
           : 'blur(3px) saturate(1.6) brightness(1.04)',
