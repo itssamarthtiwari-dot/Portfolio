@@ -61,7 +61,7 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
             <BrandMark
               tileClassName="h-20 w-20 rounded-[1.45rem]"
               svgClassName="h-[60%] w-[60%]"
-              className="shadow-[0_30px_60px_-24px_rgba(8,27,51,0.7)]"
+              className="shadow-[0_30px_60px_-24px_rgba(8,9,11,0.45)]"
             />
           </div>
         </div>
