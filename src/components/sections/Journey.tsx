@@ -16,12 +16,12 @@ function Step({ step, i }: { step: (typeof JOURNEY_STEPS)[number]; i: number }) 
       <span
         aria-hidden
         className={`absolute left-0 top-5 flex h-9 w-9 items-center justify-center rounded-full border-2 bg-white shadow-[0_6px_18px_-10px_rgba(8,27,51,0.5)] ${
-          step.future ? 'border-dashed border-teal-500/60' : 'border-accent-500/60'
+          step.future ? 'border-dashed border-slate-400/60' : 'border-slate-500/60'
         }`}
       >
         <span
           className={`h-2 w-2 rounded-full ${
-            step.future ? 'bg-teal-500/70' : 'bg-accent-500'
+            step.future ? 'bg-slate-400/70' : 'bg-slate-500'
           }`}
         />
       </span>
@@ -35,13 +35,13 @@ function Step({ step, i }: { step: (typeof JOURNEY_STEPS)[number]; i: number }) 
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${
               step.future
-                ? 'border-teal-500/25 bg-teal-50 text-teal-700'
-                : 'border-accent-500/20 bg-accent-50 text-accent-600'
+                ? 'border-slate-400/30 bg-slate-100 text-slate-700'
+                : 'border-slate-400/25 bg-slate-100 text-slate-700'
             }`}
           >
             <span
               aria-hidden
-              className={`h-1 w-1 rounded-full ${step.future ? 'bg-teal-500' : 'bg-accent-500'}`}
+              className={`h-1 w-1 rounded-full ${step.future ? 'bg-slate-500' : 'bg-slate-500'}`}
             />
             {step.phase}
           </span>
@@ -55,13 +55,13 @@ function Step({ step, i }: { step: (typeof JOURNEY_STEPS)[number]; i: number }) 
         </h3>
         <p className="mt-2 max-w-xl text-sm leading-[1.75] text-slate sm:text-base">{step.description}</p>
         {step.future && (
-          <p className="mt-2 text-xs italic text-teal-700">
+          <p className="mt-2 text-xs italic text-slate-700">
             Aspiration — not there yet, but headed there.
           </p>
         )}
         <span
           aria-hidden
-          className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent-500 to-teal-400 transition-all duration-500 group-hover:w-full"
+          className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-slate-500 to-slate-300 transition-all duration-500 group-hover:w-full"
         />
       </div>
     </motion.li>
@@ -106,7 +106,7 @@ export default function Journey() {
               Past
             </span>
             <span aria-hidden className="h-px w-8 bg-ink-900/15" />
-            <span className="rounded-full border border-teal-500/25 bg-teal-50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-teal-700">
+            <span className="rounded-full border border-teal-500/25 bg-teal-50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-700">
               Ahead
             </span>
           </div>
@@ -118,7 +118,7 @@ export default function Journey() {
             <motion.div
               aria-hidden
               style={{ height }}
-              className="absolute left-[17px] top-0 w-px bg-gradient-to-b from-accent-500 to-teal-400 sm:left-[19px]"
+              className="absolute left-[17px] top-0 w-px bg-gradient-to-b from-slate-500 to-slate-300 sm:left-[19px]"
             />
           )}
           <ol ref={ref} className="space-y-12">
