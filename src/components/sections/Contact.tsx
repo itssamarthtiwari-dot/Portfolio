@@ -29,12 +29,12 @@ export default function Contact() {
     <section id="contact" aria-label="Contact" className="section-pad relative mx-auto max-w-[110rem] py-24 sm:py-32">
       <div
         data-nav-theme="dark"
-        className="relative overflow-hidden rounded-[2rem] bg-[#111317] px-6 py-16 text-center text-white shadow-[0_50px_120px_-50px_rgba(8,27,51,0.7)] sm:px-12 sm:py-24"
+        className="relative overflow-hidden rounded-[2rem] bg-[#0B1B31] px-6 py-16 text-center text-white shadow-[0_50px_120px_-50px_rgba(8,27,51,0.7)] sm:px-12 sm:py-24"
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,#252B33,#08090B_76%)]" />
-          <div className="absolute -left-20 -top-24 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(174,183,194,0.20),transparent_66%)] blur-3xl" />
-          <div className="absolute -bottom-28 -right-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(125,137,150,0.14),transparent_66%)] blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,#25364D,#06101F_76%)]" />
+          <div className="absolute -left-20 -top-24 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(52,120,229,0.24),transparent_66%)] blur-3xl" />
+          <div className="absolute -bottom-28 -right-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(168,201,255,0.16),transparent_66%)] blur-3xl" />
           <div className="dark-grid absolute inset-0 opacity-30" />
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent" />
           <div className="absolute -right-24 -top-24 h-[380px] w-[380px] rounded-full border border-white/[0.06]" />
@@ -93,7 +93,7 @@ export default function Contact() {
               </MagneticButton>
               <MagneticButton variant="ghostLight" onClick={copyEmail}>
                 {copyState === 'copied' ? (
-                  <Check size={15} className="text-slate-200" aria-hidden />
+                  <Check size={15} className="text-[#A8C9FF]" aria-hidden />
                 ) : (
                   <Copy size={15} aria-hidden />
                 )}
@@ -136,14 +136,14 @@ export default function Contact() {
                       {Icon && (
                         <Icon
                           size={14}
-                          className="text-white/45 transition-colors group-hover:text-slate-200"
+                          className="text-white/45 transition-colors group-hover:text-[#A8C9FF]"
                           aria-hidden
                         />
                       )}
                       {link.label}
                       <ArrowUpRight
                         size={14}
-                        className="text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-slate-200"
+                        className="text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#A8C9FF]"
                         aria-hidden
                       />
                     </a>
