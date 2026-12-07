@@ -117,26 +117,9 @@ export default function Navbar({ onOpenCommandPalette }: { onOpenCommandPalette:
                 onDark ? 'text-white' : 'text-ink-900'
               }`}
             >
-              samarthtiwari.com{' '}
-              <span
-                className={`inline-block font-serif text-[1.18em] font-normal italic leading-none tracking-[-0.01em] ${
-                  onDark ? 'text-gradient-dark' : 'text-gradient'
-                }`}
-              >
-                Tiwari
-              </span>
+              samarthtiwari.com
             </span>
-            <span
-              className={`mt-1.5 flex items-center gap-1.5 text-[8.5px] font-medium uppercase tracking-[0.26em] transition-colors sm:text-[9px] ${
-                onDark ? 'text-white/55 group-hover:text-white/75' : 'text-slate group-hover:text-ink-700'
-              }`}
-            >
-              AI
-              <span aria-hidden className={onDark ? 'text-teal-300/80' : 'text-teal-600/80'}>
-                ·
-              </span>
-              Builder
-            </span>
+            
           </span>
         </button>
 
