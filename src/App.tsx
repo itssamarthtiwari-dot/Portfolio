@@ -10,7 +10,6 @@ import Philosophy from '@/components/sections/Philosophy';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/sections/Footer';
 import Backdrop from '@/components/ui/Backdrop';
-import ScrollBrandTrail from '@/components/ui/ScrollBrandTrail';
 import CommandPalette from '@/components/ui/CommandPalette';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
@@ -60,7 +59,6 @@ export default function App() {
           Skip to content
         </a>
         <Backdrop />
-        <ScrollBrandTrail />
         <Cursor />
         <ScrollProgress />
         <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[45] opacity-[0.04]" />
