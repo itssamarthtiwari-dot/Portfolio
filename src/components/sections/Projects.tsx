@@ -7,8 +7,8 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
 const CHIPS = [
-  'border-teal-500/25 bg-teal-50 text-teal-700',
-  'border-accent-500/25 bg-accent-50 text-accent-700',
+  'border-slate-400/25 bg-slate-100 text-slate-700',
+  'border-slate-400/25 bg-slate-100 text-slate-700',
   'border-accent-500/20 bg-ice text-ink-700',
 ];
 
@@ -18,21 +18,21 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
 
   if (i === 0) {
     return (
-      <div className={`${common} bg-[linear-gradient(150deg,#0A2242,#04101F_68%)]`}>
+      <div className={`${common} bg-[linear-gradient(150deg,#303741,#08090B_68%)]`}>
         <div className="dark-grid absolute inset-0 opacity-40" />
         <div className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 sm:h-[320px] sm:w-[320px]">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_36%_30%,rgba(185,216,255,0.95),rgba(91,155,255,0.5)_32%,rgba(18,59,104,0.85)_62%,#04101F_78%)] shadow-[0_0_80px_rgba(37,99,235,0.45)]" />
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_36%_30%,rgba(255,255,255,0.92),rgba(174,183,194,0.52)_32%,rgba(57,66,77,0.88)_62%,#08090B_78%)] shadow-[0_0_80px_rgba(174,183,194,0.28)]" />
           <div className="absolute inset-[18%] rounded-full border border-white/20" />
-          <div className="absolute inset-[6%] rounded-full border border-accent-400/30" />
+          <div className="absolute inset-[6%] rounded-full border border-slate-400/30" />
           <div className="absolute inset-[34%] rounded-full bg-[radial-gradient(circle_at_38%_32%,rgba(255,255,255,0.9),rgba(91,155,255,0.35)_48%,transparent_70%)] blur-[2px]" />
           <div className="orbit-slow absolute inset-[12%]">
-            <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-300 shadow-[0_0_14px_rgba(92,214,200,0.9)]" />
-            <span className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent-200/80 shadow-[0_0_10px_rgba(185,216,255,0.8)]" />
+            <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-200 shadow-[0_0_14px_rgba(255,255,255,0.55)]" />
+            <span className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent-200/80 shadow-[0_0_10px_rgba(226,231,236,0.55)]" />
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink-950 to-transparent" />
         <div className="absolute right-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-200" />
           <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-white/70">Local-first</span>
         </div>
         <span className="absolute bottom-3 left-5 font-serif text-[4.5rem] italic leading-none text-white/15">
@@ -44,19 +44,19 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
 
   if (i === 1) {
     return (
-      <div className={`${common} bg-[linear-gradient(150deg,#EAF3FF,#D6E8FF_58%,#F8FBFF)]`}>
+      <div className={`${common} bg-[linear-gradient(150deg,#F1F4F7,#E2E7EC_58%,#F8FAFC)]`}>
         <div
           className="absolute inset-0 opacity-60"
           style={{
             backgroundImage:
-              'linear-gradient(rgba(18,59,104,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(18,59,104,0.08) 1px, transparent 1px)',
+              'linear-gradient(rgba(70,80,92,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(70,80,92,0.07) 1px, transparent 1px)',
             backgroundSize: '40px 40px',
           }}
         />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative flex h-44 w-44 items-center justify-center">
             <span className="absolute inset-0 rounded-full border border-accent-500/20" />
-            <span className="absolute inset-6 rounded-full border border-teal-500/25" />
+            <span className="absolute inset-6 rounded-full border border-slate-400/25" />
             <span className="absolute inset-11 rounded-full border border-accent-500/30" />
             <BrandMark
               tileClassName="h-20 w-20 rounded-[1.45rem]"
@@ -76,21 +76,21 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
   }
 
   return (
-    <div className={`${common} bg-[linear-gradient(150deg,#F8FBFF,#EAF3FF_62%,#D7F7F2)]`}>
+    <div className={`${common} bg-[linear-gradient(150deg,#F8FAFC,#F1F4F7_62%,#E2E7EC)]`}>
       <div
         className="absolute inset-0 opacity-70"
         style={{
-          backgroundImage: 'radial-gradient(rgba(18,59,104,0.16) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(70,80,92,0.12) 1px, transparent 1px)',
           backgroundSize: '26px 26px',
         }}
       />
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="orbit-slow relative h-36 w-36">
           <div className="absolute inset-0 rounded-full border border-accent-500/25" />
-          <div className="absolute inset-6 rounded-full border border-teal-500/30" />
+          <div className="absolute inset-6 rounded-full border border-slate-400/30" />
           <div className="absolute inset-12 rounded-full border border-accent-500/40" />
-          <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-500 shadow-[0_0_16px_rgba(37,99,235,0.7)]" />
-          <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-teal-500 shadow-[0_0_16px_rgba(22,184,166,0.7)]" />
+          <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-500 shadow-[0_0_16px_rgba(125,137,150,0.55)]" />
+          <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-slate-500 shadow-[0_0_16px_rgba(174,183,194,0.5)]" />
           <span className="absolute left-0 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink-700" />
           <span className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-accent-400" />
         </div>
@@ -146,7 +146,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
         role="group"
         aria-label={`Project: ${project.name}`}
         data-cursor-label={project.link ? 'Open project' : 'In development'}
-        className="group relative h-full overflow-hidden rounded-[1.75rem] border border-ink-900/10 bg-white shadow-[0_18px_50px_-32px_rgba(8,27,51,0.4)] transition-[transform,box-shadow,border-color] duration-300 will-change-transform hover:border-accent-500/25 hover:shadow-[0_36px_90px_-40px_rgba(37,99,235,0.5)]"
+        className="group relative h-full overflow-hidden rounded-[1.75rem] border border-ink-900/10 bg-white shadow-[0_18px_50px_-32px_rgba(20,24,29,0.16)] transition-[transform,box-shadow,border-color] duration-300 will-change-transform hover:border-accent-500/25 hover:shadow-[0_36px_90px_-40px_rgba(125,137,150,0.24)]"
       >
         <div className={featured ? 'grid md:grid-cols-[0.92fr_1.08fr]' : ''}>
           <div className={`relative overflow-hidden ${featured ? 'h-60 md:h-full md:min-h-[360px]' : 'h-48 sm:h-52'}`}>
@@ -156,7 +156,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
               className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               style={{
                 background:
-                  'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(91,155,255,0.28), transparent 66%)',
+                  'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(174,183,194,0.22), transparent 66%)',
               }}
             />
             <div
@@ -167,8 +167,8 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
 
           <div className="relative flex flex-col p-7 sm:p-8">
             {featured && (
-              <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-teal-500/20 bg-teal-50 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-teal-700">
-                <span aria-hidden className="h-1 w-1 rounded-full bg-teal-500" />
+              <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-slate-400/25 bg-slate-100 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-700">
+                <span aria-hidden className="h-1 w-1 rounded-full bg-slate-500" />
                 Flagship build
               </span>
             )}
@@ -210,7 +210,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
                   </a>
                 ) : (
                   <p className="inline-flex items-center gap-1.5 text-sm text-slate">
-                    <span className="h-1 w-1 rounded-full bg-teal-500" aria-hidden />
+                    <span className="h-1 w-1 rounded-full bg-slate-500" aria-hidden />
                     Link coming soon
                   </p>
                 )}
