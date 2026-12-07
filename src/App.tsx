@@ -12,7 +12,7 @@ import Footer from '@/components/sections/Footer';
 import Backdrop from '@/components/ui/Backdrop';
 import CommandPalette from '@/components/ui/CommandPalette';
 import Cursor from '@/components/ui/Cursor';
-import ScrollProgress from '@/components/ui/ScrollProgress';
+import ScrollBrandTrail from '@/components/ui/ScrollBrandTrail';
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -60,7 +60,7 @@ export default function App() {
         </a>
         <Backdrop />
         <Cursor />
-        <ScrollProgress />
+        <ScrollBrandTrail />
         <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[45] opacity-[0.04]" />
         <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
         <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
