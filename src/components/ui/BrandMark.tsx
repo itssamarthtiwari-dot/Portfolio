@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /**
- * The Samarth Tiwari monogram: a graphite jewel tile holding a silver-gradient "S". Shared by the header, footer and any future surface so the identity
+ * The Samarth Tiwari monogram: a deep navy tile holding an arctic-blue gradient "S". Shared by the header, footer and any future surface so the identity
  * stays identical to the favicon.
  */
 export default function BrandMark({
@@ -17,11 +17,11 @@ export default function BrandMark({
 
   return (
     <span
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden bg-[linear-gradient(150deg,#343B44_0%,#171A1F_55%,#08090B_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_14px_30px_-14px_rgba(2,8,18,0.9)] ring-1 ring-white/[0.18] transition-all duration-500 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_18px_36px_-14px_rgba(174,183,194,0.38)] ${tileClassName} ${className}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden bg-[linear-gradient(150deg,#3478E5_0%,#142943_55%,#06101F_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_14px_30px_-14px_rgba(2,8,18,0.9)] ring-1 ring-white/[0.18] transition-all duration-500 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_18px_36px_-14px_rgba(52,120,229,0.42)] ${tileClassName} ${className}`}
       aria-hidden
     >
       <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_28%_16%,rgba(255,255,255,0.18),transparent_58%)]" />
-      <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_86%,rgba(174,183,194,0.12),transparent_48%)]" />
+      <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_86%,rgba(168,201,255,0.18),transparent_48%)]" />
       <span className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
       <svg
         viewBox="0 0 64 64"
@@ -31,8 +31,8 @@ export default function BrandMark({
         <defs>
           <linearGradient id={gradientId} x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
             <stop stopColor="#FFFFFF" />
-            <stop offset="0.5" stopColor="#CBD2DA" />
-            <stop offset="1" stopColor="#7D8996" />
+            <stop offset="0.5" stopColor="#A8C9FF" />
+            <stop offset="1" stopColor="#3478E5" />
           </linearGradient>
         </defs>
         <path
