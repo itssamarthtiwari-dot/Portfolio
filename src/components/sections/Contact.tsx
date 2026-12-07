@@ -29,17 +29,17 @@ export default function Contact() {
     <section id="contact" aria-label="Contact" className="section-pad relative mx-auto max-w-[110rem] py-24 sm:py-32">
       <div
         data-nav-theme="dark"
-        className="relative overflow-hidden rounded-[2rem] bg-ink-900 px-6 py-16 text-center text-white shadow-[0_50px_120px_-50px_rgba(8,27,51,0.7)] sm:px-12 sm:py-24"
+        className="relative overflow-hidden rounded-[2rem] bg-[#111317] px-6 py-16 text-center text-white shadow-[0_50px_120px_-50px_rgba(8,27,51,0.7)] sm:px-12 sm:py-24"
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,#081B33,#04101F_70%)]" />
-          <div className="absolute -left-20 -top-24 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.32),transparent_66%)] blur-3xl" />
-          <div className="absolute -bottom-28 -right-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(22,184,166,0.22),transparent_66%)] blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,#252B33,#08090B_76%)]" />
+          <div className="absolute -left-20 -top-24 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(174,183,194,0.20),transparent_66%)] blur-3xl" />
+          <div className="absolute -bottom-28 -right-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(125,137,150,0.14),transparent_66%)] blur-3xl" />
           <div className="dark-grid absolute inset-0 opacity-30" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-400/60 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent" />
           <div className="absolute -right-24 -top-24 h-[380px] w-[380px] rounded-full border border-white/[0.06]" />
           <div className="absolute -right-10 -top-10 h-[220px] w-[220px] rounded-full border border-white/[0.05]" />
-          <div className="absolute -bottom-20 -left-16 h-[300px] w-[300px] rounded-full border border-teal-300/[0.07]" />
+          <div className="absolute -bottom-20 -left-16 h-[300px] w-[300px] rounded-full border border-white/[0.07]" />
         </div>
 
         <div className="relative mx-auto max-w-3xl">
@@ -51,8 +51,8 @@ export default function Contact() {
             className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur-md"
           >
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400/70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-teal-400" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/50" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-slate-300" />
             </span>
             <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-white/70">
               Open to ideas
@@ -93,7 +93,7 @@ export default function Contact() {
               </MagneticButton>
               <MagneticButton variant="ghostLight" onClick={copyEmail}>
                 {copyState === 'copied' ? (
-                  <Check size={15} className="text-teal-300" aria-hidden />
+                  <Check size={15} className="text-slate-200" aria-hidden />
                 ) : (
                   <Copy size={15} aria-hidden />
                 )}
@@ -131,19 +131,19 @@ export default function Contact() {
                       href={link.href}
                       target="_blank"
                       rel="me noopener noreferrer"
-                      className="focus-ring group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm text-white/75 transition-all duration-300 hover:border-teal-300/50 hover:bg-white/10 hover:text-white"
+                      className="focus-ring group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm text-white/75 transition-all duration-300 hover:border-white/35 hover:bg-white/10 hover:text-white"
                     >
                       {Icon && (
                         <Icon
                           size={14}
-                          className="text-white/45 transition-colors group-hover:text-teal-300"
+                          className="text-white/45 transition-colors group-hover:text-slate-200"
                           aria-hidden
                         />
                       )}
                       {link.label}
                       <ArrowUpRight
                         size={14}
-                        className="text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-300"
+                        className="text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-slate-200"
                         aria-hidden
                       />
                     </a>
