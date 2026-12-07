@@ -130,3 +130,26 @@ main > section [class*="bg-[#"],footer [class*="bg-[#"] { background-color:#0716
 ::-webkit-scrollbar { width:10px; height:10px; }
 ::-webkit-scrollbar-track { background:#07162E; }
 ::-webkit-scrollbar-thumb { background:#E8EEF7; border:2px solid #07162E; border-radius:999px; }
+
+/* Header, navigation, buttons and every nested surface stay in the same two-tone material. */
+header [class*="bg-white"],header [class*="bg-ink-"],header [class*="bg-accent-"] {
+  background-color:rgba(7,22,46,.72) !important;
+  background-image:linear-gradient(145deg,rgba(232,238,247,.12),rgba(232,238,247,.025)) !important;
+}
+header [class*="text-ink-"],header [class*="text-slate"],header [class*="text-accent-"],header [class*="text-teal-"] { color:rgba(232,238,247,.82) !important; }
+header [class*="border-ink-"],header [class*="border-accent-"],header [class*="border-teal-"] { border-color:rgba(232,238,247,.2) !important; }
+header [class*="bg-gradient-to-r"],header [class*="bg-gradient-to-b"] { opacity:.9; }
+.hero-section a.bg-accent-500,.hero-section button.bg-accent-500 {
+  background:#E8EEF7 !important;
+  background-image:none !important;
+  color:#07162E !important;
+  box-shadow:0 14px 36px -14px rgba(232,238,247,.42) !important;
+}
+.hero-section a.bg-accent-500:hover,.hero-section button.bg-accent-500:hover { background:#FFFFFF !important; }
+main > section [class*="text-white"],footer [class*="text-white"] { color:#E8EEF7 !important; }
+main > section [class*="bg-[linear-gradient"],footer [class*="bg-[linear-gradient"] {
+  background-color:#07162E !important;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(232,238,247,.07) 0px,rgba(232,238,247,.025) 2px,transparent 5px,transparent 11px),
+    linear-gradient(145deg,#0B1D38,#07162E) !important;
+}
