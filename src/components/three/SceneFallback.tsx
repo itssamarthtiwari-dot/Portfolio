@@ -1,11 +1,13 @@
 export default function SceneFallback() {
   return (
     <div aria-hidden className="absolute inset-0 flex items-center justify-center">
-      <div className="relative h-[300px] w-[300px] sm:h-[400px] sm:w-[400px]">
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(91,155,255,0.34),rgba(22,184,166,0.14)_48%,transparent_72%)] blur-2xl" />
-        <div className="absolute inset-[14%] rounded-full border border-accent-400/25" />
-        <div className="absolute inset-[26%] rounded-full border border-teal-300/25" />
-        <div className="absolute inset-[38%] rounded-full bg-[radial-gradient(circle_at_34%_28%,#EAF3FF,#5B9BFF_42%,#123B68_72%,#081B33_100%)] shadow-[0_0_90px_rgba(37,99,235,0.4)]" />
+      <div className="relative h-[min(72vw,420px)] w-[min(72vw,420px)]">
+        <div className="absolute inset-0 rounded-full bg-[#C5F36B]/10 blur-3xl" />
+        <div className="absolute inset-[12%] rounded-[42%] border border-[#C5F36B]/35 rotate-12" />
+        <div className="absolute inset-[23%] rounded-[38%] border border-[#F4EDE0]/20 -rotate-12" />
+        <div className="absolute inset-[31%] rounded-[42%] border border-[#C5F36B]/45 rotate-45" />
+        <div className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C5F36B] shadow-[0_0_55px_18px_rgba(197,243,107,.3)]" />
+        {Array.from({length:24},(_,i)=><span key={i} className="absolute h-1.5 w-1.5 rounded-full bg-[#C5F36B]/90" style={{left:(50+Math.cos(i*2.4)*(22+(i%4)*5))+'%',top:(50+Math.sin(i*2.4)*(22+(i%4)*5))+'%'}} />)}
       </div>
     </div>
   );

@@ -138,8 +138,8 @@ export default function Cursor() {
         height,
         borderRadius: radius,
         opacity: state.visible ? 1 : 0,
-        background: '#2563EB',
-        boxShadow: '0 0 10px rgba(37,99,235,0.5)',
+        background: '#C5F36B',
+        boxShadow: '0 0 10px rgba(197,243,107,0.5)',
       }
     : {
         width: size,
@@ -147,10 +147,10 @@ export default function Cursor() {
         borderRadius: radius,
         opacity: state.visible ? 1 : 0,
         background:
-          'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.2), rgba(91,155,255,0.06) 52%, rgba(8,27,51,0.12) 100%)',
-        border: '1px solid rgba(255,255,255,0.75)',
+          'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.2), rgba(197,243,107,0.07) 52%, rgba(20,33,61,0.12) 100%)',
+        border: '1px solid rgba(197,243,107,0.72)',
         boxShadow:
-          '0 0 0 1px rgba(8,27,51,0.32), inset 0 0 18px rgba(255,255,255,0.1), 0 8px 30px -10px rgba(8,27,51,0.4)',
+          '0 0 0 1px rgba(20,33,61,0.32), inset 0 0 18px rgba(255,255,255,0.1), 0 8px 30px -10px rgba(20,33,61,0.4)',
         backdropFilter: isLink
           ? 'blur(2px) saturate(1.9) brightness(1.06)'
           : 'blur(3px) saturate(1.6) brightness(1.04)',
@@ -169,7 +169,7 @@ export default function Cursor() {
       >
         <div
           style={{ opacity: state.visible ? 1 : 0 }}
-          className="h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.12),rgba(22,184,166,0.05)_46%,transparent_70%)] transition-opacity duration-700"
+          className="h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(197,243,107,0.13),rgba(197,243,107,0.045)_46%,transparent_70%)] transition-opacity duration-700"
         />
       </div>
 
@@ -182,7 +182,7 @@ export default function Cursor() {
       >
         {!isText && (
           <span
-            className={`select-none whitespace-nowrap rounded-full bg-ink-900/85 px-2 py-[3px] text-[8px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-opacity duration-200 ${
+            className={`select-none whitespace-nowrap rounded-full bg-[#14213D]/90 px-2 py-[3px] text-[8px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-opacity duration-200 ${
               isLink && state.label ? 'opacity-100' : 'opacity-0'
             }`}
           >
