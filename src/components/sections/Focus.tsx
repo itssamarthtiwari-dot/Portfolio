@@ -29,8 +29,8 @@ export default function Focus() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="blue-grid absolute inset-0 opacity-60" />
-        <div className="absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(22,184,166,0.14),transparent_66%)] blur-3xl" />
-        <div className="absolute -left-20 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.12),transparent_66%)] blur-3xl" />
+        <div className="absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(125,137,150,0.10),transparent_66%)] blur-3xl" />
+        <div className="absolute -left-20 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(174,183,194,0.12),transparent_66%)] blur-3xl" />
         <span className="pointer-events-none absolute -left-6 bottom-6 select-none font-display text-[14rem] font-bold leading-none text-stroke opacity-50 lg:text-[20rem]">
           06
         </span>
@@ -76,16 +76,16 @@ export default function Focus() {
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   style={{
                     background:
-                      'radial-gradient(240px circle at var(--fx, 50%) var(--fy, 50%), rgba(37,99,235,0.1), transparent 72%)',
+                      'radial-gradient(240px circle at var(--fx, 50%) var(--fy, 50%), rgba(174,183,194,0.10), transparent 72%)',
                   }}
                 />
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.16),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(174,183,194,0.14),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 />
 
                 <div className="relative flex items-start justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/15 bg-gradient-to-br from-white to-accent-50 text-accent-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:border-teal-500/30 group-hover:from-teal-50 group-hover:to-white group-hover:text-teal-600">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/15 bg-gradient-to-br from-white to-accent-50 text-accent-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:border-slate-400/30 group-hover:from-teal-50 group-hover:to-white group-hover:text-slate-600">
                     <Icon size={18} strokeWidth={1.8} aria-hidden />
                   </span>
                   <span className="font-serif text-xl italic leading-none text-slate">
@@ -106,7 +106,7 @@ export default function Focus() {
 
                 <span
                   aria-hidden
-                  className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent-500 to-teal-400 transition-all duration-500 group-hover:w-full"
+                  className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-slate-500 to-slate-300 transition-all duration-500 group-hover:w-full"
                 />
               </motion.div>
             );
