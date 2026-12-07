@@ -21,9 +21,9 @@ export default function Philosophy() {
       className="relative overflow-hidden bg-ink-900 py-28 text-white sm:py-36 lg:py-44"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(150deg,#08090B,#171A1F_55%,#303741)]" />
-        <div className="aurora-a absolute -left-[10%] top-[-20%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(174,183,194,0.16),transparent_66%)] blur-[80px]" />
-        <div className="aurora-b absolute -right-[8%] bottom-[-18%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(125,137,150,0.10),transparent_66%)] blur-[80px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(150deg,#06101F,#0B1B31_55%,#25364D)]" />
+        <div className="aurora-a absolute -left-[10%] top-[-20%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(52,120,229,0.22),transparent_66%)] blur-[80px]" />
+        <div className="aurora-b absolute -right-[8%] bottom-[-18%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(168,201,255,0.13),transparent_66%)] blur-[80px]" />
         <div className="dark-grid absolute inset-0 opacity-40" />
         <div className="grain absolute inset-0 opacity-[0.12]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
