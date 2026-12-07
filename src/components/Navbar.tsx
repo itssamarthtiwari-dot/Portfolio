@@ -117,7 +117,7 @@ export default function Navbar({ onOpenCommandPalette }: { onOpenCommandPalette:
                 onDark ? 'text-white' : 'text-ink-900'
               }`}
             >
-              Samarth{' '}
+              samarthtiwari.com{' '}
               <span
                 className={`inline-block font-serif text-[1.18em] font-normal italic leading-none tracking-[-0.01em] ${
                   onDark ? 'text-gradient-dark' : 'text-gradient'
@@ -218,7 +218,7 @@ export default function Navbar({ onOpenCommandPalette }: { onOpenCommandPalette:
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400/70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-teal-400" />
             </span>
-            Building
+            Online
           </span>
           <span
             className={`inline-flex rounded-full p-px transition-colors duration-500 ${
