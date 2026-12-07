@@ -85,7 +85,7 @@ export default function Focus() {
                 />
 
                 <div className="relative flex items-start justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/15 bg-gradient-to-br from-white to-accent-50 text-accent-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:border-slate-400/30 group-hover:from-teal-50 group-hover:to-white group-hover:text-slate-600">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/15 bg-gradient-to-br from-white to-accent-50 text-accent-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:border-slate-400/30 group-hover:from-slate-100 group-hover:to-white group-hover:text-slate-600">
                     <Icon size={18} strokeWidth={1.8} aria-hidden />
                   </span>
                   <span className="font-serif text-xl italic leading-none text-slate">
