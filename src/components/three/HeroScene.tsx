@@ -6,9 +6,9 @@ import StudioEnvironment, { type StudioPanel } from './StudioEnvironment';
 
 const HERO_PANELS: StudioPanel[] = [
   { intensity: 2.4, position: [0, 5, 0], rotation: [Math.PI / 2, 0, 0], scale: [10, 10, 1], color: '#ffffff' },
-  { intensity: 2, position: [-5, 0, -2], rotation: [0, Math.PI / 2, 0], scale: [8, 2, 1], color: '#AEB7C2' },
-  { intensity: 1.6, position: [5, 0, 2], rotation: [0, -Math.PI / 2, 0], scale: [8, 2, 1], color: '#7D8996' },
-  { intensity: 1, position: [0, -4, 3], rotation: [-Math.PI / 2, 0, 0], scale: [6, 2, 1], color: '#39424D' },
+  { intensity: 2, position: [-5, 0, -2], rotation: [0, Math.PI / 2, 0], scale: [8, 2, 1], color: '#A8C9FF' },
+  { intensity: 1.6, position: [5, 0, 2], rotation: [0, -Math.PI / 2, 0], scale: [8, 2, 1], color: '#3478E5' },
+  { intensity: 1, position: [0, -4, 3], rotation: [-Math.PI / 2, 0, 0], scale: [6, 2, 1], color: '#25364D' },
 ];
 
 /* --- camera drifts with pointer for parallax depth --- */
@@ -59,12 +59,12 @@ function Core({ reduced }: { reduced: boolean }) {
       <mesh ref={core}>
         <icosahedronGeometry args={[1.02, 24]} />
         <MeshDistortMaterial
-          color="#252B33"
+          color="#142943"
           metalness={1}
           roughness={0.08}
           distort={0.28}
           speed={reduced ? 0 : 1.3}
-          emissive="#7D8996"
+          emissive="#3478E5"
           emissiveIntensity={0.42}
           envMapIntensity={2.2}
         />
@@ -74,7 +74,7 @@ function Core({ reduced }: { reduced: boolean }) {
       <mesh scale={1.28}>
         <icosahedronGeometry args={[1, 1]} />
         <meshPhysicalMaterial
-          color="#E2E7EC"
+          color="#E3EEFF"
           metalness={0.45}
           roughness={0.06}
           transparent
@@ -88,13 +88,13 @@ function Core({ reduced }: { reduced: boolean }) {
 
       {/* thin edge cage */}
       <lineSegments ref={cage} geometry={cageGeometry}>
-        <lineBasicMaterial color="#AEB7C2" transparent opacity={0.42} />
+        <lineBasicMaterial color="#A8C9FF" transparent opacity={0.42} />
       </lineSegments>
 
       {/* inner glow halo */}
       <mesh scale={1.05}>
         <sphereGeometry args={[1, 32, 32]} />
-        <meshBasicMaterial color="#AEB7C2" transparent opacity={0.08} side={THREE.BackSide} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial color="#A8C9FF" transparent opacity={0.08} side={THREE.BackSide} blending={THREE.AdditiveBlending} />
       </mesh>
     </group>
   );
@@ -172,8 +172,8 @@ function Satellite({ index }: { index: number }) {
       <mesh>
         <octahedronGeometry args={[index === 1 ? 0.11 : 0.08, 0]} />
         <meshStandardMaterial
-          color="#F1F4F7"
-          emissive={index === 1 ? '#7D8996' : '#AEB7C2'}
+          color="#E3EEFF"
+          emissive={index === 1 ? '#3478E5' : '#A8C9FF'}
           emissiveIntensity={2.2}
           metalness={0.7}
           roughness={0.25}
@@ -182,7 +182,7 @@ function Satellite({ index }: { index: number }) {
       <mesh scale={2.6}>
         <sphereGeometry args={[0.08, 12, 12]} />
         <meshBasicMaterial
-          color={index === 1 ? '#7D8996' : '#AEB7C2'}
+          color={index === 1 ? '#3478E5' : '#A8C9FF'}
           transparent
           opacity={0.14}
           blending={THREE.AdditiveBlending}
@@ -225,13 +225,13 @@ function ParticleField({ count, reduced }: { count: number; reduced: boolean }) 
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[nearPos, 3]} />
         </bufferGeometry>
-        <pointsMaterial size={0.045} color="#CBD2DA" transparent opacity={0.6} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
+        <pointsMaterial size={0.045} color="#A8C9FF" transparent opacity={0.6} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
       </points>
       <points ref={far}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[farPos, 3]} />
         </bufferGeometry>
-        <pointsMaterial size={0.03} color="#7D8996" transparent opacity={0.45} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
+        <pointsMaterial size={0.03} color="#3478E5" transparent opacity={0.45} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
       </points>
     </group>
   );
@@ -245,7 +245,7 @@ function MouseLight() {
     ref.current.position.x = THREE.MathUtils.lerp(ref.current.position.x, state.pointer.x * 7, 0.05);
     ref.current.position.y = THREE.MathUtils.lerp(ref.current.position.y, state.pointer.y * 5, 0.05);
   });
-  return <pointLight ref={ref} position={[0, 0, 6]} intensity={45} color="#AEB7C2" distance={26} decay={1.6} />;
+  return <pointLight ref={ref} position={[0, 0, 6]} intensity={45} color="#A8C9FF" distance={26} decay={1.6} />;
 }
 
 export default function HeroScene({ reducedMotion = false }: { reducedMotion?: boolean }) {
@@ -274,13 +274,13 @@ export default function HeroScene({ reducedMotion = false }: { reducedMotion?: b
       >
       <ambientLight intensity={0.24} />
       <spotLight position={[6, 8, 5]} angle={0.5} penumbra={1} intensity={160} color="#F8FAFC" />
-      <directionalLight position={[-7, -4, -5]} intensity={1.1} color="#7D8996" />
+      <directionalLight position={[-7, -4, -5]} intensity={1.1} color="#3478E5" />
       <MouseLight />
 
       <Float speed={reducedMotion ? 0 : 1.2} rotationIntensity={reducedMotion ? 0 : 0.25} floatIntensity={reducedMotion ? 0 : 0.55}>
         <Core reduced={reducedMotion} />
-        <EnergyRing radius={2.1} tilt={[Math.PI / 2.35, 0.15, 0]} color="#AEB7C2" opacity={0.55} speed={0.5} offset={0} />
-        <EnergyRing radius={2.55} tilt={[Math.PI / 1.75, -0.4, 0.35]} color="#7D8996" opacity={0.38} speed={-0.32} offset={2.1} />
+        <EnergyRing radius={2.1} tilt={[Math.PI / 2.35, 0.15, 0]} color="#A8C9FF" opacity={0.55} speed={0.5} offset={0} />
+        <EnergyRing radius={2.55} tilt={[Math.PI / 1.75, -0.4, 0.35]} color="#3478E5" opacity={0.38} speed={-0.32} offset={2.1} />
         {[0, 1, 2].map((i) => (
           <Satellite key={i} index={i} />
         ))}
