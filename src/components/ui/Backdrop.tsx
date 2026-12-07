@@ -1,46 +1,34 @@
-/* Fixed page atmosphere for the light sections: soft arctic-blue atmosphere, an
-   engineering grid, a cursor-reactive spotlight and a whisper of grain.
-   Dark sections paint over it with their own backgrounds. */
+/* One restrained atmosphere for the entire portfolio: midnight navy and icy silver only. */
 export default function Backdrop() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-cloud">
-      {/* soft arctic-blue washes */}
-      <div className="aurora-a absolute -left-[16%] -top-[24%] h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle,rgba(52,120,229,0.13),transparent_66%)] blur-[70px]" />
-      <div className="aurora-b absolute -right-[12%] top-[8%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(168,201,255,0.12),transparent_66%)] blur-[80px]" />
-      <div className="absolute bottom-[-18%] left-[26%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(52,120,229,0.08),transparent_68%)] blur-[80px]" />
-
-      {/* engineering grid */}
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      style={{
+        backgroundColor: '#07162E',
+        backgroundImage: [
+          'radial-gradient(ellipse at 50% 34%, rgba(232,238,247,.30), transparent 44%)',
+          'radial-gradient(ellipse at 8% 78%, rgba(232,238,247,.13), transparent 36%)',
+          'radial-gradient(ellipse at 92% 72%, rgba(232,238,247,.16), transparent 38%)',
+          'repeating-linear-gradient(90deg, rgba(232,238,247,.11) 0px, rgba(232,238,247,.035) 2px, transparent 5px, transparent 11px)',
+          'linear-gradient(180deg, #07162E 0%, #0B1D38 48%, #07162E 100%)',
+        ].join(', '),
+        backgroundBlendMode: 'screen, screen, screen, soft-light, normal',
+      }}
+    >
       <div
-        className="absolute inset-0 blue-grid opacity-70"
+        className="absolute inset-0 opacity-70"
         style={{
-          maskImage: 'linear-gradient(to bottom, black 0%, rgba(0,0,0,0.5) 55%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, rgba(0,0,0,0.5) 55%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(232,238,247,.16) 24%, transparent 48%, rgba(232,238,247,.12) 78%, transparent 100%)',
+          filter: 'blur(42px)',
         }}
       />
-
-      {/* cursor spotlight */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            'radial-gradient(560px circle at var(--cursor-x, 50%) var(--cursor-y, 24%), rgba(52,120,229,0.08), rgba(125,137,150,0.045) 46%, transparent 72%)',
+          background: 'linear-gradient(180deg, rgba(7,22,46,.04), transparent 35%, rgba(7,22,46,.28))',
         }}
       />
-      <div
-        className="absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(37,54,77,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(37,54,77,0.10) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-          maskImage:
-            'radial-gradient(300px circle at var(--cursor-x, 50%) var(--cursor-y, 24%), rgba(0,0,0,0.85), rgba(0,0,0,0.3) 55%, transparent 100%)',
-          WebkitMaskImage:
-            'radial-gradient(300px circle at var(--cursor-x, 50%) var(--cursor-y, 24%), rgba(0,0,0,0.85), rgba(0,0,0,0.3) 55%, transparent 100%)',
-        }}
-      />
-
-      {/* grain */}
-      <div className="grain absolute inset-0 opacity-[0.09]" />
     </div>
   );
 }
