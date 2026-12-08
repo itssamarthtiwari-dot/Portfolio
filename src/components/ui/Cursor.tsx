@@ -23,13 +23,13 @@ export default function Cursor() {
     let active = false;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
+    let pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
     let frame = 0;
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
       canvas.style.width = width + 'px';
@@ -44,60 +44,65 @@ export default function Cursor() {
     };
     const leave = () => { active = false; };
     const enter = () => { active = true; };
+
     const draw = () => {
       frame = requestAnimationFrame(draw);
-      eased.x += (pointer.x - eased.x) * 0.12;
-      eased.y += (pointer.y - eased.y) * 0.12;
+      eased.x += (pointer.x - eased.x) * 0.16;
+      eased.y += (pointer.y - eased.y) * 0.16;
       context.clearRect(0, 0, width, height);
       if (!active || eased.x < -100) return;
 
       const px = eased.x;
       const py = eased.y;
-      const reach = Math.min(245, Math.max(170, width * 0.19));
-      const strength = 1;
-      context.save();
-      context.globalCompositeOperation = 'screen';
+      const influence = Math.min(260, Math.max(190, width * 0.2));
+      const radius = 48;
 
-      // Fine vertical flow lines bend gently around the pointer, like soft fabric.
-      for (let i = -22; i <= 22; i++) {
-        const baseX = px + i * 10.5;
-        const distance = Math.abs(i) / 22;
-        const alpha = (0.045 + (1 - distance) * 0.12) * strength;
+      context.save();
+      context.globalCompositeOperation = 'multiply';
+
+      // Fine vertical strands are gently pulled into the cursor's circular field.
+      const spacing = 13;
+      const first = Math.max(0, Math.floor((px - influence) / spacing));
+      const last = Math.min(Math.ceil(width / spacing), Math.ceil((px + influence) / spacing));
+      for (let column = first; column <= last; column++) {
+        const baseX = column * spacing;
         context.beginPath();
-        for (let step = 0; step <= 34; step++) {
-          const y = (height / 34) * step;
-          const dy = (y - py) / 190;
-          const across = i / 7.5;
-          const pinch = Math.exp(-(dy * dy) * 0.75) * Math.exp(-(across * across) * 0.24);
-          const wave = Math.sin(dy * 2.5 + across * 0.55) * pinch * (i < 0 ? -1 : 1);
-          const x = baseX + wave * 34 + (i === 0 ? 0 : Math.sign(i) * pinch * 13);
-          if (step === 0) context.moveTo(x, y);
-          else context.lineTo(x, y);
+        for (let step = 0; step <= 48; step++) {
+          const y = (height / 48) * step;
+          const dx = baseX - px;
+          const dy = y - py;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const falloff = Math.exp(-Math.pow(distance / influence, 2) * 2.1);
+          const pull = Math.exp(-Math.pow(distance / 105, 2));
+          const direction = dx === 0 ? 0 : -Math.sign(dx);
+          const x = baseX + direction * falloff * 23 - dx * pull * 0.17;
+          const bend = Math.exp(-Math.pow(dy / 125, 2)) * falloff;
+          const warpedX = x + direction * bend * 12;
+          if (step === 0) context.moveTo(warpedX, y);
+          else context.lineTo(warpedX, y);
         }
-        context.strokeStyle = 'rgba(105, 180, 239, ' + alpha + ')';
-        context.lineWidth = distance < 0.25 ? 0.8 : 0.65;
+        const distanceFromCenter = Math.abs(baseX - px) / influence;
+        context.strokeStyle = 'rgba(91, 166, 226, ' + (0.025 + (1 - distanceFromCenter) * 0.105) + ')';
+        context.lineWidth = 0.8;
         context.stroke();
       }
 
-      // Two soft, interlocking eddies create the distinctive fluid-field centre.
-      for (let side = -1; side <= 1; side += 2) {
-        for (let ring = 0; ring < 6; ring++) {
-          const rx = 12 + ring * 13;
-          const ry = 18 + ring * 17;
-          context.beginPath();
-          context.ellipse(px + side * (15 + ring * 1.7), py, rx, ry, side * -0.08, 0, Math.PI * 2);
-          context.strokeStyle = 'rgba(112, 188, 246, ' + (0.13 - ring * 0.014) + ')';
-          context.lineWidth = 0.85;
-          context.stroke();
-        }
+      // One clean circular cursor, with quiet concentric contours.
+      for (let ring = 0; ring < 5; ring++) {
+        const r = radius + ring * 13;
+        context.beginPath();
+        context.arc(px, py, r, 0, Math.PI * 2);
+        context.strokeStyle = 'rgba(91, 166, 226, ' + (0.22 - ring * 0.032) + ')';
+        context.lineWidth = ring === 0 ? 1.15 : 0.75;
+        context.stroke();
       }
 
-      const glow = context.createRadialGradient(px, py, 0, px, py, reach);
-      glow.addColorStop(0, 'rgba(173, 218, 255, 0.12)');
-      glow.addColorStop(0.42, 'rgba(183, 222, 255, 0.055)');
+      const glow = context.createRadialGradient(px, py, 0, px, py, influence);
+      glow.addColorStop(0, 'rgba(169, 213, 250, 0.16)');
+      glow.addColorStop(0.32, 'rgba(185, 222, 250, 0.075)');
       glow.addColorStop(1, 'rgba(220, 240, 255, 0)');
       context.fillStyle = glow;
-      context.fillRect(px - reach, py - reach, reach * 2, reach * 2);
+      context.fillRect(px - influence, py - influence, influence * 2, influence * 2);
       context.restore();
     };
 
