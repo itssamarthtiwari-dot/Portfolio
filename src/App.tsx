@@ -13,9 +13,9 @@ const links = [
 ];
 
 const focus = [
-  { number: '01', icon: BrainCircuit, title: 'Artificial intelligence', copy: 'Exploring how intelligent systems can solve useful, real-world problems.' },
-  { number: '02', icon: Code2, title: 'Software & technology', copy: 'Learning by designing, building and improving digital experiences.' },
-  { number: '03', icon: Layers3, title: 'Product thinking', copy: 'Turning ambitious ideas into focused products people can actually use.' },
+  { number: '01', icon: BrainCircuit, title: 'AI & intelligent systems', copy: 'Exploring practical applications of AI, with an emphasis on usefulness, privacy and thoughtful design.' },
+  { number: '02', icon: Code2, title: 'Software development', copy: 'Developing the technical skills to turn ideas into reliable, well-crafted digital experiences.' },
+  { number: '03', icon: Layers3, title: 'Product design & thinking', copy: 'Shaping ideas around clear problems, considered decisions and useful outcomes.' },
 ];
 
 const project = {
@@ -110,25 +110,25 @@ export default function App() {
             <div className="hero-inner">
               <div className="hero-copy">
                 <Reveal>
-                  <p className="hero-kicker"><span className="status-dot" /> Exploring AI, technology & ideas</p>
+                  <p className="hero-kicker"><span className="status-dot" /> Independent builder · AI & technology</p>
                 </Reveal>
                 <Reveal delay={0.06}>
-                  <h1>I’m exploring what AI can do. <em>Then building it.</em></h1>
+                  <h1>Building thoughtful technology. <em>Turning ideas into reality.</em></h1>
                 </Reveal>
                 <Reveal delay={0.12}>
                   <p className="hero-intro">
-                    I’m Samarth. I’m interested in practical AI, thoughtful technology and turning ambitious ideas into useful systems. Follow along as I learn, experiment and build.
+                    I’m Samarth Tiwari. I explore practical AI and software, then turn what I learn into focused, useful projects. This is a collection of the ideas I’m developing and the work behind them.
                   </p>
                 </Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions">
-                    <a href="#work" className="button-primary">Explore STATIC APEX <ArrowUpRight size={16} /></a>
-                    <a href="#about" className="text-link">Meet Samarth <ArrowDownRight size={16} /></a>
+                    <a href="#work" className="button-primary">View selected work <ArrowUpRight size={16} /></a>
+                    <a href="#about" className="text-link">About me <ArrowDownRight size={16} /></a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.24}>
                   <div className="hero-social">
-                    <span>FOLLOW THE JOURNEY</span>
+                    <span>ELSEWHERE</span>
                     <a href="https://www.youtube.com/@itssamarthtiwari" target="_blank" rel="noreferrer"><Youtube size={15} /> YouTube <ArrowUpRight size={12} /></a>
                     <a href="mailto:getsamarthtiwari@gmail.com"><Mail size={15} /> Email <ArrowUpRight size={12} /></a>
                   </div>
@@ -154,9 +154,9 @@ export default function App() {
           <section id="focus" className="focus-section section-pad">
             <div className="section-topline">
               <SectionHeading
-                label="What I'm up to"
-                title={<>Learning out loud.<br /><em>Building with purpose.</em></>}
-                description="The subjects shaping what I learn, explore and build."
+                label="Areas of interest"
+                title={<>Technology, with<br /><em>a clear purpose.</em></>}
+                description="The disciplines that shape my approach to building useful technology."
               />
               <span className="section-index">01 — THE FOCUS</span>
             </div>
@@ -180,9 +180,9 @@ export default function App() {
           <section id="work" className="work-section section-pad">
             <div className="section-topline">
               <SectionHeading
-                label="Featured project"
-                title={<>One idea.<br /><em>Built with intention.</em></>}
-                description="The main project I’m putting my energy into right now."
+                label="Selected work"
+                title={<>A long-term project.<br /><em>Designed with intent.</em></>}
+                description="The primary project currently in development."
               />
               <span className="section-index">02 — THE WORK</span>
             </div>
@@ -202,6 +202,15 @@ export default function App() {
                   <h3>{project.name}</h3>
                   <p>{project.copy}</p>
                   <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                  <details className="project-details">
+                    <summary>Explore the project direction <ArrowDownRight size={15} /></summary>
+                    <div className="project-details-grid">
+                      <div><span>01 / FOUNDATION</span><h4>Local-first by design</h4><p>The core assistant is intended to run privately on the user's own device, without depending on a constant cloud connection.</p></div>
+                      <div><span>02 / PERSONAL CONTEXT</span><h4>User-controlled memory</h4><p>Personal context is designed to remain reviewable and under the user's control, with approval for sensitive or uncertain details.</p></div>
+                      <div><span>03 / WORLD UPDATES</span><h4>A one-way gateway</h4><p>Curated information can be brought in through a separate update path while the core system remains offline.</p></div>
+                    </div>
+                    <p className="project-details-note">These are design goals for a system in development, not claims that every feature is already complete.</p>
+                  </details>
                   <a className="project-link" href="mailto:getsamarthtiwari@gmail.com?subject=STATIC%20APEX">
                     Ask me about STATIC APEX <ArrowUpRight size={15} />
                   </a>
@@ -213,13 +222,13 @@ export default function App() {
           <section id="about" className="about-section section-pad">
             <div className="about-layout">
               <Reveal>
-                <p className="eyebrow"><span />A little about me</p>
-                <h2 className="section-heading">Still learning.<br /><em>Always building.</em></h2>
+                <p className="eyebrow"><span />Profile</p>
+                <h2 className="section-heading">Curious by nature.<br /><em>Focused on building.</em></h2>
                 <p className="about-copy">
-                  I’m interested in how technology can make people more capable — from useful AI systems to thoughtful software and products.
+                  I’m interested in building technology that helps people do more. My focus is practical AI, software and the process of turning complex ideas into clear, useful products.
                 </p>
                 <p className="about-copy">
-                  I enjoy starting with a question, understanding how things work and then trying to make something real. This site is where I share that journey — including the ideas, decisions and progress behind STATIC APEX.
+                  My approach is grounded in curiosity, research and iteration: understand the problem, explore the possibilities, build carefully and keep improving. This portfolio documents that process and the progress of STATIC APEX.
                 </p>
                 <a href="mailto:getsamarthtiwari@gmail.com" className="text-link about-link">Say hello <ArrowUpRight size={16} /></a>
               </Reveal>
@@ -240,8 +249,8 @@ export default function App() {
               <div className="contact-decoration" />
               <Reveal>
                 <p className="eyebrow eyebrow-light"><span />Get in touch</p>
-                <h2>Have something<br /><em>interesting in mind?</em></h2>
-                <p className="contact-copy">I’m always glad to hear about interesting ideas, thoughtful projects and new things to learn.</p>
+                <h2>Let’s make<br /><em>something meaningful.</em></h2>
+                <p className="contact-copy">For thoughtful conversations, collaborations or questions about my work, feel free to get in touch.</p>
                 <a href="mailto:getsamarthtiwari@gmail.com" className="contact-button"><Mail size={16} /> getsamarthtiwari@gmail.com <ArrowUpRight size={16} /></a>
               </Reveal>
             </div>
@@ -256,6 +265,7 @@ export default function App() {
             <a href="https://www.youtube.com/@itssamarthtiwari" target="_blank" rel="noreferrer">YouTube <ArrowUpRight size={12} /></a>
           </div>
           <span className="footer-copy">© {new Date().getFullYear()} Samarth Tiwari</span>
+          <a href="#home" className="footer-top">Back to top <ArrowUpRight size={13} /></a>
         </footer>
       </div>
     </MotionConfig>
