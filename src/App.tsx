@@ -85,9 +85,7 @@ export default function App() {
               <span>Samarth Tiwari</span>
             </a>
 
-            <nav className="desktop-nav" aria-label="Main navigation">
-              {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
-            </nav>
+            <span className="nav-spacer" aria-hidden="true" />
 
             <a href="#contact" className="nav-cta">
               Let's connect <ArrowUpRight size={15} />
@@ -122,13 +120,13 @@ export default function App() {
         <main id="main-content">
           <section id="home" className="hero-section">
             <AmbientBars />
-            <div className="hero-inner">
-              <div className="hero-copy">
+            <div className="hero-inner hero-inner-centered">
+              <div className="hero-copy hero-copy-centered">
                 <Reveal>
                   <p className="hero-kicker"><span className="status-dot" /> Independent builder · AI & technology</p>
                 </Reveal>
                 <Reveal delay={0.06}>
-                  <h1>Building thoughtful technology. <em>Turning ideas into reality.</em></h1>
+                  <h1>Building thoughtful technology.<br /><em>Turning ideas into reality.</em></h1>
                 </Reveal>
                 <Reveal delay={0.12}>
                   <p className="hero-intro">
@@ -136,32 +134,37 @@ export default function App() {
                   </p>
                 </Reveal>
                 <Reveal delay={0.18}>
-                  <div className="hero-actions">
-                    <a href="#work" className="button-primary">View selected work <ArrowUpRight size={16} /></a>
-                    <a href="#about" className="text-link">About me <ArrowDownRight size={16} /></a>
+                  <div className="hero-actions hero-actions-centered">
+                    <a href="#work" className="button-primary">Explore STATIC APEX <ArrowUpRight size={16} /></a>
+                    <a href="#about" className="text-link text-link-underlined">A little about me <ArrowDownRight size={16} /></a>
                   </div>
                 </Reveal>
-                <Reveal delay={0.24}>
-                  <div className="hero-social">
+                <Reveal delay={0.22} className="hero-art-wrap hero-art-wrap-centered">
+                  <div className="hero-halo">
+                    <div className="hero-art hero-art-portrait">
+                      <div className="art-topline"><span>INDEPENDENTLY CURIOUS</span><span>ST / 001</span></div>
+                      <div className="art-orbit orbit-one" />
+                      <div className="art-orbit orbit-two" />
+                      <div className="art-glow" />
+                      <div className="art-monogram">S<span>.</span></div>
+                      <div className="art-caption"><span>IDEAS INTO</span><strong>Something real.</strong></div>
+                      <div className="art-side-label">LEARN · BUILD · REFINE</div>
+                    </div>
+                  </div>
+                  <div className="hero-proof" aria-label="Portfolio highlights">
+                    <div><strong>01</strong><span>Flagship project</span></div>
+                    <div><strong>03</strong><span>Areas of focus</span></div>
+                  </div>
+                  <div className="floating-note"><span className="note-dot" /><span>Currently building</span><strong>STATIC APEX</strong></div>
+                </Reveal>
+                <Reveal delay={0.28}>
+                  <div className="hero-social hero-social-centered">
                     <span>ELSEWHERE</span>
                     <a href="https://www.youtube.com/@itssamarthtiwari" target="_blank" rel="noreferrer"><Youtube size={15} /> YouTube <ArrowUpRight size={12} /></a>
                     <a href="mailto:getsamarthtiwari@gmail.com"><Mail size={15} /> Email <ArrowUpRight size={12} /></a>
                   </div>
                 </Reveal>
               </div>
-
-              <Reveal delay={0.12} className="hero-art-wrap">
-                <div className="hero-art">
-                  <div className="art-topline"><span>INDEPENDENTLY CURIOUS</span><span>ST / 001</span></div>
-                  <div className="art-orbit orbit-one" />
-                  <div className="art-orbit orbit-two" />
-                  <div className="art-glow" />
-                  <div className="art-monogram">S<span>.</span></div>
-                  <div className="art-caption"><span>IDEAS INTO</span><strong>Something real.</strong></div>
-                  <div className="art-side-label">LEARN · BUILD · REFINE</div>
-                </div>
-                <div className="floating-note"><span className="note-dot" /><span>Currently building</span><strong>STATIC APEX</strong></div>
-              </Reveal>
             </div>
             <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
           </section>
