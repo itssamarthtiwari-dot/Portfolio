@@ -84,7 +84,7 @@ img,canvas,video { max-width: 100%; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* The hero is the signature dark opening; all editorial sections use warm paper. */
+/* Bright editorial opening inspired by modern creator portfolios; deep navy is reserved for contrast sections. */
 #home {
   min-height: 100svh;
   background: var(--navy);
@@ -126,7 +126,7 @@ img,canvas,video { max-width: 100%; }
   filter: drop-shadow(0 10px 25px rgba(53,106,230,.2)) drop-shadow(0 0 55px rgba(127,179,255,.18));
   text-shadow: 0 1px 0 rgba(255,255,255,.35);
 }
-.hero-emblem-glow { background: radial-gradient(circle,rgba(53,106,230,.24),transparent 68%); filter: blur(24px); }
+.hero-emblem-glow { background: radial-gradient(circle,rgba(53,106,230,.16),transparent 68%); filter: blur(24px); }\n.hero-feature { isolation: isolate; }
 .hero-emblem-orbit { box-shadow: 0 0 50px rgba(127,179,255,.1),inset 0 0 40px rgba(244,237,224,.045); }
 .hero-emblem-orbit-two { transform: rotate(-28deg) scaleX(1.24); }
 
@@ -151,7 +151,7 @@ img,canvas,video { max-width: 100%; }
 ::-webkit-scrollbar-thumb { background: var(--blue-soft); border: 2px solid var(--cream); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
 
-@media (max-width:639px) {
+@media (max-width:639px) {\n  #home .hero-feature { margin-top: -.25rem; }
   .section-pad { padding-left: 1.1rem; padding-right: 1.1rem; }
   #home .section-pad { padding-top: 7rem; padding-bottom: 5rem; }
   #home h1 { font-size: clamp(3.2rem,15vw,5.4rem); }
