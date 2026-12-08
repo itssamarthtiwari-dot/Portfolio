@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import StaticApexPage from '@/components/StaticApexPage';
 import { MotionConfig, motion } from 'framer-motion';
 import {
@@ -93,7 +93,7 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  if (window.location.pathname.replace(/\\/+$/, '') === '/static-apex') return <StaticApexPage />;
+  if (window.location.pathname === '/static-apex' || window.location.pathname === '/static-apex/') return <StaticApexPage />;
 
   return (
     <MotionConfig reducedMotion="user">
