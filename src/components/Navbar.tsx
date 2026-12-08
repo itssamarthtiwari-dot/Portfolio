@@ -84,7 +84,9 @@ export default function Navbar({ onOpenCommandPalette }: { onOpenCommandPalette:
               ? onDark
                 ? 'border-white/[0.12] bg-ink-950/80 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl'
                 : 'border-ink-900/[0.08] bg-white/80 shadow-[0_20px_50px_-26px_rgba(8,27,51,0.5)] backdrop-blur-xl'
-               : onDark\n                ? 'border-white/[0.1] bg-white/[0.05] shadow-[0_20px_50px_-34px_rgba(0,0,0,0.65)] backdrop-blur-md'\n                : 'border-ink-900/[0.07] bg-white/45 shadow-[0_20px_50px_-34px_rgba(8,27,51,0.18)] backdrop-blur-md'
+               : onDark
+                ? 'border-white/[0.1] bg-white/[0.05] shadow-[0_20px_50px_-34px_rgba(0,0,0,0.65)] backdrop-blur-md'
+                : 'border-ink-900/[0.07] bg-white/45 shadow-[0_20px_50px_-34px_rgba(8,27,51,0.18)] backdrop-blur-md'
           }`}
         >
           <span
@@ -96,7 +98,7 @@ export default function Navbar({ onOpenCommandPalette }: { onOpenCommandPalette:
           <span
             aria-hidden
             className={`pointer-events-none absolute inset-x-16 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent ${
-              onDark ? 'via-teal-300/20' : 'via-teal-500/20'
+              onDark ? 'via-accent-300/20' : 'via-accent-500/20'
             }`}
           />
         <button
