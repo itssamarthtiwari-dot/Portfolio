@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowLeft, ArrowUpRight, ShieldCheck, RefreshCw } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Cpu, ShieldCheck, RefreshCw } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
