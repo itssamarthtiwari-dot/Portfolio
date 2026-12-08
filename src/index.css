@@ -690,3 +690,32 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .ambient-bar-cell i { transition: none; }
 }
+
+/* Unified white + sky-blue atmosphere across the full page */
+body {
+  background: #f7fbff;
+}
+.site-shell {
+  background:
+    radial-gradient(ellipse at 88% 17%, rgba(185,224,248,.24), transparent 34%),
+    radial-gradient(ellipse at 8% 57%, rgba(208,235,250,.28), transparent 36%),
+    linear-gradient(180deg,#FFFFFF 0%,#F4FAFE 28%,#FFFFFF 52%,#F1F8FD 76%,#FFFFFF 100%);
+}
+.hero-section {
+  background: linear-gradient(118deg,#FFFFFF 0%,#F8FCFF 38%,#EAF6FD 100%);
+}
+.focus-section {
+  background: linear-gradient(112deg,#FFFFFF 0%,#F8FCFF 52%,#EAF6FD 100%);
+}
+.work-section {
+  background: linear-gradient(125deg,#F5FAFE 0%,#EAF5FC 52%,#F8FCFF 100%);
+}
+.about-section {
+  background: linear-gradient(112deg,#FFFFFF 0%,#F8FCFF 54%,#EAF6FD 100%);
+}
+.contact-section {
+  background: linear-gradient(115deg,#F8FCFF 0%,#EAF6FD 50%,#FFFFFF 100%);
+}
+.site-footer {
+  background: linear-gradient(90deg,rgba(255,255,255,.78),rgba(235,247,254,.78),rgba(255,255,255,.78));
+}
