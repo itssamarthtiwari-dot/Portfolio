@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import BrandMark from '@/components/ui/BrandMark';
 import MagneticButton from '@/components/ui/MagneticButton';
 import { scrollToSection } from '@/lib/navigation';
 import { usePrefersReducedMotion } from '@/lib/hooks';
