@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowLeft, ArrowUpRight, Cpu, ShieldCheck, RefreshCw, BrainCircuit, Mic2, Workflow, Laptop, LockKeyhole } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Cpu, ShieldCheck, RefreshCw } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
@@ -120,7 +120,7 @@ export default function StaticApexPage() {
               <p className="apex-page-copy">These are planned capability areas. Their inclusion here describes the product direction, not features that are already available in a finished application.</p>
             </Reveal>
             <div className="apex-page-grid">
-              {capabilities.map((item, i) => <article className="apex-info-card" key={item.n}><span className="apex-info-card-index">{item.n} / CAPABILITY</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+              {capabilities.map((item) => <article className="apex-info-card" key={item.n}><span className="apex-info-card-index">{item.n} / CAPABILITY</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
             </div>
           </section>
 
