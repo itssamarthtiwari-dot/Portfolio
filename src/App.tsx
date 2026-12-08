@@ -235,7 +235,7 @@ export default function App() {
                   <div className="feature-orbit feature-orbit-a" />
                   <div className="feature-orbit feature-orbit-b" />
                   <div className="feature-core"><BrainCircuit size={62} strokeWidth={1.1} /></div>
-                  <span className="feature-index">SA / 001</span>
+                  
                 </div>
                 <div className="project-feature-content">
                   <div className="feature-meta"><span>{project.category}</span><span className="project-status"><i />{project.status}</span></div>
