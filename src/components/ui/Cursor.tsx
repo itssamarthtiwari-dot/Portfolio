@@ -138,8 +138,8 @@ export default function Cursor() {
         height,
         borderRadius: radius,
         opacity: state.visible ? 1 : 0,
-        background: '#E8EEF7',
-        boxShadow: '0 0 10px rgba(232,238,247,0.5)',
+        background: '#356AE6',
+        boxShadow: '0 0 10px rgba(53,106,230,0.5)',
       }
     : {
         width: size,
@@ -147,8 +147,8 @@ export default function Cursor() {
         borderRadius: radius,
         opacity: state.visible ? 1 : 0,
         background:
-          'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.2), rgba(232,238,247,0.07) 52%, rgba(7,22,46,0.12) 100%)',
-        border: '1px solid rgba(232,238,247,0.72)',
+          'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.2), rgba(53,106,230,0.07) 52%, rgba(7,22,46,0.12) 100%)',
+        border: '1px solid rgba(53,106,230,0.72)',
         boxShadow:
           '0 0 0 1px rgba(7,22,46,0.32), inset 0 0 18px rgba(255,255,255,0.1), 0 8px 30px -10px rgba(7,22,46,0.4)',
         backdropFilter: isLink
@@ -169,7 +169,7 @@ export default function Cursor() {
       >
         <div
           style={{ opacity: state.visible ? 1 : 0 }}
-          className="h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(232,238,247,0.13),rgba(232,238,247,0.045)_46%,transparent_70%)] transition-opacity duration-700"
+          className="h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(53,106,230,0.13),rgba(53,106,230,0.045)_46%,transparent_70%)] transition-opacity duration-700"
         />
       </div>
 
