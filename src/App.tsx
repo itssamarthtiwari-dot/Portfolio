@@ -161,7 +161,7 @@ export default function App() {
                 <Reveal delay={0.22} className="hero-logo-wrap">
                   <div className="hero-logo-stage" aria-label="Samarth Tiwari personal logo">
                     <div className="logo-stage-grid" aria-hidden="true" />
-                    <div className="logo-stage-topline"><span>PERSONAL MARK</span><span>ST / 001</span></div>
+                    <div className="logo-stage-topline"><span>PERSONAL MARK</span></div>
                     <div className="hero-logo-lockup">
                       <Mark large />
                       <div className="hero-logo-wordmark">
