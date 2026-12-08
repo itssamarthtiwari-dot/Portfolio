@@ -55,7 +55,7 @@ export default function Cursor() {
       const px = eased.x;
       const py = eased.y;
       const influence = 138;
-      const radius = 13;
+      const radius = 8;
 
       context.save();
       context.globalCompositeOperation = 'multiply';
@@ -88,34 +88,14 @@ export default function Cursor() {
       }
 
       // One clean circular cursor, with quiet concentric contours.
-      for (let ring = 0; ring < 3; ring++) {
-        const r = radius + ring * 7;
+      for (let ring = 0; ring < 2; ring++) {
+        const r = radius + ring * 5;
         context.beginPath();
         context.arc(px, py, r, 0, Math.PI * 2);
-        context.strokeStyle = 'rgba(70, 151, 218, ' + (0.34 - ring * 0.085) + ')';
+        context.strokeStyle = 'rgba(70, 151, 218, ' + (0.3 - ring * 0.09) + ')';
         context.lineWidth = ring === 0 ? 1.1 : 0.7;
         context.stroke();
       }
-
-      // Fine targeting ticks and a tiny centre point keep the reticle precise.
-      context.strokeStyle = 'rgba(55, 137, 207, 0.62)';
-      context.lineWidth = 0.9;
-      const tickInner = radius + 10;
-      const tickOuter = radius + 15;
-      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 2) {
-        const x1 = px + Math.cos(angle) * tickInner;
-        const y1 = py + Math.sin(angle) * tickInner;
-        const x2 = px + Math.cos(angle) * tickOuter;
-        const y2 = py + Math.sin(angle) * tickOuter;
-        context.beginPath();
-        context.moveTo(x1, y1);
-        context.lineTo(x2, y2);
-        context.stroke();
-      }
-      context.beginPath();
-      context.arc(px, py, 1.5, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(55, 137, 207, 0.72)';
-      context.fill();
 
       const glow = context.createRadialGradient(px, py, 0, px, py, influence);
       glow.addColorStop(0, 'rgba(169, 213, 250, 0.16)');
