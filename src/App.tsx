@@ -71,7 +71,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="portfolio-shell relative min-h-screen overflow-hidden bg-[#F5F9FC] text-[#102B49]">
+      <div className="portfolio-shell relative min-h-screen overflow-hidden bg-[linear-gradient(135deg,#FFFFFF_0%,#F4F8FF_48%,#EAF3FF_100%)] text-[#102B49]">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
         <Cursor />
         <ScrollProgress />
@@ -102,9 +102,9 @@ export default function App() {
         <main id="main-content" className="relative z-10">
           <section id="home" className="relative isolate flex min-h-[900px] items-center overflow-hidden px-5 pb-20 pt-36 sm:min-h-[850px] sm:px-8 lg:min-h-[100svh] lg:pt-32">
             <div aria-hidden className="pointer-events-none absolute inset-0">
-              <div className="absolute inset-0 bg-[linear-gradient(115deg,#F7FAFC_0%,#EDF5FB_54%,#E9F7F5_100%)]" />
-              <div className="absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(58,126,218,.14),transparent_68%)] blur-2xl" />
-              <div className="absolute -right-24 top-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(52,196,174,.17),transparent_68%)] blur-3xl" />
+              <div className="absolute inset-0 bg-[linear-gradient(125deg,#FFFFFF_0%,#F4F8FF_56%,#E7F1FF_100%)]" />
+              <div className="absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(53,106,230,.16),transparent_68%)] blur-2xl" />
+              <div className="absolute -right-24 top-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(53,106,230,.13),transparent_68%)] blur-3xl" />
               <div className="absolute inset-0 opacity-[.18] hero-grid" />
             </div>
             <div className="relative mx-auto grid w-full max-w-[1160px] items-center gap-14 lg:grid-cols-[1.04fr_.96fr] lg:gap-16">
@@ -174,7 +174,7 @@ export default function App() {
                 {focus.map((item, i) => {
                   const Icon = item.icon;
                   return <Reveal key={item.number} delay={i * .06} className="group relative min-h-[245px] overflow-hidden rounded-[24px] border border-[#102B49]/[.08] bg-white/75 p-6 shadow-[0_14px_45px_-34px_rgba(16,43,73,.24)] transition-all duration-500 hover:-translate-y-2 hover:border-teal-500/30 hover:shadow-[0_28px_65px_-38px_rgba(32,131,140,.32)]">
-                    <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(53,179,165,.12),transparent_68%)] transition-transform duration-700 group-hover:scale-150" />
+                    <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(53,106,230,.12),transparent_68%)] transition-transform duration-700 group-hover:scale-150" />
                     <div className="relative flex items-center justify-between"><span className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-blue-800/10 bg-[#EFF5FB] text-blue-700"><Icon size={19} strokeWidth={1.7} /></span><span className="font-serif text-xl italic text-[#102B49]/25">{item.number}</span></div>
                     <h3 className="relative mt-8 font-display text-lg font-semibold tracking-[-.03em]">{item.title}</h3>
                     <p className="relative mt-3 text-sm leading-[1.75] text-[#102B49]/58">{item.copy}</p>
@@ -185,10 +185,10 @@ export default function App() {
             </div>
           </section>
 
-          <section aria-label="Areas of interest" className="overflow-hidden border-y border-[#102B49]/[.06] bg-[#EAF2F8] py-8">
-            <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-8 gap-y-4 px-5 text-[10px] font-bold uppercase tracking-[.22em] text-[#102B49]/45 sm:justify-between sm:px-8">
-              <span className="text-blue-700/80">Currently exploring</span>
-              {['Artificial intelligence', 'Product design', 'Software', 'Entrepreneurship', 'Creative technology'].map((item) => <span key={item} className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-teal-500" />{item}</span>)}
+          <section aria-label="Areas of interest" className="overflow-hidden border-y border-[#102B49]/[.06] bg-[#245AA6] py-5 text-white">
+            <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-8 gap-y-4 px-5 text-[10px] font-bold uppercase tracking-[.22em] text-white/80 sm:justify-between sm:px-8">
+              <span className="text-white">Currently exploring</span>
+              {['Artificial intelligence', 'Product design', 'Software', 'Entrepreneurship', 'Creative technology'].map((item) => <span key={item} className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-white/80" />{item}</span>)}
             </div>
           </section>
 
@@ -199,7 +199,7 @@ export default function App() {
                 <span className="hidden text-[10px] font-bold uppercase tracking-[.22em] text-[#102B49]/40 lg:block">01 — 03 / Projects</span>
               </div>
               <div className="mt-14 grid gap-5 lg:grid-cols-2">
-                {projects.map((project, i) => <Reveal key={project.number} delay={i * .08} className={`group relative overflow-hidden rounded-[28px] border border-[#102B49]/[.08] ${i === 0 ? 'lg:col-span-2' : ''} ${project.tone === 'dark' ? 'bg-[#102B49] text-white' : project.tone === 'blue' ? 'bg-[#E9F4F6] text-[#102B49]' : 'bg-white text-[#102B49]'}`}>
+                {projects.map((project, i) => <Reveal key={project.number} delay={i * .08} className={`group relative overflow-hidden rounded-[28px] border border-[#102B49]/[.08] ${i === 0 ? 'lg:col-span-2' : ''} ${project.tone === 'dark' ? 'bg-[#102B49] text-white' : project.tone === 'blue' ? 'bg-[#EAF2FF] text-[#102B49]' : 'bg-white text-[#102B49]'}`}>
                   <div className={`grid ${i === 0 ? 'lg:grid-cols-[.95fr_1.05fr]' : ''}`}>
                     <div className={`relative flex min-h-[250px] items-center justify-center overflow-hidden ${i === 0 ? 'lg:min-h-[390px]' : 'h-[220px]'} ${project.tone === 'dark' ? 'bg-[radial-gradient(circle_at_50%_45%,rgba(48,163,168,.28),transparent_55%),linear-gradient(145deg,#173B64,#0C2038)]' : project.tone === 'blue' ? 'bg-[linear-gradient(145deg,#D9ECF4,#E9F4F6)]' : 'bg-[linear-gradient(145deg,#EEF4FA,#DCEBFA)]'}`}>
                       <div className="absolute h-[76%] aspect-square rounded-full border border-white/30" />
@@ -257,12 +257,12 @@ export default function App() {
                   <div className="relative"><p className="font-display text-3xl font-semibold tracking-[-.05em]">Think in systems.</p><p className="mt-2 max-w-xs text-sm leading-relaxed text-white/55">Understand the moving parts before trying to improve the whole.</p></div>
                 </Reveal>
                 <Reveal delay={.07} className="group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#102B49]/10 bg-[#E5F0F7] p-7">
-                  <div className="absolute -right-8 -top-8 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(50,178,165,.18),transparent_70%)]" />
+                  <div className="absolute -right-8 -top-8 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(53,106,230,.14),transparent_70%)]" />
                   <div className="relative flex items-center justify-between"><Layers3 size={22} className="text-blue-700" /><span className="text-[9px] font-bold uppercase tracking-[.2em] text-[#102B49]/40">02 / Design</span></div>
                   <div className="relative"><p className="font-display text-3xl font-semibold tracking-[-.05em]">Sweat the details.</p><p className="mt-2 max-w-xs text-sm leading-relaxed text-[#102B49]/60">The smallest decisions shape how a product feels to use.</p></div>
                 </Reveal>
                 <Reveal delay={.14} className="group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#102B49]/10 bg-white p-7 sm:col-span-2 lg:col-span-1">
-                  <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(49,159,154,.12),transparent_70%)]" />
+                  <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(53,106,230,.12),transparent_70%)]" />
                   <div className="relative flex items-center justify-between"><Rocket size={22} className="text-teal-700" /><span className="text-[9px] font-bold uppercase tracking-[.2em] text-[#102B49]/40">03 / Execution</span></div>
                   <div className="relative"><p className="font-display text-3xl font-semibold tracking-[-.05em]">Make it real.</p><p className="mt-2 max-w-xs text-sm leading-relaxed text-[#102B49]/60">A working experiment teaches more than an idea left on paper.</p></div>
                 </Reveal>
