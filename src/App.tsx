@@ -50,6 +50,20 @@ function SectionHeading({ label, title, description }: { label: string; title: R
   );
 }
 
+const ambientBars = Array.from({ length: 180 }, (_, index) => index);
+
+function AmbientBars() {
+  return (
+    <div className="ambient-bars" aria-hidden="true">
+      {ambientBars.map((bar) => (
+        <span className="ambient-bar-cell" key={bar}>
+          <i />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function Mark() {
   return <span className="brand-mark" aria-hidden="true">S<span>.</span></span>;
 }
@@ -107,6 +121,7 @@ export default function App() {
 
         <main id="main-content">
           <section id="home" className="hero-section">
+            <AmbientBars />
             <div className="hero-inner">
               <div className="hero-copy">
                 <Reveal>
@@ -152,6 +167,7 @@ export default function App() {
           </section>
 
           <section id="focus" className="focus-section section-pad">
+            <AmbientBars />
             <div className="section-topline">
               <SectionHeading
                 label="Areas of interest"
