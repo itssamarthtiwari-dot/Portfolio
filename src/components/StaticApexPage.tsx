@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowLeft, ArrowUpRight, Cpu, ShieldCheck, RefreshCw } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ShieldCheck, RefreshCw } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
@@ -136,23 +136,7 @@ export default function StaticApexPage() {
 
           <section className="apex-page-section">
             <Reveal>
-              <p className="apex-page-eyebrow">06 / Target hardware</p>
-              <h2 className="apex-page-h2">Designed around one dedicated machine.</h2>
-              <p className="apex-page-copy">The current hardware target for the full STATIC APEX build is the MSI Stealth A18 AI+ configuration below. Final performance and capability limits will be established through testing on the actual device.</p>
-            </Reveal>
-            <div className="apex-spec-table">
-              <div className="apex-spec"><span>Device</span><strong>MSI Stealth A18 AI+ · 18-inch</strong></div>
-              <div className="apex-spec"><span>Processor</span><strong>AMD Ryzen AI 9 365</strong></div>
-              <div className="apex-spec"><span>Graphics</span><strong>NVIDIA GeForce RTX 5080</strong></div>
-              <div className="apex-spec"><span>Memory</span><strong>32 GB DDR5</strong></div>
-              <div className="apex-spec"><span>Storage</span><strong>2 TB NVMe SSD</strong></div>
-              <div className="apex-spec"><span>Operating system</span><strong>Windows 11 Pro</strong></div>
-            </div>
-          </section>
-
-          <section className="apex-page-section">
-            <Reveal>
-              <p className="apex-page-eyebrow">07 / Development roadmap</p>
+              <p className="apex-page-eyebrow">06 / Development roadmap</p>
               <h2 className="apex-page-h2">Build the foundation before expanding the promise.</h2>
               <p className="apex-page-copy">Development is intended to proceed in testable stages. Each layer should be reliable before the next set of capabilities is added.</p>
             </Reveal>
@@ -163,7 +147,7 @@ export default function StaticApexPage() {
 
           <section className="apex-page-section">
             <Reveal>
-              <p className="apex-page-eyebrow">08 / Current status</p>
+              <p className="apex-page-eyebrow">07 / Current status</p>
               <h2 className="apex-page-h2">A defined direction. Engineering still ahead.</h2>
               <p className="apex-page-copy">STATIC APEX is currently at the planning and architecture-definition stage. The privacy model, offline-first direction, user-approved memory concept and one-way update approach are design decisions. The complete assistant, voice experience, memory engine, update gateway and integrations still need to be built and tested.</p>
               <div className="apex-status-note">Performance goals, including a fast everyday response experience, are targets to validate — not guarantees. The project will prioritize stability, security and useful results over adding features simply to make the capability list longer.</div>
