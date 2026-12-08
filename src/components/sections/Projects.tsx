@@ -18,10 +18,10 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
 
   if (i === 0) {
     return (
-      <div className={`${common} bg-[linear-gradient(150deg,#303741,#08090B_68%)]`}>
+      <div className={`${common} bg-[linear-gradient(150deg,#102A4C,#0B1F3A_68%)]`}>
         <div className="dark-grid absolute inset-0 opacity-40" />
         <div className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 sm:h-[320px] sm:w-[320px]">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_36%_30%,rgba(255,255,255,0.92),rgba(174,183,194,0.52)_32%,rgba(57,66,77,0.88)_62%,#08090B_78%)] shadow-[0_0_80px_rgba(174,183,194,0.28)]" />
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_36%_30%,rgba(255,255,255,0.92),rgba(185,216,255,0.52)_32%,rgba(16,42,76,0.88)_62%,#0B1F3A_78%)] shadow-[0_0_80px_rgba(185,216,255,0.28)]" />
           <div className="absolute inset-[18%] rounded-full border border-white/20" />
           <div className="absolute inset-[6%] rounded-full border border-slate-400/30" />
           <div className="absolute inset-[34%] rounded-full bg-[radial-gradient(circle_at_38%_32%,rgba(255,255,255,0.9),rgba(91,155,255,0.35)_48%,transparent_70%)] blur-[2px]" />
@@ -44,7 +44,7 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
 
   if (i === 1) {
     return (
-      <div className={`${common} bg-[linear-gradient(150deg,#F1F4F7,#E2E7EC_58%,#F8FAFC)]`}>
+      <div className={`${common} bg-[linear-gradient(150deg,#F4EDE0,#E8E0D2_58%,#FFF9F0)]`}>
         <div
           className="absolute inset-0 opacity-60"
           style={{
@@ -76,7 +76,7 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
   }
 
   return (
-    <div className={`${common} bg-[linear-gradient(150deg,#F8FAFC,#F1F4F7_62%,#E2E7EC)]`}>
+    <div className={`${common} bg-[linear-gradient(150deg,#FFF9F0,#F4EDE0_62%,#E8E0D2)]`}>
       <div
         className="absolute inset-0 opacity-70"
         style={{
@@ -90,7 +90,7 @@ function CoverArt({ i, hovered, reduced }: { i: number; hovered: boolean; reduce
           <div className="absolute inset-6 rounded-full border border-slate-400/30" />
           <div className="absolute inset-12 rounded-full border border-accent-500/40" />
           <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-500 shadow-[0_0_16px_rgba(125,137,150,0.55)]" />
-          <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-slate-500 shadow-[0_0_16px_rgba(174,183,194,0.5)]" />
+          <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-slate-500 shadow-[0_0_16px_rgba(185,216,255,0.5)]" />
           <span className="absolute left-0 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink-700" />
           <span className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-accent-400" />
         </div>
@@ -156,7 +156,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
               className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               style={{
                 background:
-                  'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(174,183,194,0.22), transparent 66%)',
+                  'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(185,216,255,0.22), transparent 66%)',
               }}
             />
             <div
