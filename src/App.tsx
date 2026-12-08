@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
+  ArrowDownRight, ArrowRight, ArrowUpRight, ArrowLeftRight, BrainCircuit, Code2, Cpu, Layers3, Mail, Menu, UserRoundCheck, X, Youtube,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
   { label: 'Work', href: '#work' },
+  { label: 'Focus', href: '#focus' },
+  { label: 'Inside APEX', href: '#apex-blueprint' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -104,7 +106,9 @@ export default function App() {
               <BrandLockup />
             </a>
 
-            <span className="nav-spacer" aria-hidden="true" />
+            <nav className="desktop-nav" aria-label="Main navigation">
+              {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+            </nav>
 
             <a href="#contact" className="nav-cta">
               Let's connect <ArrowUpRight size={15} />
@@ -149,7 +153,7 @@ export default function App() {
                 </Reveal>
                 <Reveal delay={0.12}>
                   <p className="hero-intro">
-                    I’m Samarth Tiwari. I explore practical AI and software, then turn what I learn into focused, useful projects. This is a collection of the ideas I’m developing and the work behind them.
+                    I’m Samarth Tiwari. I’m interested in what happens when ambitious ideas meet careful engineering. I explore practical AI and software, then turn that curiosity into focused projects — starting with STATIC APEX.
                   </p>
                 </Reveal>
                 <Reveal delay={0.18}>
@@ -187,7 +191,7 @@ export default function App() {
                 </Reveal>
               </div>
             </div>
-            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
+            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 05</span></div>
           </section>
 
           <section id="focus" className="focus-section section-pad">
@@ -234,7 +238,7 @@ export default function App() {
                   <span className="feature-label">PRIVATE BY DESIGN</span>
                   <div className="feature-orbit feature-orbit-a" />
                   <div className="feature-orbit feature-orbit-b" />
-                  <div className="feature-core"><BrainCircuit size={62} strokeWidth={1.1} /></div>
+                  <div className="feature-core"><span>APEX</span><small>PRIVATE SYSTEM</small></div>
                   
                 </div>
                 <div className="project-feature-content">
@@ -257,6 +261,79 @@ export default function App() {
                 </div>
               </motion.article>
             </Reveal>
+          </section>
+
+          <section id="apex-blueprint" className="apex-blueprint-section section-pad">
+            <div className="section-topline">
+              <SectionHeading
+                label="Inside STATIC APEX"
+                title={<>A considered system.<br /><em>Privacy at its centre.</em></>}
+                description="A visual overview of the architecture direction — what belongs on the device, what stays under user control and how outside information is handled."
+              />
+              <span className="section-index">03 — THE SYSTEM</span>
+            </div>
+
+            <Reveal className="apex-blueprint-panel">
+              <div className="apex-blueprint-meta">
+                <span>CONCEPTUAL ARCHITECTURE</span>
+                <span>DESIGN DIRECTION · NOT YET IMPLEMENTED</span>
+              </div>
+              <div className="apex-flow">
+                <article className="apex-node">
+                  <span className="apex-node-index">01 / CORE</span>
+                  <span className="apex-node-icon"><Cpu size={21} strokeWidth={1.6} /></span>
+                  <h3>Offline core</h3>
+                  <p>The assistant is designed to run on the dedicated device without relying on a constant cloud connection.</p>
+                </article>
+                <span className="apex-flow-connector" aria-hidden="true"><ArrowRight size={19} /><small>LOCAL</small></span>
+                <article className="apex-node">
+                  <span className="apex-node-index">02 / PERSONAL CONTEXT</span>
+                  <span className="apex-node-icon"><UserRoundCheck size={21} strokeWidth={1.6} /></span>
+                  <h3>Approved memory</h3>
+                  <p>Personal context remains reviewable and user-controlled, with approval for sensitive or uncertain details.</p>
+                </article>
+              </div>
+              <div className="apex-gateway">
+                <div className="apex-gateway-icon"><ArrowLeftRight size={19} /></div>
+                <div className="apex-gateway-copy">
+                  <span>SEPARATE UPDATE PATH</span>
+                  <h3>One-way world-update gateway</h3>
+                  <p>Relevant outside information is curated before it reaches the offline core. The core itself does not become continuously online.</p>
+                </div>
+                <span className="apex-gateway-flow">WORLD UPDATES <i /> REVIEWED <i /> OFFLINE CORE</span>
+              </div>
+              <p className="apex-blueprint-footnote">This diagram describes the intended design, not completed or currently operating functionality.</p>
+            </Reveal>
+
+            <div className="apex-journal">
+              <div className="apex-journal-heading">
+                <div>
+                  <p className="eyebrow"><span />Build journal</p>
+                  <h3>From a clear idea to a working system.</h3>
+                </div>
+                <span className="apex-journal-index">PROJECT NOTES / 01—03</span>
+              </div>
+              <div className="apex-journal-grid">
+                <article className="apex-journal-card">
+                  <span>01 / DIRECTION</span>
+                  <h4>Define the product</h4>
+                  <p>Establish the purpose, privacy boundaries and the everyday problems STATIC APEX should solve.</p>
+                  <small className="apex-journal-status">Direction established</small>
+                </article>
+                <article className="apex-journal-card">
+                  <span>02 / ARCHITECTURE</span>
+                  <h4>Map the system</h4>
+                  <p>Plan the offline core, approval-based memory and isolated one-way update gateway before implementation.</p>
+                  <small className="apex-journal-status">Architecture planning</small>
+                </article>
+                <article className="apex-journal-card">
+                  <span>03 / NEXT MILESTONE</span>
+                  <h4>Build and validate</h4>
+                  <p>Turn the specification into small working parts, then test reliability, privacy and real-world usefulness.</p>
+                  <small className="apex-journal-status is-next">Upcoming</small>
+                </article>
+              </div>
+            </div>
           </section>
 
           <section id="about" className="about-section section-pad">
