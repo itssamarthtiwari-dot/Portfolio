@@ -30,7 +30,7 @@ export default function Footer({ onOpenCommandPalette }: { onOpenCommandPalette:
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(170deg,#081B33,#04101F_72%)]" />
         <div className="absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.2),transparent_66%)] blur-3xl" />
-        <div className="absolute -bottom-24 right-0 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(22,184,166,0.14),transparent_66%)] blur-3xl" />
+        <div className="absolute -bottom-24 right-0 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(53,106,230,0.16),transparent_66%)] blur-3xl" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
         <div className="dark-grid absolute inset-0 opacity-20" />
         <span className="absolute -bottom-8 right-0 select-none whitespace-nowrap font-display text-[clamp(4rem,12vw,10rem)] font-bold leading-none text-stroke-dark opacity-50">
