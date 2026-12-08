@@ -928,14 +928,6 @@ html, body { background: #F7FBFF; color: #172B42; }
 .contact-button:hover { background: #DCEEFF; }
 .site-footer { border-color: #DCE8F3; background: linear-gradient(90deg,rgba(255,255,255,.9),rgba(220,238,255,.55),rgba(255,255,255,.9)); }
 .footer-top { color: #164E87; }
-.ambient-bar-cell i {
-  border-color: rgba(22,78,135,.15);
-  background: linear-gradient(180deg,rgba(117,185,242,.4),rgba(220,238,255,.9));
-}
-.ambient-bar-cell:hover i {
-  background: linear-gradient(180deg,rgba(22,78,135,.55),rgba(117,185,242,.85));
-  box-shadow: 0 5px 16px rgba(22,78,135,.14);
-}
 .mobile-nav { border-color: #DCE8F3; background: rgba(255,255,255,.98); }
 .mobile-nav a:last-child { color: #164E87; }
 @media (max-width: 700px) {
