@@ -4,10 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { 950:'#07162E', 900:'#07162E', 850:'#0B1D38', 800:'#102544', 700:'#183253', 600:'#27415F' },
-        accent: { 50:'#FFFFFF', 100:'#F7F9FC', 200:'#F0F4F9', 300:'#E8EEF7', 400:'#E8EEF7', 500:'#E8EEF7', 600:'#E8EEF7', 700:'#E8EEF7' },
-        teal: { 50:'#FFFFFF', 100:'#F7F9FC', 200:'#F0F4F9', 300:'#E8EEF7', 400:'#E8EEF7', 500:'#E8EEF7', 600:'#E8EEF7', 700:'#E8EEF7' },
-        cloud:'#E8EEF7', ice:'#FFFFFF', slate:'#07162E',
+        ink: { 950:'#0B1F3A', 900:'#0B1F3A', 850:'#102A4C', 800:'#16375E', 700:'#204C7A', 600:'#35638F' },
+        accent: { 50:'#FFF9F0', 100:'#F4EDE0', 200:'#E2EAF5', 300:'#B9D8FF', 400:'#7FB3FF', 500:'#356AE6', 600:'#2855C4', 700:'#1C3D7E' },
+        teal: { 50:'#FFF9F0', 100:'#F4EDE0', 200:'#E2EAF5', 300:'#B9D8FF', 400:'#7FB3FF', 500:'#356AE6', 600:'#2855C4', 700:'#1C3D7E' },
+        cloud:'#F4EDE0',
+        ice:'#FFF9F0',
+        slate: { 50:'#FFF9F0', 100:'#F4EDE0', 200:'#E8E0D2', 300:'#B9C7D8', 400:'#879BB4', 500:'#5A6E88', 600:'#3D5573', 700:'#263F5F', 800:'#16375E', 900:'#0B1F3A' },
       },
       fontFamily: {
         display:['"Space Grotesk"','Inter','sans-serif'],

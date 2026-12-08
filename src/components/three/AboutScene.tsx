@@ -8,9 +8,9 @@ import StudioEnvironment, { type StudioPanel } from './StudioEnvironment';
 const ABOUT_PANELS: StudioPanel[] = [
   { intensity: 1.7, position: [0, 5, 0], rotation: [Math.PI / 2, 0, 0], scale: [10, 10, 1], color: '#ffffff' },
   { intensity: 1.7, position: [-5, 0, -2], rotation: [0, Math.PI / 2, 0], scale: [8, 2, 1], color: '#2563EB' },
-  { intensity: 1.4, position: [5, 0, 2], rotation: [0, -Math.PI / 2, 0], scale: [8, 2, 1], color: '#16B8A6' },
-  { intensity: 0.8, position: [0, -4, 3], rotation: [-Math.PI / 2, 0, 0], scale: [6, 2, 1], color: '#123B68' },
-  { intensity: 1.7, position: [0, 1, 7], scale: [9, 6, 1], color: '#DFEAFF' },
+  { intensity: 1.4, position: [5, 0, 2], rotation: [0, -Math.PI / 2, 0], scale: [8, 2, 1], color: '#7FB3FF' },
+  { intensity: 0.8, position: [0, -4, 3], rotation: [-Math.PI / 2, 0, 0], scale: [6, 2, 1], color: '#16375E' },
+  { intensity: 1.7, position: [0, 1, 7], scale: [9, 6, 1], color: '#B9D8FF' },
 ];
 
 const EDGES = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1));
@@ -47,14 +47,14 @@ function LetterBlock({ position, color, emissive }: { position: [number, number,
 function Tower() {
   return (
     <group>
-      <LetterBlock position={[0, -1.4, 0]} color="#123B68" />
+      <LetterBlock position={[0, -1.4, 0]} color="#16375E" />
       <LetterBlock position={[0, -0.2, 0]} color="#1D4ED8" />
       <LetterBlock position={[0, 1, 0]} color="#5B9BFF" />
       <LetterBlock position={[0, 2.1, 0]} color="#B9D8FF" emissive="#2563EB" />
       <LetterBlock position={[1.7, -0.9, -0.6]} color="#2563EB" />
       <LetterBlock position={[1.7, 0.3, -0.6]} color="#5B9BFF" />
-      <LetterBlock position={[-1.7, -0.6, -0.4]} color="#0E7C74" />
-      <LetterBlock position={[-1.7, 0.6, -0.4]} color="#16B8A6" emissive="#087F78" />
+      <LetterBlock position={[-1.7, -0.6, -0.4]} color="#356AE6" />
+      <LetterBlock position={[-1.7, 0.6, -0.4]} color="#7FB3FF" emissive="#2855C4" />
     </group>
   );
 }
@@ -72,11 +72,11 @@ function Orbit() {
       </mesh>
       <mesh position={[3, 0, 0]}>
         <sphereGeometry args={[0.07, 16, 16]} />
-        <meshStandardMaterial color="#DFFAF5" emissive="#16B8A6" emissiveIntensity={2.6} />
+        <meshStandardMaterial color="#FFF9F0" emissive="#7FB3FF" emissiveIntensity={2.6} />
       </mesh>
       <mesh position={[3, 0, 0]} scale={3}>
         <sphereGeometry args={[0.07, 12, 12]} />
-        <meshBasicMaterial color="#16B8A6" transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color="#7FB3FF" transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
     </group>
   );
@@ -115,8 +115,8 @@ export default function AboutScene() {
       <Canvas frameloop={reduced ? 'demand' : active ? 'always' : 'never'} camera={{ position: [0, 0.7, 8.6], fov: 40 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} style={{ background: 'transparent' }}>
         <ambientLight intensity={0.38} />
         <spotLight position={[4, 7, 5]} angle={0.6} penumbra={1} intensity={95} color="#EAF3FF" />
-        <pointLight position={[-4, -2, 3]} intensity={24} color="#16B8A6" distance={16} />
-        <pointLight position={[0, 1.5, 6]} intensity={34} color="#DFEAFF" distance={22} decay={1.5} />
+        <pointLight position={[-4, -2, 3]} intensity={24} color="#7FB3FF" distance={16} />
+        <pointLight position={[0, 1.5, 6]} intensity={34} color="#B9D8FF" distance={22} decay={1.5} />
         <Float speed={1.15} rotationIntensity={0.28} floatIntensity={0.5}>
           <Tower />
         </Float>
