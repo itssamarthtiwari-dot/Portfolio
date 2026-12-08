@@ -202,6 +202,15 @@ export default function App() {
                   <h3>{project.name}</h3>
                   <p>{project.copy}</p>
                   <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                  <details className="project-details">
+                    <summary>Explore the project direction <ArrowDownRight size={15} /></summary>
+                    <div className="project-details-grid">
+                      <div><span>01 / FOUNDATION</span><h4>Local-first by design</h4><p>The core assistant is intended to run privately on the user's own device, without depending on a constant cloud connection.</p></div>
+                      <div><span>02 / PERSONAL CONTEXT</span><h4>User-controlled memory</h4><p>Personal context is designed to remain reviewable and under the user's control, with approval for sensitive or uncertain details.</p></div>
+                      <div><span>03 / WORLD UPDATES</span><h4>A one-way gateway</h4><p>Curated information can be brought in through a separate update path while the core system remains offline.</p></div>
+                    </div>
+                    <p className="project-details-note">These are design goals for a system in development, not claims that every feature is already complete.</p>
+                  </details>
                   <a className="project-link" href="mailto:getsamarthtiwari@gmail.com?subject=STATIC%20APEX">
                     Ask me about STATIC APEX <ArrowUpRight size={15} />
                   </a>
@@ -256,6 +265,7 @@ export default function App() {
             <a href="https://www.youtube.com/@itssamarthtiwari" target="_blank" rel="noreferrer">YouTube <ArrowUpRight size={12} /></a>
           </div>
           <span className="footer-copy">© {new Date().getFullYear()} Samarth Tiwari</span>
+          <a href="#home" className="footer-top">Back to top <ArrowUpRight size={13} /></a>
         </footer>
       </div>
     </MotionConfig>
