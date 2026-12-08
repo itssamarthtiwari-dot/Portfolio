@@ -211,9 +211,25 @@ section[id] { scroll-margin-top: 88px; }
   html { scroll-behavior: auto; }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-@media (hover: none) and (pointer: coarse) {
-  .cursor-hidden,.cursor-hidden * { cursor: auto !important; }
+@media (hover: hover) and (pointer: fine) {
+  html.cursor-hidden, html.cursor-hidden * { cursor: none !important; }
 }
+
+/* Minimal precision pointer: crisp arrow, reticle hover and a restrained motion trace. */
+.precision-cursor { width: 26px; height: 34px; margin: 0; opacity: 0; transform-origin: 2px 2px; transition: opacity .16s ease, filter .2s ease; filter: drop-shadow(0 2px 2px rgba(23,43,66,.18)); }
+.precision-cursor svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.precision-cursor.is-visible { opacity: 1; }
+.precision-cursor.is-active { width: 30px; height: 30px; margin: -2px 0 0 -2px; color: #164E87; filter: drop-shadow(0 2px 5px rgba(22,78,135,.2)); }
+.precision-cursor.is-text { width: 2px; height: 25px; margin: -12px 0 0 -1px; opacity: 1; }
+.precision-text-caret { display: block; width: 2px; height: 25px; border-radius: 2px; background: #164E87; box-shadow: 0 0 0 3px rgba(117,185,242,.16); }
+.precision-cursor.is-pressed { filter: drop-shadow(0 1px 1px rgba(23,43,66,.25)); }
+.precision-cursor-trail { display: flex; width: 34px; height: 14px; align-items: center; justify-content: flex-start; gap: 3px; margin: -7px 0 0 -34px; opacity: 0; transform-origin: 34px 7px; transition: opacity .18s ease; }
+.precision-cursor-trail span { display: block; height: 2px; border-radius: 2px; background: linear-gradient(90deg,rgba(53,166,217,0),#75B9F2); }
+.precision-cursor-trail span:nth-child(1) { width: 9px; opacity: .45; }
+.precision-cursor-trail span:nth-child(2) { width: 7px; opacity: .7; }
+.precision-cursor-trail span:nth-child(3) { width: 5px; opacity: .95; }
+.precision-cursor-trail.is-visible { opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .precision-cursor-trail { display: none !important; } }
 @media print {
   body { background: white !important; color: var(--ink) !important; }
   .site-header,.site-footer,canvas { display: none !important; }
