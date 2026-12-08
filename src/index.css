@@ -432,3 +432,103 @@ section[id] { scroll-margin-top: 88px; }
   .project-feature-visual { min-height: 235px; }
   .project-feature-content { padding: 25px 21px 29px; }
 }
+
+
+/* Final colour system — Crisp & Cool Tech with Soft Editorial Blue */
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --surface: #F9FAFB;
+  --ink: #0F172A;
+  --muted: #475569;
+  --blue: #007AFC;
+  --blue-dark: #0065D8;
+  --ice: #D0F1FE;
+  --powder: #96B5D1;
+  --cornflower: #97BEFF;
+  --aqua: #A3E4DB;
+  --navy: #00477B;
+  --line: #E4ECF3;
+}
+body { background: var(--paper); color: var(--ink); font-family: Inter, sans-serif; }
+::selection { background: rgba(0,122,252,.18); color: var(--ink); }
+.skip-link { background: var(--navy); }
+.brand-mark { background: var(--blue); }
+.brand-mark span { color: var(--ice); }
+.desktop-nav a::after,.eyebrow > span { background: var(--blue); }
+.nav-cta { background: var(--navy); }
+.nav-cta:hover { background: var(--blue); }
+.hero-section {
+  background: linear-gradient(112deg,#FFFFFF 0%,#FFFFFF 57%,#F9FAFB 100%);
+}
+.hero-section::before {
+  background-image: linear-gradient(rgba(0,122,252,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,122,252,.055) 1px,transparent 1px);
+}
+.hero-kicker,.eyebrow,.section-heading em,.hero-copy h1 em { color: var(--blue); }
+.status-dot,.note-dot { background: var(--blue); box-shadow: 0 0 0 4px rgba(0,122,252,.12); }
+.hero-copy h1 em,.section-heading em,.contact-panel h2 em {
+  color: var(--blue);
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 500;
+}
+.button-primary { background: var(--blue); box-shadow: 0 10px 24px rgba(0,122,252,.16); }
+.button-primary:hover { background: var(--blue-dark); }
+.text-link:hover,.hero-social a:hover,.desktop-nav a:hover,.footer-links a:hover { color: var(--blue); }
+.hero-art {
+  border-color: rgba(0,71,123,.08);
+  background: linear-gradient(145deg,#F9FCFF 0%,#D0F1FE 100%);
+  color: var(--navy);
+  box-shadow: 0 28px 70px -44px rgba(0,71,123,.28);
+}
+.hero-art::before {
+  background-image: linear-gradient(rgba(0,122,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,122,252,.07) 1px,transparent 1px);
+}
+.art-topline,.art-caption span,.art-side-label { color: #52718C; }
+.art-orbit { border-color: rgba(0,71,123,.2); }
+.orbit-two { border-color: rgba(0,122,252,.24); }
+.art-glow { background: radial-gradient(circle,rgba(151,190,255,.45),rgba(255,255,255,0) 72%); }
+.art-monogram { color: var(--navy); text-shadow: 0 18px 40px rgba(0,71,123,.1); }
+.art-monogram span { color: var(--blue); }
+.art-caption strong { color: var(--navy); }
+.floating-note { border-color: #DCEAF5; }
+.focus-icon { background: var(--ice); color: var(--navy); }
+.focus-row:hover { background: linear-gradient(90deg,rgba(208,241,254,.48),#FFFFFF); }
+.work-section { background: #F9FAFB; }
+.project-feature { border-color: #E3ECF4; background: #FFFFFF; }
+.project-feature-visual { background: linear-gradient(145deg,#D0F1FE 0%,#F9FCFF 82%); color: var(--blue); }
+.feature-grid {
+  background-image: linear-gradient(rgba(0,122,252,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(0,122,252,.075) 1px,transparent 1px);
+}
+.feature-label,.feature-index { color: #52718C; }
+.feature-orbit { border-color: rgba(0,71,123,.2); }
+.feature-core {
+  border-color: rgba(255,255,255,.95);
+  background: linear-gradient(145deg,#FFFFFF,#D0F1FE);
+  color: var(--blue);
+  box-shadow: 0 18px 48px rgba(0,122,252,.14);
+}
+.feature-meta { color: #647B91; }
+.feature-meta .project-status { background: #F9FAFB; }
+.project-tags span { border-color: #E3ECF4; background: #F9FAFB; color: #456078; }
+.project-link { border-color: rgba(0,122,252,.32); color: var(--blue); }
+.about-panel { border-color: #E3ECF4; background: linear-gradient(135deg,#F9FAFB,#EFF9FD); }
+.about-step { border-color: rgba(0,71,123,.12); }
+.about-step > span,.about-panel-foot { color: var(--navy); }
+.contact-panel { background: linear-gradient(115deg,#00477B 0%,#0067C9 100%); }
+.contact-decoration { border-color: rgba(208,241,254,.2); box-shadow: 0 0 0 42px rgba(208,241,254,.045),0 0 0 85px rgba(208,241,254,.03); }
+.eyebrow-light { color: var(--ice); }
+.eyebrow-light > span { background: var(--ice); }
+.contact-panel h2 em { color: var(--ice); }
+.contact-copy { color: rgba(255,255,255,.82); }
+.contact-button { background: #FFFFFF; color: var(--navy); }
+.contact-button:hover { background: var(--ice); }
+.site-footer { border-color: var(--line); }
+.focus-number,.project-title-row > span,.about-step > span {
+  font-family: Inter,sans-serif;
+  font-style: normal;
+}
+@media (max-width: 700px) {
+  .mobile-nav { border-color: #E3ECF4; background: rgba(255,255,255,.98); }
+  .mobile-nav a:last-child { color: var(--blue); }
+}
