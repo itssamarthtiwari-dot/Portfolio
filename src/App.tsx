@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Code2,
@@ -68,6 +68,25 @@ function BrandMark() {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
+    let active: HTMLElement | null = null;
+    const move = (event: PointerEvent) => {
+      const node = event.target instanceof Element ? event.target.closest<HTMLElement>('.group') : null;
+      if (active && active !== node) active.classList.remove('cursor-spotlight');
+      active = node;
+      if (!active) return;
+      const rect = active.getBoundingClientRect();
+      active.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+      active.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+      active.classList.add('cursor-spotlight');
+    };
+    const clear = () => { active?.classList.remove('cursor-spotlight'); active = null; };
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('blur', clear);
+    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('blur', clear); clear(); };
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -186,9 +205,13 @@ export default function App() {
           </section>
 
           <section aria-label="Areas of interest" className="overflow-hidden border-y border-[#102B49]/[.06] bg-[#245AA6] py-5 text-white">
-            <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-8 gap-y-4 px-5 text-[10px] font-bold uppercase tracking-[.22em] text-white/80 sm:justify-between sm:px-8">
-              <span className="text-white">Currently exploring</span>
-              {['Artificial intelligence', 'Product design', 'Software', 'Entrepreneurship', 'Creative technology'].map((item) => <span key={item} className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-white/80" />{item}</span>)}
+            <div className="explore-marquee relative mx-auto max-w-[1160px] overflow-hidden px-5 sm:px-8" aria-label="Currently exploring">
+              <div className="explore-marquee-track flex w-max items-center gap-10 text-[10px] font-bold uppercase tracking-[.22em] text-white/80">
+                {[0, 1].map((copy) => <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center gap-10 pr-10">
+                  <span className="text-white">Currently exploring</span>
+                  {['Artificial intelligence', 'Product design', 'Software', 'Entrepreneurship', 'Creative technology'].map((item) => <span key={item} className="inline-flex items-center gap-2 whitespace-nowrap"><span className="h-1 w-1 rounded-full bg-white/80" />{item}</span>)}
+                </div>)}
+              </div>
             </div>
           </section>
 
