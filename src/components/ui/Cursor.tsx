@@ -54,28 +54,13 @@ export default function Cursor() {
 
       const px = eased.x;
       const py = eased.y;
-      const influence = 138;
       const radius = 8;
-
       context.save();
-      context.globalCompositeOperation = 'multiply';
-
-      // One clean circular cursor, with quiet concentric contours.
-      for (let ring = 0; ring < 2; ring++) {
-        const r = radius + ring * 5;
-        context.beginPath();
-        context.arc(px, py, r, 0, Math.PI * 2);
-        context.strokeStyle = 'rgba(70, 151, 218, ' + (0.3 - ring * 0.09) + ')';
-        context.lineWidth = ring === 0 ? 1.1 : 0.7;
-        context.stroke();
-      }
-
-      const glow = context.createRadialGradient(px, py, 0, px, py, influence);
-      glow.addColorStop(0, 'rgba(169, 213, 250, 0.16)');
-      glow.addColorStop(0.32, 'rgba(185, 222, 250, 0.075)');
-      glow.addColorStop(1, 'rgba(220, 240, 255, 0)');
-      context.fillStyle = glow;
-      context.fillRect(px - influence, py - influence, influence * 2, influence * 2);
+      context.beginPath();
+      context.arc(px, py, radius, 0, Math.PI * 2);
+      context.strokeStyle = 'rgba(70, 151, 218, 0.62)';
+      context.lineWidth = 1.1;
+      context.stroke();
       context.restore();
     };
 
