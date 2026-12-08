@@ -117,12 +117,12 @@ export default function Cursor() {
   const size = isText ? 2 : isLink ? (state.pressed ? 52 : 68) : state.pressed ? 26 : 36;
   const height = isText ? (state.pressed ? 22 : 30) : size;
   const lensStyle: CSSProperties = isText
-    ? { width: size, height, borderRadius: 2, opacity: state.visible ? 1 : 0, background: '#2865B9', boxShadow: '0 0 10px rgba(40,101,185,.5)' }
+    ? { width: size, height, borderRadius: 2, opacity: state.visible ? 1 : 0, background: '#164E87', boxShadow: '0 0 10px rgba(117,185,242,.55)' }
     : {
         width: size, height, borderRadius: 9999, opacity: state.visible ? 1 : 0,
-        background: 'radial-gradient(circle at 32% 26%, rgba(255,255,255,.45), rgba(40,101,185,.12) 58%, rgba(7,22,46,.12) 100%)',
-        border: '1px solid rgba(40,101,185,.78)',
-        boxShadow: '0 0 0 1px rgba(7,22,46,.22), inset 0 0 18px rgba(255,255,255,.22), 0 8px 30px -10px rgba(7,22,46,.3)',
+        background: 'radial-gradient(circle at 32% 26%, rgba(255,255,255,.45), rgba(40,101,185,.12) 58%, rgba(23,43,66,.12) 100%)',
+        border: '1px solid rgba(22,78,135,.82)',
+        boxShadow: '0 0 0 1px rgba(23,43,66,.2), inset 0 0 18px rgba(255,255,255,.22), 0 8px 30px -10px rgba(23,43,66,.25)',
         backdropFilter: 'blur(3px) saturate(1.8) brightness(1.05)',
         WebkitBackdropFilter: 'blur(3px) saturate(1.8) brightness(1.05)',
       };
@@ -130,10 +130,10 @@ export default function Cursor() {
   return createPortal(
     <>
       <div ref={aura} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[99] hidden will-change-transform md:block">
-        <div style={{ opacity: state.visible ? 1 : 0 }} className="h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(53,106,230,.12),rgba(53,106,230,.035)_46%,transparent_70%)] transition-opacity duration-700" />
+        <div style={{ opacity: state.visible ? 1 : 0 }} className="h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(117,185,242,.14),rgba(22,78,135,.045)_46%,transparent_70%)] transition-opacity duration-700" />
       </div>
       <div ref={lens} aria-hidden style={lensStyle} className="pointer-events-none fixed left-0 top-0 z-[100] hidden items-center justify-center transition-[width,height,border-radius,opacity,box-shadow] duration-300 ease-out will-change-transform md:flex">
-        {!isText && <span className={`select-none whitespace-nowrap rounded-full bg-[#102B49]/90 px-2 py-[3px] text-[8px] font-semibold uppercase tracking-[.16em] text-white shadow-sm transition-opacity duration-200 ${isLink && state.label ? 'opacity-100' : 'opacity-0'}`}>{state.label}</span>}
+        {!isText && <span className={`select-none whitespace-nowrap rounded-full bg-[#172B42]/90 px-2 py-[3px] text-[8px] font-semibold uppercase tracking-[.16em] text-white shadow-sm transition-opacity duration-200 ${isLink && state.label ? 'opacity-100' : 'opacity-0'}`}>{state.label}</span>}
       </div>
       <div ref={dot} aria-hidden style={{ opacity: state.visible ? (isText ? 0 : .9) : 0 }} className="pointer-events-none fixed left-0 top-0 z-[101] hidden h-[4px] w-[4px] rounded-full bg-white mix-blend-difference transition-opacity duration-150 md:block" />
     </>,
