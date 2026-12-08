@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, ArrowLeftRight, BrainCircuit, Code2, Cpu, Layers3, Mail, Menu, UserRoundCheck, X, Youtube,
+  ArrowDownRight, ArrowRight, ArrowUpRight, ArrowLeftRight, BrainCircuit, Code2, Cpu, Layers3, Mail, Menu, UserCheck, X, Youtube,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
@@ -288,7 +288,7 @@ export default function App() {
                 <span className="apex-flow-connector" aria-hidden="true"><ArrowRight size={19} /><small>LOCAL</small></span>
                 <article className="apex-node">
                   <span className="apex-node-index">02 / PERSONAL CONTEXT</span>
-                  <span className="apex-node-icon"><UserRoundCheck size={21} strokeWidth={1.6} /></span>
+                  <span className="apex-node-icon"><UserCheck size={21} strokeWidth={1.6} /></span>
                   <h3>Approved memory</h3>
                   <p>Personal context remains reviewable and user-controlled, with approval for sensitive or uncertain details.</p>
                 </article>
