@@ -64,12 +64,14 @@ function AmbientBars() {
   );
 }
 
-function Mark() {
+function Mark({ large = false }: { large?: boolean }) {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <span className="brand-mark-letter">S</span>
-      <span className="brand-mark-orbit" />
-      <span className="brand-mark-dot" />
+    <span className={large ? 'brand-mark brand-mark-large' : 'brand-mark'} aria-hidden="true">
+      <svg viewBox="0 0 100 100" role="presentation" focusable="false">
+        <path className="mark-frame" d="M24 10H76Q90 10 90 24V76Q90 90 76 90H24Q10 90 10 76V24Q10 10 24 10Z" />
+        <path className="mark-stroke" d="M68 30C62 22 51 19 41 23C30 27 26 37 32 45C37 52 49 52 59 56C71 61 73 73 64 81C55 89 39 87 29 78" />
+        <path className="mark-accent" d="M70 19H82V31" />
+      </svg>
     </span>
   );
 }
@@ -156,23 +158,25 @@ export default function App() {
                     <a href="#about" className="text-link text-link-underlined">A little about me <ArrowDownRight size={16} /></a>
                   </div>
                 </Reveal>
-                <Reveal delay={0.22} className="hero-art-wrap hero-art-wrap-centered">
-                  <div className="hero-halo">
-                    <div className="hero-art hero-art-portrait">
-                      <div className="art-topline"><span>INDEPENDENTLY CURIOUS</span><span>ST / 001</span></div>
-                      <div className="art-orbit orbit-one" />
-                      <div className="art-orbit orbit-two" />
-                      <div className="art-glow" />
-                      <div className="art-monogram">S<span>.</span></div>
-                      <div className="art-caption"><span>IDEAS INTO</span><strong>Something real.</strong></div>
-                      <div className="art-side-label">LEARN · BUILD · REFINE</div>
+                <Reveal delay={0.22} className="hero-logo-wrap">
+                  <div className="hero-logo-stage" aria-label="Samarth Tiwari personal logo">
+                    <div className="logo-stage-grid" aria-hidden="true" />
+                    <div className="logo-stage-topline"><span>PERSONAL MARK</span><span>ST / 001</span></div>
+                    <div className="hero-logo-lockup">
+                      <Mark large />
+                      <div className="hero-logo-wordmark">
+                        <span>INDEPENDENT BUILDER</span>
+                        <strong>Samarth Tiwari<span>.</span></strong>
+                        <small>Ideas into something real.</small>
+                      </div>
                     </div>
+                    <div className="logo-stage-footer"><span>LEARN</span><i /><span>BUILD</span><i /><span>REFINE</span></div>
+                    <div className="logo-stage-accent" aria-hidden="true" />
                   </div>
                   <div className="hero-proof" aria-label="Portfolio highlights">
                     <div><strong>01</strong><span>Flagship project</span></div>
                     <div><strong>03</strong><span>Areas of focus</span></div>
                   </div>
-                  <div className="floating-note"><span className="note-dot" /><span>Currently building</span><strong>STATIC APEX</strong></div>
                 </Reveal>
                 <Reveal delay={0.28}>
                   <div className="hero-social hero-social-centered">
