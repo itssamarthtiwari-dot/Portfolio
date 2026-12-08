@@ -32,7 +32,7 @@ export default function About() {
             <p className="mt-7 max-w-md text-sm leading-[1.85] text-[#0B1F3A]/65">The goal isn't to look like I've already made it. It's to show the work, learn in public, and keep moving forward.</p>
             <div className="mt-12 flex items-center justify-between border-t border-[#0B1F3A]/12 pt-5">
               <span className="text-[9px] uppercase tracking-[0.24em] text-[#0B1F3A]/45">Learn · Build · Document</span>
-              <span className="font-serif text-2xl italic text-slate-300/80">01</span>
+              <span className="font-serif text-2xl italic text-[#356AE6]/70">01</span>
             </div>
           </div>
         </div>
