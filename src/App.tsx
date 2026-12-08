@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import StaticApexPage from '@/components/StaticApexPage';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
@@ -8,6 +9,7 @@ import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
   { label: 'Work', href: '#work' },
+  { label: 'Focus', href: '#focus' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -91,6 +93,8 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  if (window.location.pathname === '/static-apex' || window.location.pathname === '/static-apex/') return <StaticApexPage />;
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="site-shell min-h-screen overflow-hidden bg-white text-slate-950">
@@ -104,7 +108,9 @@ export default function App() {
               <BrandLockup />
             </a>
 
-            <span className="nav-spacer" aria-hidden="true" />
+            <nav className="desktop-nav" aria-label="Main navigation">
+              {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+            </nav>
 
             <a href="#contact" className="nav-cta">
               Let's connect <ArrowUpRight size={15} />
@@ -149,7 +155,7 @@ export default function App() {
                 </Reveal>
                 <Reveal delay={0.12}>
                   <p className="hero-intro">
-                    I’m Samarth Tiwari. I explore practical AI and software, then turn what I learn into focused, useful projects. This is a collection of the ideas I’m developing and the work behind them.
+                    I’m Samarth Tiwari. I’m interested in what happens when ambitious ideas meet careful engineering. I explore practical AI and software, then turn that curiosity into focused projects — starting with STATIC APEX.
                   </p>
                 </Reveal>
                 <Reveal delay={0.18}>
@@ -187,7 +193,7 @@ export default function App() {
                 </Reveal>
               </div>
             </div>
-            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
+            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 05</span></div>
           </section>
 
           <section id="focus" className="focus-section section-pad">
@@ -234,7 +240,7 @@ export default function App() {
                   <span className="feature-label">PRIVATE BY DESIGN</span>
                   <div className="feature-orbit feature-orbit-a" />
                   <div className="feature-orbit feature-orbit-b" />
-                  <div className="feature-core"><BrainCircuit size={62} strokeWidth={1.1} /></div>
+                  <div className="feature-core"><span>APEX</span><small>PRIVATE SYSTEM</small></div>
                   
                 </div>
                 <div className="project-feature-content">
@@ -251,9 +257,14 @@ export default function App() {
                     </div>
                     <p className="project-details-note">These are design goals for a system in development, not claims that every feature is already complete.</p>
                   </details>
-                  <a className="project-link" href="mailto:getsamarthtiwari@gmail.com?subject=STATIC%20APEX">
-                    Ask me about STATIC APEX <ArrowUpRight size={15} />
-                  </a>
+                  <div className="project-actions">
+                    <a className="project-link project-link-primary" href="/static-apex">
+                      Learn more about STATIC APEX <ArrowUpRight size={15} />
+                    </a>
+                    <a className="project-link project-link-secondary" href="mailto:getsamarthtiwari@gmail.com?subject=STATIC%20APEX">
+                      Ask me about the project <ArrowUpRight size={15} />
+                    </a>
+                  </div>
                 </div>
               </motion.article>
             </Reveal>

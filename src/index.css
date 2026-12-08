@@ -1541,3 +1541,88 @@ body { color: var(--ink); }
   .project-details[open] .project-details-grid { animation: none !important; }
   .mobile-toggle:hover, .project-details-grid > div:hover, .about-panel:hover { transform: none !important; }
 }
+
+
+/* APEX wordmark styling replaces the former decorative brain illustration */
+.feature-core { flex-direction: column; gap: 2px; }
+.feature-core > span {
+  color: #164E87;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+}
+.feature-core > small {
+  margin-top: 3px;
+  color: #718399;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+
+/* Focused STATIC APEX detail page and project-card action */
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 22px; }
+.project-link-primary { color: #164E87; font-weight: 700; }
+.project-link-secondary { color: #60758B; font-size: 12px; }
+.project-link-primary, .project-link-secondary { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: gap .25s ease, color .25s ease; }
+.project-link-primary:hover, .project-link-secondary:hover { gap: 12px; color: #087FCB; }
+.apex-page { min-height: 100vh; overflow: hidden; background: #fff; color: #172B42; }
+.apex-page-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; max-width: 1180px; margin: 0 auto; padding: 24px clamp(22px,5vw,64px); }
+.apex-page-brand { display: inline-flex; align-items: center; gap: 11px; color: #172B42; text-decoration: none; font-family: "Space Grotesk",sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -.02em; }
+.apex-page-brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #CFE2F3; border-radius: 11px; background: #EFF7FD; color: #164E87; font-size: 11px; letter-spacing: .1em; }
+.apex-back-link { display: inline-flex; align-items: center; gap: 8px; color: #526579; font-size: 12px; font-weight: 600; text-decoration: none; transition: color .2s ease, gap .2s ease; }
+.apex-back-link:hover { gap: 12px; color: #087FCB; }
+.apex-page-hero { position: relative; padding: clamp(76px,11vw,142px) 24px clamp(72px,9vw,112px); background: linear-gradient(125deg,#fff 0%,#F5FAFE 55%,#EAF4FC 100%); text-align: center; }
+.apex-page-hero::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(22,78,135,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,78,135,.04) 1px,transparent 1px); background-size: 46px 46px; mask-image: linear-gradient(to bottom,transparent,black 25%,black 75%,transparent); content: ""; pointer-events: none; }
+.apex-page-hero-inner { position: relative; max-width: 850px; margin: 0 auto; }
+.apex-page-kicker { display: inline-flex; align-items: center; gap: 9px; color: #526F8C; font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.apex-page-kicker i { width: 6px; height: 6px; border-radius: 50%; background: #35A6D9; box-shadow: 0 0 0 5px rgba(53,166,217,.12); }
+.apex-page-title { margin-top: 24px; color: #172B42; font-family: "Space Grotesk",sans-serif; font-size: clamp(48px,9vw,94px); font-weight: 600; letter-spacing: -.075em; line-height: .98; }
+.apex-page-title em { color: #397DAF; font-weight: 500; }
+.apex-page-lede { max-width: 690px; margin: 26px auto 0; color: #526579; font-size: clamp(14px,1.7vw,17px); line-height: 1.9; }
+.apex-page-hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 30px; }
+.apex-page-hero-meta span { padding: 8px 12px; border: 1px solid #DCE8F3; border-radius: 999px; background: rgba(255,255,255,.75); color: #526579; font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+.apex-page-content { max-width: 1120px; margin: 0 auto; padding: 0 clamp(22px,5vw,60px); }
+.apex-page-section { padding: clamp(64px,8vw,100px) 0; border-bottom: 1px solid #E7EEF5; }
+.apex-page-section:last-child { border-bottom: 0; }
+.apex-page-eyebrow { color: #397DAF; font-size: 9px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.apex-page-h2 { max-width: 760px; margin-top: 13px; color: #172B42; font-family: "Space Grotesk",sans-serif; font-size: clamp(30px,5vw,48px); font-weight: 600; letter-spacing: -.055em; line-height: 1.12; }
+.apex-page-copy { max-width: 760px; margin-top: 17px; color: #526579; font-size: 14px; line-height: 1.9; }
+.apex-page-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; margin-top: 32px; }
+.apex-info-card { padding: 24px; border: 1px solid #DCE8F3; border-radius: 16px; background: linear-gradient(145deg,#fff,#F7FBFF); }
+.apex-info-card-index { color: #8295A8; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.apex-info-card h3 { margin-top: 13px; color: #172B42; font-family: "Space Grotesk",sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -.03em; }
+.apex-info-card p { margin-top: 8px; color: #526579; font-size: 12px; line-height: 1.85; }
+.apex-architecture { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin-top: 34px; }
+.apex-architecture-card { position: relative; padding: 24px 20px; border: 1px solid #DCE8F3; border-radius: 16px; background: #fff; }
+.apex-architecture-card::after { position: absolute; top: 35px; right: -14px; z-index: 1; width: 14px; height: 1px; background: #9CC3E3; content: ""; }
+.apex-architecture-card:last-child::after { display: none; }
+.apex-architecture-card > span { color: #8295A8; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.apex-architecture-card h3 { margin-top: 20px; color: #172B42; font-family: "Space Grotesk",sans-serif; font-size: 17px; font-weight: 600; }
+.apex-architecture-card p { margin-top: 9px; color: #526579; font-size: 12px; line-height: 1.8; }
+.apex-principles { display: grid; gap: 0; margin-top: 30px; border-top: 1px solid #E4EDF5; }
+.apex-principle { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 16px; padding: 19px 0; border-bottom: 1px solid #E4EDF5; }
+.apex-principle > span { color: #397DAF; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.apex-principle h3 { color: #172B42; font-family: "Space Grotesk",sans-serif; font-size: 16px; font-weight: 600; }
+.apex-principle p { margin-top: 5px; color: #526579; font-size: 12px; line-height: 1.8; }
+.apex-spec-table { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 28px; border-top: 1px solid #DCE8F3; border-left: 1px solid #DCE8F3; }
+.apex-spec { padding: 17px 18px; border-right: 1px solid #DCE8F3; border-bottom: 1px solid #DCE8F3; }
+.apex-spec span { display: block; color: #8295A8; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.apex-spec strong { display: block; margin-top: 7px; color: #172B42; font-size: 13px; font-weight: 600; }
+.apex-status-note { margin-top: 28px; padding: 20px 22px; border: 1px solid #DCE8F3; border-radius: 14px; background: #F5FAFE; color: #526579; font-size: 12px; line-height: 1.8; }
+.apex-page-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1120px; margin: 0 auto; padding: 26px clamp(22px,5vw,60px) 38px; color: #8295A8; font-size: 10px; }
+.apex-page-footer a { color: #397DAF; font-weight: 700; text-decoration: none; }
+@media (max-width: 720px) {
+  .apex-page-grid, .apex-architecture, .apex-spec-table { grid-template-columns: 1fr; }
+  .apex-architecture-card::after { top: auto; right: auto; bottom: -14px; left: 30px; width: 1px; height: 14px; }
+  .apex-architecture-card:last-child::after { display: none; }
+  .apex-principle { grid-template-columns: 42px minmax(0,1fr); gap: 10px; }
+  .apex-page-header { padding-top: 18px; padding-bottom: 18px; }
+  .apex-page-footer { align-items: flex-start; flex-direction: column; }
+  .project-actions { align-items: flex-start; flex-direction: column; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-link-primary, .project-link-secondary, .apex-back-link { transition: none; }
+}

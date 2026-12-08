@@ -5,6 +5,7 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
  
+  "rewrites": [{ "source": "/static-apex", "destination": "/" }],
   "headers": [
     {
       "source": "/(.*)",
