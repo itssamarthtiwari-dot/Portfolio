@@ -56,7 +56,7 @@ export default function Hero() {
               <MagneticButton onClick={() => scrollToSection('projects', reduced)} ariaLabel="Explore my work">
                 Explore My Work <ArrowRight size={16} aria-hidden />
               </MagneticButton>
-              <MagneticButton variant="ghostLight" onClick={() => scrollToSection('about', reduced)} ariaLabel="Learn more about me">
+              <MagneticButton variant="ghost" onClick={() => scrollToSection('about', reduced)} ariaLabel="Learn more about me">
                 More About Me <ArrowDown size={15} aria-hidden />
               </MagneticButton>
             </motion.div>
