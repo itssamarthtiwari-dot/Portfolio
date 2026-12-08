@@ -88,3 +88,33 @@ html, body {
     background-image: radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(29,99,237,.12),transparent 72%);
   }
 }
+
+
+/* Refined interaction and motion system */
+:root { --navy: #111827; --blue: #1D63ED; --teal: #1D63ED; --paper: #F8FAFC; }
+html, body { background: #F8FAFC; color: #111827; }
+.portfolio-shell { background: linear-gradient(115deg,#F8FAFC 0%,#F8FAFC 52%,#EAF3FF 100%); }
+.hero-grid { background-image: linear-gradient(rgba(29,99,237,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(29,99,237,.055) 1px,transparent 1px); background-size: 66px 66px; }
+::selection { background: rgba(29,99,237,.18); color: #111827; }
+.nav-link { position: relative; transition: color .25s ease; }
+.nav-link::after { content:''; position:absolute; left:0; right:100%; bottom:-7px; height:1px; background:#1D63ED; transition:right .3s cubic-bezier(.2,.8,.2,1); }
+.nav-link:hover { color:#1D63ED; }
+.nav-link:hover::after { right:0; }
+.spotlight-card { isolation:isolate; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .spotlight-card::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; opacity:0; background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(29,99,237,.13),transparent 72%); transition:opacity .35s ease; }
+  .spotlight-card:hover::before { opacity:1; }
+  .hero-glow { animation: glow-drift 12s ease-in-out infinite alternate; }
+  .hero-orbit { animation: orbit-breathe 8s ease-in-out infinite alternate; }
+  .orbit-ring { animation: orbit-turn 28s linear infinite; }
+  .orbit-ring-two { animation: orbit-turn 36s linear infinite reverse; }
+  .project-orbit { animation: orbit-turn 30s linear infinite; }
+}
+@keyframes glow-drift { from { transform:translate3d(0,-12px,0) scale(.96); } to { transform:translate3d(-28px,22px,0) scale(1.08); } }
+@keyframes orbit-breathe { from { transform:scale(.96); opacity:.65; } to { transform:scale(1.06); opacity:1; } }
+@keyframes orbit-turn { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) {
+  .hero-glow,.hero-orbit,.orbit-ring,.orbit-ring-two,.project-orbit { animation:none !important; }
+  .spotlight-card::before { display:none; }
+}
+@media (hover:none) and (pointer:coarse) { .spotlight-card::before { display:none; } }
