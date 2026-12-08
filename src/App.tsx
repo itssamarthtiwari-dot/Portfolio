@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Compass,
-  Github, Layers3, Linkedin, Mail, Menu, Rocket, Sparkles, X, Youtube,
+  Layers3, Mail, Menu, Rocket, Sparkles, X,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
