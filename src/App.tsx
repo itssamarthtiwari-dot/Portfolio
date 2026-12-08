@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Compass,
+  ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Code2,
   Layers3, Mail, Menu, Rocket, Sparkles, X,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
