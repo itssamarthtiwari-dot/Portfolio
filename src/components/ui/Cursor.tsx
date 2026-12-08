@@ -60,33 +60,6 @@ export default function Cursor() {
       context.save();
       context.globalCompositeOperation = 'multiply';
 
-      // Fine vertical strands are gently pulled into the cursor's circular field.
-      const spacing = 13;
-      const first = Math.max(0, Math.floor((px - influence) / spacing));
-      const last = Math.min(Math.ceil(width / spacing), Math.ceil((px + influence) / spacing));
-      for (let column = first; column <= last; column++) {
-        const baseX = column * spacing;
-        context.beginPath();
-        for (let step = 0; step <= 48; step++) {
-          const y = (height / 48) * step;
-          const dx = baseX - px;
-          const dy = y - py;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          const falloff = Math.exp(-Math.pow(distance / influence, 2) * 2.1);
-          const pull = Math.exp(-Math.pow(distance / 72, 2));
-          const direction = dx === 0 ? 0 : -Math.sign(dx);
-          const x = baseX + direction * falloff * 17 - dx * pull * 0.23;
-          const bend = Math.exp(-Math.pow(dy / 125, 2)) * falloff;
-          const warpedX = x + direction * bend * 12;
-          if (step === 0) context.moveTo(warpedX, y);
-          else context.lineTo(warpedX, y);
-        }
-        const distanceFromCenter = Math.abs(baseX - px) / influence;
-        context.strokeStyle = 'rgba(91, 166, 226, ' + (0.025 + (1 - distanceFromCenter) * 0.105) + ')';
-        context.lineWidth = 0.8;
-        context.stroke();
-      }
-
       // One clean circular cursor, with quiet concentric contours.
       for (let ring = 0; ring < 2; ring++) {
         const r = radius + ring * 5;
