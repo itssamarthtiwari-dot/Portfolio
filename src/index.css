@@ -60,3 +60,31 @@ img,canvas,video { max-width: 100%; }
 }
 @keyframes explore-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .explore-marquee-track { animation: none !important; } }
+
+
+/* Nate Herk-inspired creator layout, expressed in Samarth's own visual identity. */
+:root {
+  --navy: #111827;
+  --blue: #1D63ED;
+  --teal: #1D63ED;
+  --paper: #F8FAFC;
+}
+html, body {
+  background: #F8FAFC;
+  color: #111827;
+}
+.portfolio-shell {
+  background: linear-gradient(115deg, #F8FAFC 0%, #F8FAFC 52%, #EAF3FF 100%);
+}
+.hero-grid {
+  background-image: linear-gradient(rgba(29,99,237,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(29,99,237,.055) 1px,transparent 1px);
+}
+::-webkit-scrollbar-track { background: #F8FAFC; }
+::-webkit-scrollbar-thumb { background: #A9C8F8; border-color: #F8FAFC; }
+::-webkit-scrollbar-thumb:hover { background: #1D63ED; }
+::selection { background: rgba(29,99,237,.18); color: #111827; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .portfolio-shell .group.cursor-spotlight {
+    background-image: radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(29,99,237,.12),transparent 72%);
+  }
+}
