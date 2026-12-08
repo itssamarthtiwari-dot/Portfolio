@@ -1626,3 +1626,13 @@ body { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .project-link-primary, .project-link-secondary, .apex-back-link { transition: none; }
 }
+
+
+/* Desktop-only custom cursor: fully suppress the native pointer while the
+   enhanced cursor is active. Touch and reduced-motion users keep the system cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html.cursor-hidden,
+  html.cursor-hidden * {
+    cursor: none !important;
+  }
+}
