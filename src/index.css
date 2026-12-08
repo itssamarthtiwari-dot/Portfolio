@@ -1743,3 +1743,22 @@ body { color: var(--ink); }
   .apex-node, .apex-journal-card { transition: none !important; }
   .apex-node:hover, .apex-journal-card:hover { transform: none !important; }
 }
+
+
+/* APEX wordmark styling replaces the former decorative brain illustration */
+.feature-core { flex-direction: column; gap: 2px; }
+.feature-core > span {
+  color: #164E87;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+}
+.feature-core > small {
+  margin-top: 3px;
+  color: #718399;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
