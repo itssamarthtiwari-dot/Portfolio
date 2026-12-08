@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowDownRight, ArrowUpRight, BrainCircuit, Mail, Menu, X, Youtube,
+  ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
