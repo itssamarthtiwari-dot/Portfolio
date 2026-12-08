@@ -154,12 +154,12 @@ export default function App() {
                 </Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <a href="#work" className="button-primary">Explore STATIC APEX <ArrowUpRight size={16} /></a>
-                    <a href="#about" className="text-link text-link-underlined">A little about me <ArrowDownRight size={16} /></a>
+                    <motion.a href="#work" className="button-primary" whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>Explore STATIC APEX <ArrowUpRight size={16} /></motion.a>
+                    <motion.a href="#about" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>A little about me <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.22} className="hero-logo-wrap">
-                  <div className="hero-logo-stage" aria-label="Samarth Tiwari personal logo">
+                  <motion.div className="hero-logo-stage" aria-label="Samarth Tiwari personal logo" whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 220, damping: 24 }}>
                     <div className="logo-stage-grid" aria-hidden="true" />
                     <div className="logo-stage-topline"><span>PERSONAL MARK</span></div>
                     <div className="hero-logo-lockup">
@@ -172,7 +172,7 @@ export default function App() {
                     </div>
                     <div className="logo-stage-footer"><span>LEARN</span><i /><span>BUILD</span><i /><span>REFINE</span></div>
                     <div className="logo-stage-accent" aria-hidden="true" />
-                  </div>
+                  </motion.div>
                   <div className="hero-proof" aria-label="Portfolio highlights">
                     <div><strong>01</strong><span>Flagship project</span></div>
                     <div><strong>03</strong><span>Areas of focus</span></div>
