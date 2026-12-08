@@ -1240,3 +1240,202 @@ a, button, summary { transition-timing-function: cubic-bezier(.2,.8,.2,1); }
     display: none;
   }
 }
+
+
+/* Refined personal identity — geometric ST monogram, no orbit/circle artwork */
+.brand-mark {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(117,185,242,.34);
+  border-radius: 11px;
+  background: linear-gradient(145deg,#1B3A59,#172B42);
+  box-shadow: 0 7px 18px rgba(23,43,66,.14);
+}
+.brand-mark svg { display: block; width: 100%; height: 100%; padding: 5px; overflow: visible; }
+.brand-mark .mark-frame { fill: none; stroke: rgba(220,238,255,.42); stroke-width: 2; }
+.brand-mark .mark-stroke { fill: none; stroke: #F7FBFF; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.brand-mark .mark-accent { fill: none; stroke: #75B9F2; stroke-width: 5; stroke-linecap: square; stroke-linejoin: miter; }
+.brand-mark-large {
+  width: 148px;
+  height: 148px;
+  flex: 0 0 148px;
+  border-radius: 27px;
+  border-color: rgba(117,185,242,.48);
+  background: linear-gradient(145deg,#1D4264 0%,#172B42 72%);
+  box-shadow: 0 24px 54px rgba(23,43,66,.18), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.brand-mark-large svg { padding: 17px; }
+.brand-mark-large .mark-frame { stroke-width: 1.5; }
+.brand-mark-large .mark-stroke { stroke-width: 7; stroke-dasharray: 240; stroke-dashoffset: 240; animation: monogram-draw 1.5s .2s cubic-bezier(.22,1,.36,1) forwards; }
+.brand-mark-large .mark-accent { stroke-dasharray: 36; stroke-dashoffset: 36; animation: monogram-draw 0.7s 1s ease forwards; }
+.hero-logo-wrap {
+  width: min(100%, 590px);
+  margin: 34px auto 0;
+}
+.hero-logo-stage {
+  position: relative;
+  display: grid;
+  min-height: 260px;
+  place-items: center;
+  overflow: hidden;
+  padding: 38px 28px 28px;
+  border: 1px solid rgba(117,185,242,.3);
+  border-radius: 22px;
+  background: linear-gradient(135deg,#FFFFFF 0%,#F7FBFF 54%,#EAF4FF 100%);
+  box-shadow: 0 28px 70px rgba(23,43,66,.075), inset 0 1px 0 #fff;
+  isolation: isolate;
+}
+.logo-stage-grid {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: linear-gradient(rgba(22,78,135,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,78,135,.045) 1px,transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(110deg,transparent 5%,black 55%,transparent 100%);
+  animation: grid-drift 18s linear infinite;
+}
+.logo-stage-topline {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  left: 24px;
+  display: flex;
+  justify-content: space-between;
+  color: #8298AE;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.hero-logo-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  animation: logo-arrive .9s .12s both cubic-bezier(.22,1,.36,1);
+}
+.hero-logo-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.hero-logo-wordmark > span {
+  color: #6D89A3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.hero-logo-wordmark strong {
+  color: #172B42;
+  font-family: "Space Grotesk",sans-serif;
+  font-size: clamp(25px,4.2vw,42px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+}
+.hero-logo-wordmark strong span { color: #75B9F2; }
+.hero-logo-wordmark small {
+  color: #526579;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: .01em;
+}
+.logo-stage-footer {
+  position: absolute;
+  bottom: 19px;
+  left: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6D89A3;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.logo-stage-footer i {
+  width: 16px;
+  height: 1px;
+  background: #A8CFF1;
+}
+.logo-stage-accent {
+  position: absolute;
+  top: -65px;
+  right: -65px;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(117,185,242,.28);
+  transform: rotate(45deg);
+  animation: accent-turn 24s linear infinite;
+}
+.hero-logo-wrap .hero-proof {
+  margin: 16px auto 0;
+  border-radius: 13px;
+  box-shadow: 0 12px 30px rgba(23,43,66,.055);
+}
+.hero-logo-wrap .hero-proof > div { min-height: 60px; }
+.hero-logo-wrap .hero-proof strong { color: #164E87; }
+
+/* Motion system: deliberate entrance, responsive micro-interactions and reduced-motion support */
+.brand-mark { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.brand:hover .brand-mark, .footer-brand:hover .brand-mark { transform: translateY(-2px) rotate(-3deg); box-shadow: 0 12px 24px rgba(23,43,66,.2); }
+.nav-wrap { transition: border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+.hero-kicker { animation: fade-rise .7s .04s both; }
+.hero-copy h1 { animation: fade-rise .85s .12s both; }
+.hero-intro { animation: fade-rise .8s .22s both; }
+.hero-actions { animation: fade-rise .8s .3s both; }
+.hero-logo-stage { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease, border-color .5s ease; }
+.hero-logo-stage:hover { transform: translateY(-5px); border-color: rgba(117,185,242,.6); box-shadow: 0 34px 80px rgba(23,43,66,.12); }
+.hero-proof > div { transition: background .3s ease, transform .3s ease; }
+.hero-proof > div:hover { background: #F1F7FF; transform: translateY(-2px); }
+.section-topline, .focus-row, .project-feature, .about-layout, .contact-panel { animation: fade-rise .8s both; }
+.section-topline { animation-delay: .04s; }
+.focus-row:nth-child(2) { animation-delay: .08s; }
+.focus-row:nth-child(3) { animation-delay: .16s; }
+.focus-row:nth-child(4) { animation-delay: .24s; }
+.project-feature { transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease; }
+.project-feature:hover { transform: translateY(-5px); }
+.about-step { transition: transform .3s ease, background .3s ease, padding .3s ease; }
+.about-step:hover { transform: translateX(4px); }
+.contact-panel { transition: box-shadow .45s ease, transform .45s ease; }
+.contact-panel:hover { box-shadow: 0 30px 70px rgba(23,43,66,.12); }
+.footer-brand .brand-mark { transition: transform .3s ease; }
+
+@keyframes monogram-draw { to { stroke-dashoffset: 0; } }
+@keyframes logo-arrive { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes fade-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes grid-drift { from { background-position: 0 0; } to { background-position: 32px 32px; } }
+@keyframes accent-turn { to { transform: rotate(405deg); } }
+
+@media (max-width: 700px) {
+  .hero-logo-wrap { width: min(100%, 460px); margin-top: 25px; }
+  .hero-logo-stage { min-height: 205px; padding: 34px 17px 24px; border-radius: 17px; }
+  .hero-logo-lockup { gap: 15px; }
+  .brand-mark-large { width: 92px; height: 92px; flex-basis: 92px; border-radius: 19px; }
+  .brand-mark-large svg { padding: 11px; }
+  .hero-logo-wordmark > span { font-size: 7px; }
+  .hero-logo-wordmark strong { font-size: clamp(20px,6vw,29px); }
+  .hero-logo-wordmark small { font-size: 9px; }
+  .logo-stage-topline { top: 15px; right: 16px; left: 16px; font-size: 7px; }
+  .logo-stage-footer { bottom: 14px; left: 17px; gap: 7px; font-size: 7px; }
+  .logo-stage-footer i { width: 10px; }
+  .hero-logo-wrap .hero-proof { margin-top: 12px; }
+}
+@media (max-width: 380px) {
+  .hero-logo-lockup { gap: 11px; }
+  .brand-mark-large { width: 78px; height: 78px; flex-basis: 78px; border-radius: 16px; }
+  .hero-logo-wordmark strong { font-size: 20px; }
+  .hero-logo-wordmark small { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark-large .mark-stroke, .brand-mark-large .mark-accent,
+  .hero-logo-lockup, .logo-stage-grid, .logo-stage-accent,
+  .hero-kicker, .hero-copy h1, .hero-intro, .hero-actions,
+  .section-topline, .focus-row, .project-feature, .about-layout, .contact-panel {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .hero-logo-stage:hover, .project-feature:hover { transform: none; }
+}
