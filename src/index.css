@@ -1541,3 +1541,205 @@ body { color: var(--ink); }
   .project-details[open] .project-details-grid { animation: none !important; }
   .mobile-toggle:hover, .project-details-grid > div:hover, .about-panel:hover { transform: none !important; }
 }
+
+
+/* STATIC APEX: architecture and build journal — added without changing the existing visual system */
+.desktop-nav { gap: clamp(14px, 2.1vw, 28px); }
+.desktop-nav a { white-space: nowrap; }
+.apex-blueprint-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 104px;
+  padding-bottom: 112px;
+  background: linear-gradient(118deg, #FFFFFF 0%, #F7FBFF 58%, #EAF4FC 100%);
+}
+.apex-blueprint-section::before {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(22,78,135,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(22,78,135,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.apex-blueprint-section > * { position: relative; z-index: 1; }
+.apex-blueprint-panel {
+  margin-top: 46px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid #DCE8F3;
+  border-radius: 22px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 24px 70px -52px rgba(23,43,66,.32);
+  backdrop-filter: blur(14px);
+}
+.apex-blueprint-meta, .apex-journal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.apex-blueprint-meta { padding-bottom: 18px; border-bottom: 1px solid #E4EDF5; }
+.apex-blueprint-meta span, .apex-journal-index {
+  color: #718399;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.apex-blueprint-meta span:last-child { color: #164E87; text-align: right; }
+.apex-flow {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 84px minmax(0,1fr);
+  align-items: stretch;
+  gap: 16px;
+  padding: 24px 0;
+}
+.apex-node {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #DCE8F3;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #FFFFFF, #F7FBFF);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.apex-node:hover { transform: translateY(-3px); border-color: #BBD8EF; box-shadow: 0 16px 36px -28px rgba(22,78,135,.35); }
+.apex-node-index, .apex-gateway-copy > span, .apex-journal-card > span {
+  color: #718399;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.apex-node-icon, .apex-gateway-icon {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 22px;
+  border: 1px solid #CFE2F3;
+  border-radius: 13px;
+  background: #EAF4FC;
+  color: #164E87;
+}
+.apex-node h3, .apex-gateway-copy h3 {
+  margin-top: 17px;
+  color: #172B42;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.apex-node p, .apex-gateway-copy p {
+  max-width: 440px;
+  margin-top: 8px;
+  color: #526579;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.apex-flow-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #164E87;
+}
+.apex-flow-connector::before, .apex-flow-connector::after {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, #A8C9E6);
+  content: "";
+}
+.apex-flow-connector small { color: #8295A8; font-size: 8px; font-weight: 800; letter-spacing: .16em; }
+.apex-gateway {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid rgba(117,185,242,.52);
+  border-radius: 16px;
+  background: linear-gradient(105deg, #F1F7FD, #FFFFFF);
+}
+.apex-gateway-icon { flex: 0 0 44px; margin: 0; }
+.apex-gateway-copy { min-width: 0; flex: 1; }
+.apex-gateway-copy h3 { margin-top: 5px; font-size: 17px; }
+.apex-gateway-copy p { max-width: 620px; margin-top: 5px; font-size: 12px; }
+.apex-gateway-flow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #526579;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  white-space: nowrap;
+}
+.apex-gateway-flow i { width: 18px; height: 1px; background: #75B9F2; }
+.apex-blueprint-footnote { margin-top: 15px; color: #8191A3; font-size: 10px; line-height: 1.6; }
+.apex-journal { margin-top: 64px; }
+.apex-journal-heading { align-items: end; margin-bottom: 22px; }
+.apex-journal-heading h3 {
+  margin-top: 12px;
+  color: #172B42;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+}
+.apex-journal-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.apex-journal-card {
+  display: flex;
+  min-height: 218px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  border: 1px solid #DCE8F3;
+  border-radius: 15px;
+  background: rgba(255,255,255,.78);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.apex-journal-card:hover { transform: translateY(-3px); border-color: #BBD8EF; box-shadow: 0 18px 38px -30px rgba(22,78,135,.3); }
+.apex-journal-card h4 {
+  margin-top: 18px;
+  color: #172B42;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.apex-journal-card p { margin-top: 8px; color: #526579; font-size: 12px; line-height: 1.75; }
+.apex-journal-status {
+  margin-top: auto;
+  padding-top: 16px;
+  color: #164E87;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.apex-journal-status.is-next { color: #718399; }
+@media (max-width: 760px) {
+  .apex-blueprint-section { padding-top: 76px; padding-bottom: 82px; }
+  .apex-flow { grid-template-columns: 1fr; gap: 10px; }
+  .apex-flow-connector { min-height: 38px; flex-direction: row; }
+  .apex-flow-connector::before, .apex-flow-connector::after { width: 30px; height: 1px; background: linear-gradient(to right, transparent, #A8C9E6); }
+  .apex-flow-connector svg { transform: rotate(90deg); }
+  .apex-gateway { align-items: flex-start; flex-wrap: wrap; }
+  .apex-gateway-flow { width: 100%; padding-left: 62px; white-space: normal; }
+  .apex-journal-grid { grid-template-columns: 1fr; }
+  .apex-journal-card { min-height: 185px; }
+  .apex-journal-heading { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 700px) {
+  .apex-blueprint-panel { padding: 16px; border-radius: 17px; }
+  .apex-blueprint-meta { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .apex-blueprint-meta span:last-child { text-align: left; }
+  .apex-node { padding: 20px; }
+  .apex-gateway { gap: 13px; padding: 17px; }
+  .apex-gateway-copy h3 { font-size: 16px; }
+  .apex-gateway-flow { padding-left: 0; }
+  .apex-journal { margin-top: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apex-node, .apex-journal-card { transition: none !important; }
+  .apex-node:hover, .apex-journal-card:hover { transform: none !important; }
+}
