@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Layers3,
-  Mail, Menu, Rocket, X, Youtube,
+  ArrowDownRight, ArrowUpRight, BrainCircuit, Mail, Menu, X, Youtube,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
@@ -19,28 +18,13 @@ const focus = [
   { number: '03', icon: Layers3, title: 'Product thinking', copy: 'Turning ambitious ideas into focused products people can actually use.' },
 ];
 
-const projects = [
-  {
-    number: '01',
-    name: 'STATIC APEX',
-    category: 'Personal AI system',
-    status: 'In development',
-    copy: 'A privacy-first personal AI system designed around a local, offline core and a carefully controlled one-way gateway for world updates.',
-    tags: ['Local-first AI', 'Privacy', 'System design'],
-    icon: BrainCircuit,
-    theme: 'blue',
-  },
-  {
-    number: '02',
-    name: 'Personal portfolio',
-    category: 'Digital experience',
-    status: 'Live',
-    copy: 'A home for my work, experiments and learning journey — built to evolve as I make and share more things.',
-    tags: ['Web design', 'Frontend', 'Personal brand'],
-    icon: Code2,
-    theme: 'white',
-  },
-];
+const project = {
+  name: 'STATIC APEX',
+  category: 'Flagship project · Personal AI system',
+  status: 'In development',
+  copy: 'A privacy-first personal AI system designed around a local, offline core, user-controlled memory and a carefully controlled one-way gateway for world updates.',
+  tags: ['Local-first AI', 'Privacy by design', 'Adaptive intelligence'],
+};
 
 function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
@@ -129,17 +113,17 @@ export default function App() {
                   <p className="hero-kicker"><span className="status-dot" /> Exploring AI, technology & ideas</p>
                 </Reveal>
                 <Reveal delay={0.06}>
-                  <h1>I’m curious about what’s possible. <em>I’m here to build it.</em></h1>
+                  <h1>I’m exploring what AI can do. <em>Then building it.</em></h1>
                 </Reveal>
                 <Reveal delay={0.12}>
                   <p className="hero-intro">
-                    I’m Samarth — exploring artificial intelligence, software and product development. This is where I share what I’m learning, what I’m building and what comes next.
+                    I’m Samarth. I’m interested in practical AI, thoughtful technology and turning ambitious ideas into useful systems. Follow along as I learn, experiment and build.
                   </p>
                 </Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions">
-                    <a href="#work" className="button-primary">Explore my work <ArrowUpRight size={16} /></a>
-                    <a href="#about" className="text-link">A little about me <ArrowDownRight size={16} /></a>
+                    <a href="#work" className="button-primary">Explore STATIC APEX <ArrowUpRight size={16} /></a>
+                    <a href="#about" className="text-link">Meet Samarth <ArrowDownRight size={16} /></a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.24}>
@@ -172,7 +156,7 @@ export default function App() {
               <SectionHeading
                 label="What I'm up to"
                 title={<>Learning out loud.<br /><em>Building with purpose.</em></>}
-                description="A few areas I keep coming back to — and the ideas I’m putting time into."
+                description="The subjects shaping what I learn, explore and build."
               />
               <span className="section-index">01 — THE FOCUS</span>
             </div>
@@ -196,37 +180,34 @@ export default function App() {
           <section id="work" className="work-section section-pad">
             <div className="section-topline">
               <SectionHeading
-                label="Selected work"
-                title={<>A few things<br /><em>taking shape.</em></>}
-                description="Projects I’m working on and the ideas behind them. I’ll add more as they become ready to share."
+                label="Featured project"
+                title={<>One idea.<br /><em>Built with intention.</em></>}
+                description="The main project I’m putting my energy into right now."
               />
               <span className="section-index">02 — THE WORK</span>
             </div>
 
-            <div className="project-grid">
-              {projects.map((project, index) => {
-                const Icon = project.icon;
-                return (
-                  <Reveal key={project.number} delay={index * 0.08}>
-                    <motion.article className={'project-card project-' + project.theme} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}>
-                      <div className="project-visual">
-                        <div className="project-visual-top"><span>{project.category}</span><span>{project.number}</span></div>
-                        <div className="project-visual-shape"><div className="shape-ring ring-a" /><div className="shape-ring ring-b" /><Icon size={58} strokeWidth={1.15} /></div>
-                        <span className="project-status"><i />{project.status}</span>
-                      </div>
-                      <div className="project-content">
-                        <div className="project-title-row"><h3>{project.name}</h3><span>{project.number}</span></div>
-                        <p>{project.copy}</p>
-                        <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                        <a className="project-link" href={project.theme === 'blue' ? 'mailto:getsamarthtiwari@gmail.com?subject=STATIC%20APEX' : 'https://www.samarthtiwari.com'} target={project.theme === 'white' ? '_blank' : undefined} rel={project.theme === 'white' ? 'noreferrer' : undefined}>
-                          {project.theme === 'blue' ? 'Ask me about the project' : 'Visit the website'} <ArrowUpRight size={15} />
-                        </a>
-                      </div>
-                    </motion.article>
-                  </Reveal>
-                );
-              })}
-            </div>
+            <Reveal className="project-feature-wrap">
+              <motion.article className="project-feature" whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}>
+                <div className="project-feature-visual">
+                  <div className="feature-grid" />
+                  <span className="feature-label">PRIVATE BY DESIGN</span>
+                  <div className="feature-orbit feature-orbit-a" />
+                  <div className="feature-orbit feature-orbit-b" />
+                  <div className="feature-core"><BrainCircuit size={62} strokeWidth={1.1} /></div>
+                  <span className="feature-index">SA / 001</span>
+                </div>
+                <div className="project-feature-content">
+                  <div className="feature-meta"><span>{project.category}</span><span className="project-status"><i />{project.status}</span></div>
+                  <h3>{project.name}</h3>
+                  <p>{project.copy}</p>
+                  <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                  <a className="project-link" href="mailto:getsamarthtiwari@gmail.com?subject=STATIC%20APEX">
+                    Ask me about STATIC APEX <ArrowUpRight size={15} />
+                  </a>
+                </div>
+              </motion.article>
+            </Reveal>
           </section>
 
           <section id="about" className="about-section section-pad">
@@ -238,7 +219,7 @@ export default function App() {
                   I’m interested in how technology can make people more capable — from useful AI systems to thoughtful software and products.
                 </p>
                 <p className="about-copy">
-                  I enjoy starting with a question, understanding how things work and then trying to make something real. This site is a record of that process: the experiments, the projects and the progress along the way.
+                  I enjoy starting with a question, understanding how things work and then trying to make something real. This site is where I share that journey — including the ideas, decisions and progress behind STATIC APEX.
                 </p>
                 <a href="mailto:getsamarthtiwari@gmail.com" className="text-link about-link">Say hello <ArrowUpRight size={16} /></a>
               </Reveal>
@@ -248,7 +229,7 @@ export default function App() {
                   <div className="about-step"><span>01</span><div><strong>Stay curious</strong><p>Ask better questions before reaching for an answer.</p></div></div>
                   <div className="about-step"><span>02</span><div><strong>Make it useful</strong><p>Keep the goal clear and the experience simple.</p></div></div>
                   <div className="about-step"><span>03</span><div><strong>Keep improving</strong><p>Test, learn and make the next version better.</p></div></div>
-                  <div className="about-panel-foot"><span>IDEAS → EXPERIMENTS → PRODUCTS</span><ArrowUpRight size={17} /></div>
+                  <div className="about-panel-foot"><span>LEARN → BUILD → SHARE</span><ArrowUpRight size={17} /></div>
                 </div>
               </Reveal>
             </div>
