@@ -65,7 +65,25 @@ function AmbientBars() {
 }
 
 function Mark() {
-  return <span className="brand-mark" aria-hidden="true">S<span>.</span></span>;
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <span className="brand-mark-letter">S</span>
+      <span className="brand-mark-orbit" />
+      <span className="brand-mark-dot" />
+    </span>
+  );
+}
+
+function BrandLockup({ footer = false }: { footer?: boolean }) {
+  return (
+    <span className={footer ? 'brand-lockup brand-lockup-footer' : 'brand-lockup'}>
+      <Mark />
+      <span className="brand-copy">
+        <strong>Samarth Tiwari</strong>
+        <small>Ideas into something real.</small>
+      </span>
+    </span>
+  );
 }
 
 export default function App() {
@@ -80,9 +98,8 @@ export default function App() {
 
         <header className="site-header">
           <div className="nav-wrap">
-            <a href="#home" className="brand" aria-label="Samarth Tiwari home">
-              <Mark />
-              <span>Samarth Tiwari</span>
+            <a href="#home" className="brand" aria-label="Samarth Tiwari — Ideas into something real">
+              <BrandLockup />
             </a>
 
             <span className="nav-spacer" aria-hidden="true" />
@@ -277,7 +294,7 @@ export default function App() {
         </main>
 
         <footer className="site-footer">
-          <a href="#home" className="footer-brand"><Mark /><span>Samarth Tiwari</span></a>
+          <a href="#home" className="footer-brand" aria-label="Samarth Tiwari home"><BrandLockup footer /></a>
           <span className="footer-note">Exploring. Building. Improving.</span>
           <div className="footer-links">
             {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
