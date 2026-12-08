@@ -24,15 +24,15 @@ export default function About() {
           <div className="mt-10 flex items-center gap-4"><span aria-hidden className="h-px w-12 bg-ink-900/15" /><p className="font-serif text-xl italic text-ink-700">Samarth Tiwari</p></div>
         </div>
 
-        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(145deg,#303741,#171A1F_58%,#08090B)] p-7 text-white shadow-[0_35px_90px_-45px_rgba(8,9,11,0.32)] sm:p-10">
-          <div aria-hidden className="dark-grid absolute inset-0 opacity-25" />
+        <div className="relative overflow-hidden rounded-[2rem] border border-[#356AE6]/10 bg-[linear-gradient(145deg,#FFF9F0,#EAF2FF_58%,#F4EDE0)] p-7 text-[#0B1F3A] shadow-[0_35px_90px_-45px_rgba(11,31,58,0.2)] sm:p-10">
+          <div aria-hidden className="blue-grid absolute inset-0 opacity-35" />
           <div className="relative">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-slate-300/80">A simple operating principle</p>
-            <p className="mt-8 max-w-md font-display text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-4xl">Stay curious.<br /><span className="font-serif font-normal italic text-slate-200">Make things real.</span></p>
-            <p className="mt-7 max-w-md text-sm leading-[1.85] text-white/60">The goal isn't to look like I've already made it. It's to show the work, learn in public, and keep moving forward.</p>
-            <div className="mt-12 flex items-center justify-between border-t border-white/15 pt-5">
-              <span className="text-[9px] uppercase tracking-[0.24em] text-white/45">Learn · Build · Document</span>
-              <span className="font-serif text-2xl italic text-slate-300/80">01</span>
+            <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#356AE6]/70">A simple operating principle</p>
+            <p className="mt-8 max-w-md font-display text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-4xl">Stay curious.<br /><span className="font-serif font-normal italic text-[#356AE6]">Make things real.</span></p>
+            <p className="mt-7 max-w-md text-sm leading-[1.85] text-[#0B1F3A]/65">The goal isn't to look like I've already made it. It's to show the work, learn in public, and keep moving forward.</p>
+            <div className="mt-12 flex items-center justify-between border-t border-[#0B1F3A]/12 pt-5">
+              <span className="text-[9px] uppercase tracking-[0.24em] text-[#0B1F3A]/45">Learn · Build · Document</span>
+              <span className="font-serif text-2xl italic text-[#356AE6]/70">01</span>
             </div>
           </div>
         </div>
