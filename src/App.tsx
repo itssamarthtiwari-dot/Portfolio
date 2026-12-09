@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import * as THREE from 'three';
 import { MotionConfig, motion } from 'framer-motion';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Line, MeshDistortMaterial, OrbitControls, Sparkles } from '@react-three/drei';
+import { Float, OrbitControls, Sparkles } from '@react-three/drei';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
 } from 'lucide-react';
