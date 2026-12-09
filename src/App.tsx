@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { MotionConfig, motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
 } from 'lucide-react';
@@ -66,6 +66,122 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
         <small>Ideas into something real.</small>
       </span>
     </span>
+  );
+}
+
+
+const inspirationSlides = [
+  {
+    number: '01',
+    category: 'THINKERS',
+    name: 'ALBERT EINSTEIN',
+    line: 'Question what you know.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Einstein.jpg',
+    alt: 'Archival portrait of Albert Einstein',
+    source: 'https://commons.wikimedia.org/wiki/File:Einstein.jpg',
+    credit: 'Image: Doris Ulmann · Public domain',
+    position: 'center 38%',
+  },
+  {
+    number: '02',
+    category: 'FIRST PRINCIPLES',
+    name: 'ADA LOVELACE',
+    line: 'Imagine what does not exist yet.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg',
+    alt: 'Watercolour portrait of Ada Lovelace',
+    source: 'https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg',
+    credit: 'Image: Alfred Edward Chalon · Public domain',
+    position: 'center 30%',
+  },
+  {
+    number: '03',
+    category: 'INVENTION',
+    name: 'NIKOLA TESLA',
+    line: 'Think beyond the possible.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Nikola_Tesla_%281856-1943%29_early_portrait.jpg',
+    alt: 'Early portrait of Nikola Tesla',
+    source: 'https://commons.wikimedia.org/wiki/File:Nikola_Tesla_(1856-1943)_early_portrait.jpg',
+    credit: 'Image: Wikimedia Commons · Public domain mark',
+    position: 'center 30%',
+  },
+  {
+    number: '04',
+    category: 'THE MACHINES THAT CAME BEFORE',
+    name: "CHARLES BABBAGE'S DIFFERENCE ENGINE",
+    line: 'Every new era begins with an idea.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/8/8b/Babbage_Difference_Engine.jpg',
+    alt: 'Charles Babbage Difference Engine No. 2',
+    source: 'https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg',
+    credit: 'Photo: Geni · CC BY-SA 4.0',
+    position: 'center',
+  },
+  {
+    number: '05',
+    category: 'A DIFFERENT PERSPECTIVE · NASA / APOLLO 8',
+    name: 'EARTHRISE',
+    line: 'Sometimes, all it takes is seeing the world differently.',
+    image: 'https://assets.science.nasa.gov/dynamicimage/assets/science/esd/climate/2023/12/August-2013_1920x1200.jpg',
+    alt: 'Earth rising above the lunar horizon, photographed during Apollo 8',
+    source: 'https://science.nasa.gov/resource/image-earthrise/',
+    credit: 'Source: NASA · Apollo 8',
+    position: 'center',
+  },
+];
+
+function HorizontalInspirationGallery() {
+  const galleryRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({ target: galleryRef, offset: ['start start', 'end end'] });
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-80%']);
+
+  return (
+    <div ref={galleryRef} className="relative h-[500vh]">
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+        <motion.div style={{ x }} className="flex h-full w-[500vw] will-change-transform">
+          {inspirationSlides.map((slide, index) => (
+            <article key={slide.number} className="relative flex h-full w-screen min-w-[100vw] items-center justify-center overflow-hidden px-5 py-20 sm:px-10 lg:px-16">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
+              <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
+                <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
+                  <div className="relative aspect-[1.16/1] max-h-[58svh] overflow-hidden sm:aspect-[1.35/1]">
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: slide.position }}
+                      onError={(event) => {
+                        event.currentTarget.style.opacity = '0';
+                        event.currentTarget.parentElement?.classList.add('image-load-failed');
+                      }}
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/25 via-transparent to-white/5" />
+                    <span className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur sm:left-6 sm:top-6">{slide.number} / 05</span>
+                    <span className="absolute bottom-4 right-4 text-[9px] font-medium tracking-[.18em] text-white/80 sm:bottom-6 sm:right-6">STATIC APEX / INFLUENCES</span>
+                  </div>
+                </div>
+                <div className="order-1 flex flex-col justify-center lg:order-2">
+                  <p className="mb-5 flex items-center gap-2 text-[9px] font-semibold tracking-[.24em] text-[#4774A5] sm:text-[10px]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
+                  <p className="mb-4 text-[10px] font-semibold tracking-[.22em] text-[#7C91A8]">A STUDY IN CURIOSITY</p>
+                  <h3 className="max-w-2xl font-display text-[clamp(2.5rem,6.5vw,6.2rem)] font-semibold leading-[.94] tracking-[-.075em] text-[#0B1C33]">{slide.name}</h3>
+                  <p className="mt-6 max-w-xl text-xl font-medium leading-snug tracking-[-.035em] text-[#397FC2] sm:mt-8 sm:text-3xl">{slide.line}</p>
+                  <a href={slide.source} target="_blank" rel="noreferrer" className="mt-7 w-fit text-[10px] text-slate-500 underline underline-offset-4 transition-colors hover:text-[#397FC2]">{slide.credit} · View source</a>
+                  <div className="mt-10 flex items-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#7890A8] sm:mt-14">
+                    <span className="h-px w-10 bg-[#9DB8D1]" />
+                    SCROLL TO CONTINUE
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </motion.div>
+        <div className="pointer-events-none absolute bottom-5 left-6 right-6 flex items-center justify-between text-[9px] font-semibold tracking-[.2em] text-[#7189A2] sm:bottom-7 sm:left-10 sm:right-10">
+          <span>THE INSPIRATION SERIES</span>
+          <span>01 — 05</span>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -183,64 +299,7 @@ export default function App() {
                 </div>
               </Reveal>
 
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-7">
-                <Reveal className="md:col-span-7">
-                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
-                    <div className="relative aspect-[1.28/1] overflow-hidden bg-[#DCE7F2]">
-                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Einstein.jpg" alt="Archival portrait of Albert Einstein" loading="lazy" className="h-full w-full object-cover object-center grayscale transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]" />
-                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">01 / THINKERS</span>
-                    </div>
-                    <div className="flex items-end justify-between gap-4 p-5 sm:p-7">
-                      <div><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">ALBERT EINSTEIN</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Question what you know.</h3></div>
-                      <a href="https://commons.wikimedia.org/wiki/File:Einstein.jpg" target="_blank" rel="noreferrer" className="shrink-0 text-[10px] text-slate-400 underline underline-offset-4">Image source</a>
-                    </div>
-                  </article>
-                </Reveal>
-
-                <Reveal delay={0.08} className="md:col-span-5 md:mt-24">
-                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
-                    <div className="relative aspect-[.95/1] overflow-hidden bg-[#E5EAF0]">
-                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg" alt="Portrait of Ada Lovelace by Alfred Edward Chalon" loading="lazy" className="h-full w-full object-cover object-[center_28%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]" />
-                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">02 / FIRST PRINCIPLES</span>
-                    </div>
-                    <div className="p-5 sm:p-7"><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">ADA LOVELACE</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Imagine what does not exist yet.</h3><a href="https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-slate-400 underline underline-offset-4">Image source · Public domain</a></div>
-                  </article>
-                </Reveal>
-
-                <Reveal delay={0.05} className="md:col-span-5">
-                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
-                    <div className="relative aspect-[1.08/1] overflow-hidden bg-[#DCE4EA]">
-                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/NSRW_Tesla_Nikola.jpg" alt="Archival portrait of Nikola Tesla" loading="lazy" className="h-full w-full object-cover object-center grayscale transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]" />
-                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">03 / INVENTION</span>
-                    </div>
-                    <div className="p-5 sm:p-7"><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">NIKOLA TESLA</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Think beyond the possible.</h3><a href="https://en.wikisource.org/wiki/File:NSRW_Tesla_Nikola.jpg" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-slate-400 underline underline-offset-4">Image source · Public domain</a></div>
-                  </article>
-                </Reveal>
-
-                <Reveal delay={0.1} className="md:col-span-7 md:mt-20">
-                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
-                    <div className="relative aspect-[1.4/1] overflow-hidden bg-[#D9E2EC]">
-                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Babbage_Difference_Engine.jpg" alt="Charles Babbage Difference Engine No. 2" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" />
-                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">04 / THE MACHINES THAT CAME BEFORE</span>
-                    </div>
-                    <div className="p-5 sm:p-7"><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">CHARLES BABBAGE'S DIFFERENCE ENGINE</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Every new era begins with an idea.</h3><a href="https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-slate-400 underline underline-offset-4">Photo: Geni · CC BY-SA 4.0</a></div>
-                  </article>
-                </Reveal>
-
-                <Reveal className="md:col-span-12 md:mt-5">
-                  <article className="group relative overflow-hidden rounded-[1.6rem] bg-[#071A33] text-white">
-                    <div className="relative aspect-[1.7/1] max-h-[570px] overflow-hidden">
-                      <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/esd/climate/2023/12/August-2013_1920x1200.jpg" alt="Earth rising above the lunar horizon, photographed during Apollo 8" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.025]" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#06172B]/85 via-transparent to-[#06172B]/10" />
-                      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-                        <p className="mb-3 text-[10px] font-semibold tracking-[.24em] text-[#A8D8F4]">05 / A DIFFERENT PERSPECTIVE · NASA / APOLLO 8</p>
-                        <h3 className="max-w-2xl font-display text-3xl font-medium leading-tight tracking-[-.04em] sm:text-5xl">Sometimes, all it takes is seeing the world differently.</h3>
-                        <a href="https://science.nasa.gov/resource/image-earthrise/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-white/70 underline underline-offset-4">Explore the original image</a>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              </div>
+              <HorizontalInspirationGallery />
 
               <Reveal>
                 <div className="mx-auto mt-24 max-w-3xl text-center sm:mt-32">
