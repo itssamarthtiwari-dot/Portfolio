@@ -19,10 +19,11 @@ export default function Cursor() {
     root.classList.add('cursor-hidden');
 
     const pointer: Point = { x: -1000, y: -1000 };
-    const eased: Point = { x: -1000, y: -1000 };
+    const shell: Point = { x: -1000, y: -1000 };
     let active = false;
     let hovering = false;
     let pressed = false;
+    let hoverLabel = '';
     let magneticTarget: HTMLElement | null = null;
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -44,84 +45,97 @@ export default function Cursor() {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       active = true;
+
       const target = event.target as HTMLElement | null;
-      magneticTarget = target?.closest('a, button, summary, [role="button"], input, textarea, select, label') as HTMLElement | null;
+      magneticTarget = target?.closest('a, button, summary, [role="button"], input, textarea, select, label, [data-cursor]') as HTMLElement | null;
       hovering = !!magneticTarget;
+
+      if (!magneticTarget) {
+        hoverLabel = '';
+      } else {
+        const customLabel = magneticTarget.getAttribute('data-cursor');
+        const tag = magneticTarget.tagName.toLowerCase();
+        hoverLabel = customLabel || (tag === 'a' ? 'OPEN' : 'CLICK');
+      }
     };
-    const leave = () => { active = false; magneticTarget = null; };
+
+    const leave = () => { active = false; magneticTarget = null; hovering = false; hoverLabel = ''; };
     const enter = () => { active = true; };
     const down = () => { pressed = true; };
     const up = () => { pressed = false; };
 
     const draw = () => {
       frame = requestAnimationFrame(draw);
-      let targetX = pointer.x;
-      let targetY = pointer.y;
 
-      // A gentle magnetic bias toward interactive elements; the real pointer is untouched.
+      let shellTargetX = pointer.x;
+      let shellTargetY = pointer.y;
+
+      // The glass shell leans gently toward interactive targets, while the pinpoint
+      // remains locked to the real pointer so the click position is always exact.
       if (magneticTarget?.isConnected) {
         const rect = magneticTarget.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        targetX += (centerX - pointer.x) * 0.14;
-        targetY += (centerY - pointer.y) * 0.14;
+        const dx = rect.left + rect.width / 2 - pointer.x;
+        const dy = rect.top + rect.height / 2 - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const pull = Math.min(0.18, 12 / Math.max(distance, 1));
+        shellTargetX += dx * pull;
+        shellTargetY += dy * pull;
       }
 
-      eased.x += (targetX - eased.x) * (hovering ? 0.25 : 0.2);
-      eased.y += (targetY - eased.y) * (hovering ? 0.25 : 0.2);
-      context.clearRect(0, 0, width, height);
-      if (!active || eased.x < -100) return;
+      shell.x += (shellTargetX - shell.x) * (hovering ? 0.16 : 0.13);
+      shell.y += (shellTargetY - shell.y) * (hovering ? 0.16 : 0.13);
 
-      const x = eased.x;
-      const y = eased.y;
-      const radius = (hovering ? 18 : 13) * (pressed ? 0.9 : 1);
-      const blue = hovering ? 'rgba(22, 78, 135, 0.95)' : 'rgba(22, 78, 135, 0.76)';
+      context.clearRect(0, 0, width, height);
+      if (!active || pointer.x < -100) return;
+
+      const x = shell.x;
+      const y = shell.y;
+      const scale = pressed ? 0.92 : 1;
+      const size = (hovering ? 31 : 22) * scale;
+      const dotX = pointer.x - x;
+      const dotY = pointer.y - y;
 
       context.save();
       context.translate(x, y);
 
-      // Soft halo adds depth without a trail or ripple.
+      // A soft, glass-like orb replaces the old aiming-reticle look.
+      const glow = context.createRadialGradient(0, 0, 2, 0, 0, size + 13);
+      glow.addColorStop(0, hovering ? 'rgba(73, 157, 218, 0.17)' : 'rgba(73, 157, 218, 0.12)');
+      glow.addColorStop(0.68, 'rgba(112, 190, 232, 0.07)');
+      glow.addColorStop(1, 'rgba(112, 190, 232, 0)');
       context.beginPath();
-      context.arc(0, 0, radius + 5, 0, Math.PI * 2);
-      context.strokeStyle = hovering ? 'rgba(91, 164, 224, 0.18)' : 'rgba(91, 164, 224, 0.12)';
-      context.lineWidth = 3;
-      context.stroke();
-
-      // Main precision ring.
-      context.beginPath();
-      context.arc(0, 0, radius, 0, Math.PI * 2);
-      context.strokeStyle = blue;
-      context.lineWidth = hovering ? 1.6 : 1.35;
-      context.stroke();
-
-      // Four separated aiming brackets.
-      const inner = radius + 4;
-      const outer = radius + (hovering ? 9 : 7);
-      context.strokeStyle = hovering ? 'rgba(54, 139, 211, 0.95)' : 'rgba(80, 157, 221, 0.82)';
-      context.lineWidth = 1.35;
-      context.lineCap = 'round';
-      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 2) {
-        const cos = Math.cos(angle);
-        const sin = Math.sin(angle);
-        context.beginPath();
-        context.moveTo(cos * inner, sin * inner);
-        context.lineTo(cos * outer, sin * outer);
-        context.stroke();
-      }
-
-      // Center dot and fine inner ring create a crisp instrument-like finish.
-      context.beginPath();
-      context.arc(0, 0, hovering ? 2.4 : 2, 0, Math.PI * 2);
-      context.fillStyle = '#164E87';
+      context.arc(0, 0, size + 13, 0, Math.PI * 2);
+      context.fillStyle = glow;
       context.fill();
 
-      if (hovering) {
-        context.beginPath();
-        context.arc(0, 0, radius - 4, 0, Math.PI * 2);
-        context.strokeStyle = 'rgba(22, 78, 135, 0.2)';
-        context.lineWidth = 0.8;
-        context.stroke();
+      context.beginPath();
+      context.arc(0, 0, size, 0, Math.PI * 2);
+      context.fillStyle = hovering ? 'rgba(225, 243, 255, 0.46)' : 'rgba(231, 245, 255, 0.34)';
+      context.fill();
+      context.strokeStyle = hovering ? 'rgba(30, 111, 171, 0.68)' : 'rgba(45, 126, 184, 0.48)';
+      context.lineWidth = hovering ? 1.25 : 1;
+      context.stroke();
+
+      // A subtle specular highlight gives the orb a polished, dimensional surface.
+      context.beginPath();
+      context.ellipse(-size * 0.22, -size * 0.28, size * 0.38, size * 0.19, -0.55, 0, Math.PI * 2);
+      context.fillStyle = 'rgba(255, 255, 255, 0.56)';
+      context.fill();
+
+      // Contextual hover feedback: quiet label, no extra trails or ripple effects.
+      if (hovering && hoverLabel) {
+        context.fillStyle = 'rgba(18, 68, 108, 0.88)';
+        context.font = '600 8px Inter, ui-sans-serif, system-ui, sans-serif';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText(hoverLabel.slice(0, 9), 0, 1);
       }
+
+      // Exact pointer indicator stays at the true mouse coordinates.
+      context.beginPath();
+      context.arc(dotX, dotY, pressed ? 2.1 : 1.8, 0, Math.PI * 2);
+      context.fillStyle = '#145A91';
+      context.fill();
 
       context.restore();
     };
