@@ -171,30 +171,112 @@ export default function App() {
             <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
           </section>
 
-          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate flex min-h-[480px] items-center justify-center overflow-hidden bg-[#071A33] px-6 py-28 text-white sm:min-h-[560px] sm:py-36">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(53,106,230,.24),transparent_58%),radial-gradient(ellipse_at_85%_20%,rgba(38,190,190,.10),transparent_38%)]" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.12] [background-image:linear-gradient(rgba(255,255,255,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.16)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_76%)]" />
-            <Reveal className="relative z-10 flex flex-col items-center gap-8 text-center">
-              <motion.div
-                whileHover={{ y: -5, scale: 1.035 }}
-                transition={{ type: 'spring', stiffness: 190, damping: 20 }}
-                className="flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white/15 bg-white/[.06] shadow-[0_24px_80px_-30px_rgba(53,106,230,.8)] backdrop-blur-xl sm:h-32 sm:w-32"
-              >
-                <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[82px] sm:w-[82px]" role="img" aria-labelledby="static-apex-logo-title">
-                  <title id="static-apex-logo-title">STATIC APEX logo</title>
-                  <defs>
-                    <linearGradient id="static-apex-gradient" x1="18" y1="100" x2="102" y2="18" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#4B8BFF" />
-                      <stop offset="1" stopColor="#5DE0D0" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M60 12 108 104H87L60 52 33 104H12L60 12Z" fill="url(#static-apex-gradient)" />
-                  <path d="M43 77H77" stroke="#071A33" strokeWidth="7" strokeLinecap="round" />
-                  <path d="M60 12V3" stroke="#5DE0D0" strokeWidth="4" strokeLinecap="round" />
-                </svg>
-              </motion.div>
-              <h2 className="font-display text-[clamp(2.8rem,7vw,5.8rem)] font-semibold leading-none tracking-[-.075em] text-white">STATIC <span className="text-[#75B9FF]">APEX</span></h2>
-            </Reveal>
+          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#F5F8FC] text-[#0B1C33]">
+            <div className="mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 sm:pb-28 sm:pt-32">
+              <Reveal>
+                <div className="mb-14 flex flex-col justify-between gap-5 sm:mb-20 sm:flex-row sm:items-end">
+                  <div>
+                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> AN OPEN COLLECTION OF INFLUENCES</p>
+                    <h2 className="font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[.88] tracking-[-.075em]">STATIC <span className="text-[#397FC2]">APEX</span></h2>
+                  </div>
+                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">A collection of people, ideas and moments that remind us how far curiosity can take us.</p>
+                </div>
+              </Reveal>
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-7">
+                <Reveal className="md:col-span-7">
+                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
+                    <div className="relative aspect-[1.28/1] overflow-hidden bg-[#DCE7F2]">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Einstein.jpg" alt="Archival portrait of Albert Einstein" loading="lazy" className="h-full w-full object-cover object-center grayscale transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]" />
+                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">01 / THINKERS</span>
+                    </div>
+                    <div className="flex items-end justify-between gap-4 p-5 sm:p-7">
+                      <div><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">ALBERT EINSTEIN</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Question what you know.</h3></div>
+                      <a href="https://commons.wikimedia.org/wiki/File:Einstein.jpg" target="_blank" rel="noreferrer" className="shrink-0 text-[10px] text-slate-400 underline underline-offset-4">Image source</a>
+                    </div>
+                  </article>
+                </Reveal>
+
+                <Reveal delay={0.08} className="md:col-span-5 md:mt-24">
+                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
+                    <div className="relative aspect-[.95/1] overflow-hidden bg-[#E5EAF0]">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg" alt="Portrait of Ada Lovelace by Alfred Edward Chalon" loading="lazy" className="h-full w-full object-cover object-[center_28%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]" />
+                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">02 / FIRST PRINCIPLES</span>
+                    </div>
+                    <div className="p-5 sm:p-7"><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">ADA LOVELACE</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Imagine what does not exist yet.</h3><a href="https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-slate-400 underline underline-offset-4">Image source · Public domain</a></div>
+                  </article>
+                </Reveal>
+
+                <Reveal delay={0.05} className="md:col-span-5">
+                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
+                    <div className="relative aspect-[1.08/1] overflow-hidden bg-[#DCE4EA]">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/NSRW_Tesla_Nikola.jpg" alt="Archival portrait of Nikola Tesla" loading="lazy" className="h-full w-full object-cover object-center grayscale transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]" />
+                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">03 / INVENTION</span>
+                    </div>
+                    <div className="p-5 sm:p-7"><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">NIKOLA TESLA</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Think beyond the possible.</h3><a href="https://en.wikisource.org/wiki/File:NSRW_Tesla_Nikola.jpg" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-slate-400 underline underline-offset-4">Image source · Public domain</a></div>
+                  </article>
+                </Reveal>
+
+                <Reveal delay={0.1} className="md:col-span-7 md:mt-20">
+                  <article className="group overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_60px_-38px_rgba(20,55,95,.35)]">
+                    <div className="relative aspect-[1.4/1] overflow-hidden bg-[#D9E2EC]">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Babbage_Difference_Engine.jpg" alt="Charles Babbage Difference Engine No. 2" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" />
+                      <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-slate-700 backdrop-blur">04 / THE MACHINES THAT CAME BEFORE</span>
+                    </div>
+                    <div className="p-5 sm:p-7"><p className="mb-2 text-[10px] font-semibold tracking-[.2em] text-[#4D84B7]">CHARLES BABBAGE'S DIFFERENCE ENGINE</p><h3 className="text-xl font-medium tracking-tight sm:text-2xl">Every new era begins with an idea.</h3><a href="https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-slate-400 underline underline-offset-4">Photo: Geni · CC BY-SA 4.0</a></div>
+                  </article>
+                </Reveal>
+
+                <Reveal className="md:col-span-12 md:mt-5">
+                  <article className="group relative overflow-hidden rounded-[1.6rem] bg-[#071A33] text-white">
+                    <div className="relative aspect-[1.7/1] max-h-[570px] overflow-hidden">
+                      <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/esd/climate/2023/12/August-2013_1920x1200.jpg" alt="Earth rising above the lunar horizon, photographed during Apollo 8" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.025]" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#06172B]/85 via-transparent to-[#06172B]/10" />
+                      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+                        <p className="mb-3 text-[10px] font-semibold tracking-[.24em] text-[#A8D8F4]">05 / A DIFFERENT PERSPECTIVE · NASA / APOLLO 8</p>
+                        <h3 className="max-w-2xl font-display text-3xl font-medium leading-tight tracking-[-.04em] sm:text-5xl">Sometimes, all it takes is seeing the world differently.</h3>
+                        <a href="https://science.nasa.gov/resource/image-earthrise/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-[10px] text-white/70 underline underline-offset-4">Explore the original image</a>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              </div>
+
+              <Reveal>
+                <div className="mx-auto mt-24 max-w-3xl text-center sm:mt-32">
+                  <p className="mb-5 text-[10px] font-semibold tracking-[.26em] text-[#4D84B7]">THE IDEA IS BIGGER THAN THE FRAME</p>
+                  <p className="font-display text-3xl font-medium leading-tight tracking-[-.045em] text-[#183452] sm:text-5xl">Inspired by what came before.<br /><span className="text-[#4B8BC7]">Curious about what comes next.</span></p>
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="relative overflow-hidden bg-[#061426] px-6 py-24 text-white sm:py-36">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(44,139,226,.24),transparent_48%),radial-gradient(ellipse_at_50%_100%,rgba(33,196,199,.12),transparent_42%)]" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.10] [background-image:linear-gradient(rgba(128,190,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(128,190,255,.35)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+              <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
+                <p className="mb-8 text-[10px] font-semibold tracking-[.3em] text-[#83C9E8]">A GLIMPSE OF WHAT'S POSSIBLE</p>
+                <div className="relative mb-10 flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80">
+                  <motion.div aria-hidden="true" className="absolute inset-2 rounded-full border border-[#6BBCEB]/20" animate={{ rotate: 360 }} transition={{ duration: 32, repeat: Infinity, ease: 'linear' }} />
+                  <motion.div aria-hidden="true" className="absolute inset-8 rounded-full border border-dashed border-[#6BBCEB]/25" animate={{ rotate: -360 }} transition={{ duration: 44, repeat: Infinity, ease: 'linear' }} />
+                  <motion.div aria-hidden="true" className="absolute inset-[4.5rem] rounded-full border border-[#70D8D0]/30 shadow-[0_0_65px_rgba(65,171,226,.12)] sm:inset-24" animate={{ scale: [1, 1.045, 1], opacity: [.5, .9, .5] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} />
+                  <div className="relative flex h-28 w-28 items-center justify-center rounded-[2rem] border border-[#8ACFFF]/30 bg-[#0B2B4B]/80 shadow-[0_0_70px_rgba(55,157,225,.28)] backdrop-blur-xl sm:h-36 sm:w-36">
+                    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20" role="img" aria-label="STATIC APEX symbol">
+                      <defs><linearGradient id="apex-final-gradient" x1="12" y1="108" x2="108" y2="12"><stop stopColor="#4B8BFF" /><stop offset="1" stopColor="#5DE0D0" /></linearGradient></defs>
+                      <path d="M60 12 108 104H87L60 52 33 104H12L60 12Z" fill="url(#apex-final-gradient)" />
+                      <path d="M43 77H77" stroke="#071A33" strokeWidth="7" strokeLinecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <p className="mb-4 text-[10px] font-semibold tracking-[.28em] text-[#82C8E8]">SYSTEM CONCEPT · STATIC APEX</p>
+                <h3 className="font-display text-4xl font-semibold tracking-[-.06em] sm:text-6xl">A more thoughtful kind<br />of intelligence.</h3>
+                <p className="mt-6 max-w-lg text-sm leading-7 text-slate-300">Inspired by the future-facing imagination of science fiction. Built around curiosity, clarity and possibility.</p>
+                <div className="mt-10 flex items-center gap-3 rounded-full border border-[#80C8EF]/20 bg-[#0C2A45]/60 px-5 py-3 text-[10px] font-semibold tracking-[.22em] text-[#A7D9F2]">
+                  <motion.span className="h-2 w-2 rounded-full bg-[#63D8C9]" animate={{ opacity: [.35, 1, .35], scale: [.85, 1.15, .85] }} transition={{ duration: 2, repeat: Infinity }} />
+                  STATIC APEX · ONLINE IN SPIRIT
+                </div>
+                <p className="mt-5 text-[10px] tracking-[.14em] text-slate-500">A nod to the J.A.R.V.I.S. idea — an original STATIC APEX identity.</p>
+              </div>
+            </div>
           </section>
 
           <section id="focus" className="focus-section section-pad">
