@@ -25,8 +25,6 @@ export default function Cursor() {
     let pressed = false;
     let hoverLabel = '';
     let magneticTarget: HTMLElement | null = null;
-    let velocityX = 0;
-    let velocityY = 0;
     let rotation = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -45,24 +43,16 @@ export default function Cursor() {
     };
 
     const move = (event: MouseEvent) => {
-      const previousX = pointer.x;
-      const previousY = pointer.y;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
-      velocityX = pointer.x - previousX;
-      velocityY = pointer.y - previousY;
       active = true;
-
       const target = event.target as HTMLElement | null;
       magneticTarget = target?.closest('a, button, summary, [role="button"], input, textarea, select, label, [data-cursor]') as HTMLElement | null;
       hovering = !!magneticTarget;
-
-      if (!magneticTarget) {
-        hoverLabel = '';
-      } else {
+      if (!magneticTarget) hoverLabel = '';
+      else {
         const customLabel = magneticTarget.getAttribute('data-cursor');
-        const tag = magneticTarget.tagName.toLowerCase();
-        hoverLabel = customLabel || (tag === 'a' ? 'OPEN' : 'CLICK');
+        hoverLabel = customLabel || (magneticTarget.tagName.toLowerCase() === 'a' ? 'OPEN' : 'CLICK');
       }
     };
 
@@ -73,36 +63,33 @@ export default function Cursor() {
 
     const draw = () => {
       frame = requestAnimationFrame(draw);
+      let targetX = pointer.x;
+      let targetY = pointer.y;
 
-      let shellTargetX = pointer.x;
-      let shellTargetY = pointer.y;
-
-      // Magnetic attraction is deliberately restrained and only affects the glass shell.
       if (magneticTarget?.isConnected) {
         const rect = magneticTarget.getBoundingClientRect();
         const dx = rect.left + rect.width / 2 - pointer.x;
         const dy = rect.top + rect.height / 2 - pointer.y;
         const distance = Math.hypot(dx, dy);
         const pull = Math.min(0.2, 15 / Math.max(distance, 1));
-        shellTargetX += dx * pull;
-        shellTargetY += dy * pull;
+        targetX += dx * pull;
+        targetY += dy * pull;
       }
 
-      const previousShellX = shell.x;
-      const previousShellY = shell.y;
-      shell.x += (shellTargetX - shell.x) * (hovering ? 0.2 : 0.15);
-      shell.y += (shellTargetY - shell.y) * (hovering ? 0.2 : 0.15);
-      const moveX = shell.x - previousShellX;
-      const moveY = shell.y - previousShellY;
-      rotation += ((Math.max(-0.16, Math.min(0.16, moveX * 0.012)) - rotation) * 0.12);
+      const oldX = shell.x;
+      const oldY = shell.y;
+      shell.x += (targetX - shell.x) * (hovering ? 0.2 : 0.15);
+      shell.y += (targetY - shell.y) * (hovering ? 0.2 : 0.15);
+      const movement = Math.hypot(shell.x - oldX, shell.y - oldY);
+      rotation += ((Math.max(-0.12, Math.min(0.12, (shell.x - oldX) * 0.01)) - rotation) * 0.12);
 
       context.clearRect(0, 0, width, height);
       if (!active || pointer.x < -100) return;
 
       const x = shell.x;
       const y = shell.y;
-      const scale = pressed ? 0.9 : hovering ? 1.06 : 1;
-      const size = (hovering ? 24 : 18) * scale;
+      const radius = (hovering ? 25 : 21) * (pressed ? 0.93 : 1);
+      const scale = hovering ? 1.04 : 1;
       const dotX = pointer.x - x;
       const dotY = pointer.y - y;
 
@@ -110,71 +97,79 @@ export default function Cursor() {
       context.translate(x, y);
       context.rotate(rotation);
 
-      // Deep blue ambient bloom, kept tight so it reads as a cursor rather than a spotlight.
-      const glow = context.createRadialGradient(0, 0, size * 0.35, 0, 0, size + 12);
-      glow.addColorStop(0, hovering ? 'rgba(18, 74, 119, 0.22)' : 'rgba(18, 74, 119, 0.16)');
-      glow.addColorStop(0.62, 'rgba(37, 119, 177, 0.11)');
-      glow.addColorStop(1, 'rgba(37, 119, 177, 0)');
+      // Transparent glass centre: the page remains clearly visible through it.
+      const wash = context.createRadialGradient(-radius * 0.25, -radius * 0.3, 1, 0, 0, radius);
+      wash.addColorStop(0, 'rgba(224, 244, 255, 0.19)');
+      wash.addColorStop(0.7, 'rgba(151, 207, 242, 0.09)');
+      wash.addColorStop(1, 'rgba(86, 160, 211, 0.035)');
       context.beginPath();
-      context.arc(0, 0, size + 12, 0, Math.PI * 2);
-      context.fillStyle = glow;
+      context.arc(0, 0, radius, 0, Math.PI * 2);
+      context.fillStyle = wash;
       context.fill();
 
-      // Darker tinted glass body with a cool blue edge.
-      const glass = context.createLinearGradient(-size, -size, size, size);
-      glass.addColorStop(0, hovering ? 'rgba(32, 91, 137, 0.88)' : 'rgba(28, 79, 119, 0.82)');
-      glass.addColorStop(0.52, hovering ? 'rgba(16, 61, 99, 0.9)' : 'rgba(18, 67, 105, 0.86)');
-      glass.addColorStop(1, 'rgba(8, 43, 75, 0.94)');
-      context.beginPath();
-      context.arc(0, 0, size, 0, Math.PI * 2);
-      context.fillStyle = glass;
-      context.shadowColor = 'rgba(16, 73, 117, 0.3)';
-      context.shadowBlur = hovering ? 15 : 10;
-      context.fill();
+      // Keep the crisp darker blue outer rim as the main visual anchor.
+      context.strokeStyle = hovering ? 'rgba(20, 91, 145, 0.92)' : 'rgba(24, 94, 148, 0.82)';
+      context.lineWidth = hovering ? 1.8 : 1.55;
+      context.shadowColor = 'rgba(30, 115, 177, 0.3)';
+      context.shadowBlur = hovering ? 13 : 9;
+      context.stroke();
       context.shadowBlur = 0;
-      context.strokeStyle = hovering ? 'rgba(130, 202, 247, 0.9)' : 'rgba(105, 179, 228, 0.78)';
-      context.lineWidth = hovering ? 1.35 : 1.1;
+
+      // Fine secondary rim gives the transparent lens a premium glass edge.
+      context.beginPath();
+      context.arc(0, 0, radius - 3, -Math.PI * 0.82, Math.PI * 0.58);
+      context.strokeStyle = 'rgba(236, 249, 255, 0.62)';
+      context.lineWidth = 0.85;
       context.stroke();
 
-      // Fine inner rim and moving reflection add depth without noisy decoration.
+      // Four aiming marks with clear gaps: technical, but not a bulky crosshair.
+      const inner = radius + 4;
+      const outer = radius + (hovering ? 10 : 8);
+      context.strokeStyle = 'rgba(24, 104, 163, 0.9)';
+      context.lineWidth = 1.5;
+      context.lineCap = 'round';
+      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 2) {
+        const a = angle + rotation * 0.35;
+        context.beginPath();
+        context.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+        context.lineTo(Math.cos(a) * outer, Math.sin(a) * outer);
+        context.stroke();
+      }
+
+      // Small inner aiming ring and four subtle cardinal points.
       context.beginPath();
-      context.arc(0, 0, size - 3, -Math.PI * 0.82, Math.PI * 0.55);
-      context.strokeStyle = 'rgba(211, 239, 255, 0.32)';
+      context.arc(0, 0, radius * 0.43, 0, Math.PI * 2);
+      context.strokeStyle = 'rgba(27, 105, 162, 0.3)';
       context.lineWidth = 0.8;
       context.stroke();
 
-      context.save();
-      context.rotate(-rotation * 1.8);
       context.beginPath();
-      context.ellipse(-size * 0.22, -size * 0.34, size * 0.36, size * 0.13, -0.35, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(221, 244, 255, 0.48)';
-      context.shadowColor = 'rgba(175, 225, 255, 0.35)';
-      context.shadowBlur = 5;
+      context.arc(0, 0, 2.2, 0, Math.PI * 2);
+      context.fillStyle = '#145A91';
       context.fill();
-      context.restore();
 
-      // Hover state gets a quiet expanding outer ring and a crisp label.
-      if (hovering) {
-        context.beginPath();
-        context.arc(0, 0, size + 5, 0, Math.PI * 2);
-        context.strokeStyle = 'rgba(43, 126, 184, 0.42)';
-        context.lineWidth = 0.9;
-        context.stroke();
+      // A soft glint shifts with movement, adding life without leaving a trail.
+      context.beginPath();
+      context.ellipse(-radius * 0.24, -radius * 0.34, radius * 0.28, radius * 0.09, -0.4, 0, Math.PI * 2);
+      context.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      context.shadowColor = 'rgba(179, 225, 255, 0.55)';
+      context.shadowBlur = 5 + Math.min(movement, 4);
+      context.fill();
+      context.shadowBlur = 0;
 
-        if (hoverLabel) {
-          context.fillStyle = 'rgba(241, 249, 255, 0.96)';
-          context.font = '600 7px Inter, ui-sans-serif, system-ui, sans-serif';
-          context.textAlign = 'center';
-          context.textBaseline = 'middle';
-          context.fillText(hoverLabel.slice(0, 9), 0, 1);
-        }
+      if (hovering && hoverLabel) {
+        context.fillStyle = 'rgba(17, 75, 119, 0.95)';
+        context.font = '600 7px Inter, ui-sans-serif, system-ui, sans-serif';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText(hoverLabel.slice(0, 9), 0, radius * 0.7);
       }
 
-      // Tiny point remains exactly on the real pointer for accurate clicking.
+      // Pointer pinpoint remains exactly at the real mouse position.
       context.beginPath();
-      context.arc(dotX, dotY, pressed ? 2.4 : 2, 0, Math.PI * 2);
-      context.fillStyle = '#D9F0FF';
-      context.strokeStyle = 'rgba(8, 48, 78, 0.9)';
+      context.arc(dotX, dotY, pressed ? 2.5 : 2, 0, Math.PI * 2);
+      context.fillStyle = '#F4FBFF';
+      context.strokeStyle = 'rgba(13, 72, 112, 0.95)';
       context.lineWidth = 1;
       context.fill();
       context.stroke();
