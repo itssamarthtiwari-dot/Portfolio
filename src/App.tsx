@@ -172,39 +172,68 @@ export default function App() {
             <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
           </section>
 
-          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#F5F8FC] text-[#0B1C33]">
-            <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32">
+          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#F4F8FC] text-[#0B1C33]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(rgba(77,132,183,.055)_1px,transparent_1px),linear-gradient(90deg,rgba(77,132,183,.055)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
+            <div className="relative mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28">
               <Reveal>
-                <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+                <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+                  <p className="flex items-center gap-2 text-[10px] font-bold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> INDEPENDENT PROJECT</p>
+                  <span className="rounded-full border border-[#C9D9E8] bg-white/70 px-4 py-2 text-[9px] font-semibold tracking-[.18em] text-[#58738E]">AN ONGOING EXPLORATION</span>
+                </div>
+                <div className="grid gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
                   <div>
-                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> PERSONAL PROJECT</p>
-                    <h2 className="font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[.88] tracking-[-.075em]">STATIC <span className="text-[#397FC2]">APEX</span></h2>
+                    <h2 className="font-display text-[clamp(3.6rem,10vw,8.5rem)] font-semibold leading-[.78] tracking-[-.09em]">STATIC<br /><span className="text-[#397FC2]">APEX</span><span className="text-[#58BFC6]">.</span></h2>
+                    <p className="mt-8 max-w-xl text-xl font-medium leading-snug tracking-[-.035em] text-[#244766] sm:text-2xl">An ambitious idea, approached with curiosity, clarity and careful engineering.</p>
                   </div>
-                  <p className="max-w-xl text-base leading-8 text-slate-600 sm:text-lg">A long-term exploration of intelligent software, thoughtful engineering and more natural ways to work with technology. The goal is to turn an ambitious idea into something genuinely useful, through research, experimentation and careful iteration.</p>
+                  <div className="max-w-xl lg:pb-2">
+                    <p className="text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">STATIC APEX is my personal exploration of what thoughtful, intelligent software could become. It brings together my interests in AI, engineering and product design — with a focus on turning a complex idea into something practical and meaningful.</p>
+                    <a href="#contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#0B2947] px-6 py-3.5 text-xs font-semibold tracking-wide text-white transition duration-300 hover:-translate-y-1 hover:bg-[#17466F]">Talk about the project <ArrowUpRight size={16} /></a>
+                  </div>
                 </div>
               </Reveal>
 
-              <Reveal delay={0.08}>
-                <div className="mt-16 border-y border-[#D7E3EF] py-8 sm:mt-20 sm:py-10">
-                  <div className="grid gap-8 sm:grid-cols-3 sm:gap-10">
-                    <div>
-                      <p className="mb-3 text-[10px] font-semibold tracking-[.2em] text-[#6B88A5]">01 / DIRECTION</p>
-                      <h3 className="font-display text-2xl font-semibold tracking-[-.045em]">Think ambitiously.</h3>
-                      <p className="mt-3 text-sm leading-6 text-slate-600">Start with meaningful problems and a clear sense of what could be better.</p>
+              <Reveal delay={0.1}>
+                <div className="relative mt-16 overflow-hidden rounded-[1.75rem] bg-[#071B30] px-6 py-9 text-white shadow-[0_30px_90px_-42px_rgba(9,38,68,.55)] sm:mt-24 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_15%,rgba(61,151,221,.28),transparent_38%),radial-gradient(ellipse_at_10%_100%,rgba(44,190,190,.12),transparent_40%)]" />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.12] [background-image:linear-gradient(rgba(128,190,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(128,190,255,.35)_1px,transparent_1px)] [background-size:42px_42px] [mask-image:radial-gradient(ellipse_at_75%_45%,black,transparent_72%)]" />
+                  <div className="relative grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+                    <div className="flex items-center gap-5 sm:gap-7">
+                      <motion.div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-[1.6rem] border border-[#83C9E8]/25 bg-[#0D3152]/75 shadow-[0_0_55px_rgba(61,151,221,.18)] sm:h-32 sm:w-32" whileHover={{ rotate: -4, scale: 1.04 }} transition={{ type: "spring", stiffness: 180, damping: 18 }}>
+                        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[4.5rem] sm:w-[4.5rem]" role="img" aria-label="STATIC APEX symbol">
+                          <defs><linearGradient id="apex-showcase-gradient" x1="12" y1="108" x2="108" y2="12"><stop stopColor="#4B8BFF" /><stop offset="1" stopColor="#5DE0D0" /></linearGradient></defs>
+                          <path d="M60 12 108 104H87L60 52 33 104H12L60 12Z" fill="url(#apex-showcase-gradient)" />
+                          <path d="M43 77H77" stroke="#071A33" strokeWidth="7" strokeLinecap="round" />
+                        </svg>
+                      </motion.div>
+                      <div>
+                        <p className="text-[9px] font-semibold tracking-[.24em] text-[#83C9E8]">THE CENTRAL IDEA</p>
+                        <p className="mt-2 font-display text-2xl font-semibold tracking-[-.05em] sm:text-3xl">Make complexity<br />feel simple.</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="mb-3 text-[10px] font-semibold tracking-[.2em] text-[#6B88A5]">02 / PROCESS</p>
-                      <h3 className="font-display text-2xl font-semibold tracking-[-.045em]">Build thoughtfully.</h3>
-                      <p className="mt-3 text-sm leading-6 text-slate-600">Learn, experiment and make deliberate decisions at every stage.</p>
-                    </div>
-                    <div>
-                      <p className="mb-3 text-[10px] font-semibold tracking-[.2em] text-[#6B88A5]">03 / PURPOSE</p>
-                      <h3 className="font-display text-2xl font-semibold tracking-[-.045em]">Make it useful.</h3>
-                      <p className="mt-3 text-sm leading-6 text-slate-600">Keep the experience clear, practical and centred on real value.</p>
+                    <div className="grid gap-7 sm:grid-cols-3 sm:gap-6">
+                      <div className="border-t border-white/15 pt-5">
+                        <span className="text-[10px] font-bold tracking-[.2em] text-[#75C8E2]">01</span>
+                        <h3 className="mt-3 text-base font-semibold">Curiosity</h3>
+                        <p className="mt-2 text-xs leading-6 text-slate-300">Ask better questions and explore what could be possible.</p>
+                      </div>
+                      <div className="border-t border-white/15 pt-5">
+                        <span className="text-[10px] font-bold tracking-[.2em] text-[#75C8E2]">02</span>
+                        <h3 className="mt-3 text-base font-semibold">Engineering</h3>
+                        <p className="mt-2 text-xs leading-6 text-slate-300">Turn ideas into considered, dependable work.</p>
+                      </div>
+                      <div className="border-t border-white/15 pt-5">
+                        <span className="text-[10px] font-bold tracking-[.2em] text-[#75C8E2]">03</span>
+                        <h3 className="mt-3 text-base font-semibold">Purpose</h3>
+                        <p className="mt-2 text-xs leading-6 text-slate-300">Keep usefulness and clarity at the centre.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </Reveal>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-[9px] font-semibold tracking-[.2em] text-[#7890A8]">
+                <span>STATIC APEX / PERSONAL PROJECT</span>
+                <span>LEARN · EXPLORE · BUILD</span>
+              </div>
             </div>
           </section>
 
