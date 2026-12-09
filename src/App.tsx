@@ -86,7 +86,11 @@ function ApexBrain() {
   return (
     <div className="relative mx-auto h-[390px] w-full max-w-[760px] sm:h-[540px] lg:h-[620px]">
       <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(88vw,590px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(16,147,220,.28),rgba(22,104,190,.13)_48%,transparent_72%)] blur-3xl" />
-      <Canvas camera={{ position: [0, 0, 4.2], fov: 38 }} dpr={[1, 1.5]}>
+      <div className="apex-orb-fallback" aria-hidden="true">
+        <div className="apex-fallback-particles">{Array.from({ length: 180 }, (_, i) => <i key={i} style={{ left: `${(i * 37.7) % 100}%`, top: `${(i * 61.3) % 100}%`, animationDelay: `${(i % 17) * -0.23}s`, opacity: 0.25 + ((i * 13) % 70) / 100 }} />)}</div>
+        <div className="apex-fallback-wordmark">STATIC APEX</div>
+      </div>
+      <Canvas fallback={<div className="apex-canvas-fallback" />} camera={{ position: [0, 0, 4.2], fov: 38 }} dpr={[1, 1.5]}>
         <ambientLight intensity={0.55} />
         <pointLight position={[2, 2, 4]} intensity={30} color="#a9f3ff" />
         <pointLight position={[-3, -1, 2]} intensity={28} color="#247dff" />
