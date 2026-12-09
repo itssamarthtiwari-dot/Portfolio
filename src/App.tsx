@@ -1,8 +1,5 @@
 import { useRef, useState } from 'react';
-import * as THREE from 'three';
 import { MotionConfig, motion } from 'framer-motion';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, MeshDistortMaterial, OrbitControls, Sparkles } from '@react-three/drei';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
 } from 'lucide-react';
@@ -26,86 +23,6 @@ const focus = [
 
 
 
-
-function OrbitalSystem() {
-  const root = useRef<THREE.Group>(null);
-  const particles = useRef<THREE.Points>(null);
-  const positions = useRef<Float32Array | null>(null);
-
-  if (!positions.current) {
-    const count = 1100;
-    const values = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const radius = Math.cbrt(Math.random()) * 0.78;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      values[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      values[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      values[i * 3 + 2] = radius * Math.cos(phi);
-    }
-    positions.current = values;
-  }
-
-  useFrame((state, delta) => {
-    const t = state.clock.elapsedTime;
-    if (root.current) {
-      root.current.rotation.y += delta * 0.16;
-      root.current.rotation.x = Math.sin(t * 0.22) * 0.12;
-      root.current.rotation.z = Math.sin(t * 0.16) * 0.08;
-    }
-    if (particles.current) {
-      particles.current.rotation.y -= delta * 0.035;
-      particles.current.rotation.x = Math.sin(t * 0.2) * 0.08;
-    }
-  });
-
-  return (
-    <group ref={root}>
-      <mesh>
-        <sphereGeometry args={[0.86, 96, 96]} />
-        <MeshDistortMaterial color="#087fc5" emissive="#087fc5" emissiveIntensity={0.55} roughness={0.22} metalness={0.18} distort={0.34} speed={1.8} radius={1} transparent opacity={0.78} />
-      </mesh>
-      <mesh scale={0.91}>
-        <sphereGeometry args={[0.86, 64, 64]} />
-        <meshBasicMaterial color="#8deaff" wireframe transparent opacity={0.075} />
-      </mesh>
-      <points ref={particles}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[positions.current, 3]} count={positions.current.length / 3} itemSize={3} />
-        </bufferGeometry>
-        <pointsMaterial color="#b9f7ff" size={0.012} transparent opacity={0.9} sizeAttenuation depthWrite={false} />
-      </points>
-      <Sparkles count={180} scale={1.55} size={2.4} speed={0.7} opacity={0.85} color="#b5f8ff" />
-      <pointLight position={[0, 0, 0]} color="#50dfff" intensity={2.5} distance={3.2} />
-      <pointLight position={[-1.4, 1.2, 1.8]} color="#278bff" intensity={2} distance={3.5} />
-    </group>
-  );
-}
-
-function ApexBrain() {
-  return (
-    <div className="relative mx-auto h-[390px] w-full max-w-[760px] sm:h-[540px] lg:h-[620px]">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(88vw,590px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(16,147,220,.28),rgba(22,104,190,.13)_48%,transparent_72%)] blur-3xl" />
-      <div className="apex-orb-fallback" aria-hidden="true">
-        <div className="apex-fallback-particles">{Array.from({ length: 180 }, (_, i) => <i key={i} style={{ left: `${(i * 37.7) % 100}%`, top: `${(i * 61.3) % 100}%`, animationDelay: `${(i % 17) * -0.23}s`, opacity: 0.25 + ((i * 13) % 70) / 100 }} />)}</div>
-        <div className="apex-fallback-wordmark">STATIC APEX</div>
-      </div>
-      <Canvas fallback={<div className="apex-canvas-fallback" />} camera={{ position: [0, 0, 4.2], fov: 38 }} dpr={[1, 1.5]}>
-        <ambientLight intensity={0.55} />
-        <pointLight position={[2, 2, 4]} intensity={30} color="#a9f3ff" />
-        <pointLight position={[-3, -1, 2]} intensity={28} color="#247dff" />
-        <pointLight position={[0, 3, -2]} intensity={18} color="#46e4df" />
-        <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.12}>
-          <OrbitalSystem />
-        </Float>
-        <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3.3} maxPolarAngle={Math.PI / 1.7} rotateSpeed={0.45} />
-      </Canvas>
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <h2 className="select-none whitespace-nowrap text-[clamp(1.45rem,5.1vw,3.25rem)] font-semibold tracking-[.13em] text-white drop-shadow-[0_0_18px_rgba(93,218,255,.8)]">STATIC APEX</h2>
-      </div>
-    </div>
-  );
-}
 
 function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
@@ -259,15 +176,26 @@ export default function App() {
           </section>
 
 
-          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate min-h-screen overflow-hidden bg-[#020a18] text-white">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(17,105,184,.2),transparent_58%),linear-gradient(180deg,#030b18_0%,#020a18_100%)]" />
-            <div className="pointer-events-none absolute inset-0 opacity-[.09] [background-image:radial-gradient(rgba(142,215,245,.7)_0.55px,transparent_0.8px)] [background-size:34px_34px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
-            <div className="relative mx-auto flex min-h-screen max-w-[1400px] flex-col items-center justify-center px-4 py-14 sm:px-8">
-              <p className="mb-[-1.5rem] text-[9px] font-medium tracking-[.42em] text-[#8bdfff]/75 sm:mb-[-2rem]">A PERSONAL INTELLIGENCE PROJECT</p>
-              <div className="w-full">
-                <ApexBrain />
+          <section id="static-apex" aria-label="STATIC APEX" className="apex-brand-section">
+            <div className="apex-brand-banner">
+              <div className="apex-banner-glow" aria-hidden="true" />
+              <div className="apex-banner-grid" aria-hidden="true" />
+              <div className="apex-banner-content">
+                <div className="apex-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none">
+                    <path d="M50 8 91 82H9L50 8Z" />
+                    <path d="M31 66 50 31 69 66M39 52H61" />
+                    <path d="M18 87H82" />
+                  </svg>
+                </div>
+                <div className="apex-banner-copy">
+                  <span className="apex-banner-kicker">A VISION IN PROGRESS</span>
+                  <h2>STATIC <em>APEX</em></h2>
+                  <p>Thinking beyond the ordinary. Building toward what’s next.</p>
+                  <div className="apex-banner-bottom"><span>PERSONAL PROJECT</span><span className="apex-banner-divider" /><span>COMING SOON</span></div>
+                </div>
               </div>
-              <p className="mt-[-1rem] text-[9px] font-medium tracking-[.36em] text-[#83cce8]/65 sm:mt-[-1.5rem]">COMING SOON</p>
+              <span className="apex-banner-index" aria-hidden="true">SA<span> / </span>01</span>
             </div>
           </section>
           <section id="focus" className="focus-section section-pad">
