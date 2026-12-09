@@ -142,11 +142,11 @@ function HorizontalInspirationGallery() {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
               <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
                 <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
-                  <div className="relative aspect-[1.16/1] max-h-[58svh] overflow-hidden sm:aspect-[1.35/1]">
+                  <div className="relative aspect-[1.16/1] max-h-[36svh] overflow-hidden sm:aspect-[1.35/1] sm:max-h-[58svh]">
                     <img
                       src={slide.image}
                       alt={slide.alt}
-                      loading={index < 2 ? 'eager' : 'lazy'}
+                      loading="eager"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
