@@ -283,19 +283,41 @@ export default function App() {
           </section>
 
 
-          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#071525] text-white">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(40,117,178,.18),transparent_58%)]" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.12] [background-image:linear-gradient(rgba(128,190,255,.28)_1px,transparent_1px),linear-gradient(90deg,rgba(128,190,255,.28)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-            <div className="relative mx-auto flex min-h-[760px] max-w-7xl flex-col items-center justify-center px-5 py-20 text-center sm:min-h-[900px] sm:px-10">
+          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#030912] text-white">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(19,105,159,.24),transparent_55%),linear-gradient(135deg,rgba(8,27,45,.9),#030912_52%,rgba(4,18,31,.98))]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.11] [background-image:linear-gradient(rgba(105,174,211,.3)_1px,transparent_1px),linear-gradient(90deg,rgba(105,174,211,.3)_1px,transparent_1px)] [background-size:54px_54px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_82%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#53c8e8]/60 to-transparent" />
+            <div className="relative mx-auto flex min-h-[850px] max-w-[1440px] flex-col px-4 pb-16 pt-14 sm:min-h-[980px] sm:px-8 sm:pt-20 lg:px-12">
               <Reveal>
-                <p className="mb-5 flex items-center justify-center gap-2 text-[10px] font-bold tracking-[.3em] text-[#79cde9]"><span className="h-1.5 w-1.5 rounded-full bg-[#58d9cb] shadow-[0_0_12px_#58d9cb]" /> A NEW KIND OF INTELLIGENCE</p>
-                <h2 className="font-display text-[clamp(3.5rem,9vw,7.5rem)] font-semibold leading-[.82] tracking-[-.09em]">STATIC <span className="text-[#64b8ed]">APEX</span></h2>
+                <div className="flex items-center justify-between border-b border-[#75c9e8]/15 pb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-8 w-8 items-center justify-center border border-[#66cde8]/40 bg-[#0b2638] text-[10px] font-black tracking-[-.1em] text-[#9ceeff]">SA</div>
+                    <div className="text-left"><p className="text-[10px] font-bold tracking-[.28em] text-[#d8f5ff]">STATIC APEX</p><p className="mt-1 text-[8px] tracking-[.2em] text-[#6e9db6]">AUTONOMOUS INTELLIGENCE INTERFACE</p></div>
+                  </div>
+                  <div className="hidden items-center gap-5 font-mono text-[8px] tracking-[.16em] text-[#6e9db6] sm:flex"><span>SYS.UI / 01</span><span>BUILD 0.01</span><span className="flex items-center gap-2 text-[#83e8df]"><i className="h-1.5 w-1.5 rounded-full bg-[#69e7d9] shadow-[0_0_10px_#69e7d9]" /> ONLINE</span></div>
+                </div>
               </Reveal>
-              <Reveal delay={0.08}><ApexBrain /></Reveal>
-              <Reveal delay={0.16}>
-                <p className="mt-7 text-[11px] font-semibold tracking-[.42em] text-[#9ac9df] sm:text-xs">COMING SOON</p>
-                <div className="mx-auto mt-5 h-px w-16 bg-gradient-to-r from-transparent via-[#62c9dc] to-transparent" />
-              </Reveal>
+              <div className="relative flex flex-1 flex-col items-center justify-center py-12 text-center">
+                <Reveal>
+                  <div className="mb-3 flex items-center justify-center gap-3 text-[8px] font-bold tracking-[.38em] text-[#72cde8] sm:text-[9px]"><span className="h-px w-8 bg-[#55b9dc]/60" /> SYSTEM INTERFACE <span className="h-px w-8 bg-[#55b9dc]/60" /></div>
+                  <h2 className="font-display text-[clamp(3.4rem,10vw,8.4rem)] font-semibold leading-[.82] tracking-[-.095em] text-[#e9f7ff]">STATIC <span className="bg-gradient-to-r from-[#8bdcf4] via-[#5eaef0] to-[#7ce8dc] bg-clip-text text-transparent">APEX</span></h2>
+                  <p className="mt-5 text-[9px] font-medium tracking-[.3em] text-[#779eb7] sm:text-[10px]">A NEW INTERFACE FOR WHAT COMES NEXT</p>
+                </Reveal>
+                <div className="relative mt-2 w-full">
+                  <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[410px] w-[min(90vw,1050px)] -translate-x-1/2 -translate-y-1/2 items-center justify-between lg:flex">
+                    <div className="w-[190px] border-l border-[#64b9dc]/25 py-4 pl-4 text-left"><p className="text-[8px] tracking-[.25em] text-[#75cde7]">01 / PROCESS</p><p className="mt-3 text-[11px] font-semibold tracking-[.12em] text-[#d3eaf5]">THINK</p><div className="mt-2 h-px w-24 bg-[#5aa9ce]/30" /><p className="mt-2 text-[8px] leading-5 tracking-[.12em] text-[#6e91a7]">ANALYSE<br/>CONNECT<br/>EVOLVE</p></div>
+                    <div className="w-[190px] border-r border-[#64b9dc]/25 py-4 pr-4 text-right"><p className="text-[8px] tracking-[.25em] text-[#75cde7]">02 / OUTPUT</p><p className="mt-3 text-[11px] font-semibold tracking-[.12em] text-[#d3eaf5]">CREATE</p><div className="ml-auto mt-2 h-px w-24 bg-[#5aa9ce]/30" /><p className="mt-2 text-[8px] leading-5 tracking-[.12em] text-[#6e91a7]">DESIGN<br/>BUILD<br/>REFINE</p></div>
+                  </div>
+                  <ApexBrain />
+                </div>
+                <Reveal delay={0.14}>
+                  <div className="mt-5 flex flex-col items-center gap-4">
+                    <div className="flex items-center gap-2 border border-[#62cbe4]/25 bg-[#071b2a]/70 px-4 py-2.5 shadow-[0_0_35px_rgba(43,157,201,.09)]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#75e6db] shadow-[0_0_10px_#75e6db]" /><span className="text-[9px] font-bold tracking-[.3em] text-[#a9ddec]">COMING SOON</span></div>
+                    <p className="max-w-md text-[10px] leading-6 tracking-[.08em] text-[#63859b]">A personal project in development. The next chapter is taking shape.</p>
+                  </div>
+                </Reveal>
+              </div>
+              <div className="flex items-center justify-between border-t border-[#75c9e8]/15 pt-4 font-mono text-[8px] tracking-[.16em] text-[#557b92]"><span>STATIC APEX <span className="text-[#77d9e5]">/</span> INITIALIZING</span><span className="hidden sm:block">PRIVATE BUILD · PREVIEW INTERFACE</span><span>END OF TRANSMISSION</span></div>
             </div>
           </section>
 
