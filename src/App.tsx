@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import * as THREE from 'three';
 import { MotionConfig, motion } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Line, MeshDistortMaterial, OrbitControls, Sparkles } from '@react-three/drei';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
@@ -24,57 +25,91 @@ const focus = [
 
 
 
-const brainNodes: [number, number, number][] = Array.from({ length: 34 }, (_, i) => {
-  const t = i * 2.399963;
-  const y = 1 - (i / 33) * 2;
-  const radius = Math.sqrt(1 - y * y);
-  return [Math.cos(t) * radius * 0.92, y * 0.92, Math.sin(t) * radius * 0.62];
-});
+
+const spiralPaths = Array.from({ length: 9 }, (_, arm) =>
+  Array.from({ length: 150 }, (_, step) => {
+    const t = (step / 149) * Math.PI * 5.2;
+    const radius = 0.22 + (step / 149) * 1.18;
+    const angle = t + (arm / 9) * Math.PI * 2;
+    return [
+      Math.cos(angle) * radius,
+      Math.sin(angle) * radius * 0.72,
+      Math.sin(t * 0.7 + arm) * 0.16,
+    ] as [number, number, number];
+  })
+);
+
+function EnergyCore() {
+  const group = useRef<THREE.Group>(null);
+  const orbitA = useRef<THREE.Mesh>(null);
+  const orbitB = useRef<THREE.Mesh>(null);
+  const orbitC = useRef<THREE.Mesh>(null);
+  useFrame((state, delta) => {
+    if (group.current) {
+      group.current.rotation.y += delta * 0.12;
+      group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.22) * 0.08;
+    }
+    if (orbitA.current) orbitA.current.rotation.x += delta * 0.24;
+    if (orbitB.current) orbitB.current.rotation.y -= delta * 0.19;
+    if (orbitC.current) orbitC.current.rotation.z += delta * 0.16;
+  });
+  return (
+    <group ref={group}>
+      <mesh>
+        <sphereGeometry args={[0.72, 64, 64]} />
+        <MeshDistortMaterial color="#277fc1" emissive="#1263a0" emissiveIntensity={1.15} roughness={0.16} metalness={0.55} distort={0.2} speed={2.1} />
+      </mesh>
+      <mesh scale={1.035}>
+        <sphereGeometry args={[0.72, 32, 32]} />
+        <meshBasicMaterial color="#8beaff" wireframe transparent opacity={0.22} />
+      </mesh>
+      <mesh ref={orbitA} rotation={[0.9, 0.2, 0.3]}>
+        <torusGeometry args={[1.02, 0.012, 8, 180]} />
+        <meshBasicMaterial color="#79e5f4" transparent opacity={0.8} />
+      </mesh>
+      <mesh ref={orbitB} rotation={[1.8, 0.5, 0.1]}>
+        <torusGeometry args={[1.22, 0.009, 8, 180]} />
+        <meshBasicMaterial color="#4d9dff" transparent opacity={0.7} />
+      </mesh>
+      <mesh ref={orbitC} rotation={[0.4, 1.2, 1.1]}>
+        <torusGeometry args={[1.42, 0.006, 8, 180]} />
+        <meshBasicMaterial color="#65d8c9" transparent opacity={0.65} />
+      </mesh>
+      {spiralPaths.map((points, i) => (
+        <Line key={i} points={points} color={i % 3 === 0 ? "#72f0df" : i % 3 === 1 ? "#72baff" : "#b1eaff"} transparent opacity={0.7} lineWidth={i % 3 === 0 ? 1.25 : 0.85} />
+      ))}
+      {Array.from({ length: 24 }, (_, i) => {
+        const angle = (i / 24) * Math.PI * 2;
+        return (
+          <mesh key={i} position={[Math.cos(angle) * 1.5, Math.sin(angle) * 1.08, Math.sin(angle * 2) * 0.22]}>
+            <sphereGeometry args={[i % 4 === 0 ? 0.035 : 0.018, 12, 12]} />
+            <meshBasicMaterial color={i % 2 ? "#8beaff" : "#72e9d8"} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
 
 function ApexBrain() {
   const [active, setActive] = useState(false);
   return (
-    <div className="relative mx-auto h-[360px] w-full max-w-[620px] sm:h-[480px] lg:h-[560px]">
-      <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(ellipse,rgba(55,151,220,.20),rgba(55,151,220,.04)_48%,transparent_72%)] blur-2xl" />
-      <Canvas camera={{ position: [0, 0, 5.2], fov: 38 }} dpr={[1, 1.6]}>
-        <ambientLight intensity={1.15} />
-        <pointLight position={[4, 4, 5]} intensity={32} color="#9ceaff" />
-        <pointLight position={[-4, -2, 3]} intensity={20} color="#397cff" />
-        <pointLight position={[0, 3, -4]} intensity={18} color="#52d9ca" />
-        <Float speed={1.3} rotationIntensity={0.12} floatIntensity={0.24}>
-          <group rotation={[0.08, -0.28, 0]} scale={active ? 1.07 : 1}
-            onPointerOver={() => setActive(true)} onPointerOut={() => setActive(false)}>
-            <mesh position={[-0.43, 0, 0]}>
-              <icosahedronGeometry args={[1, 5]} />
-              <MeshDistortMaterial color="#4a9bdf" emissive="#123e72" emissiveIntensity={0.42} roughness={0.24} metalness={0.48} distort={0.24} speed={1.5} />
-            </mesh>
-            <mesh position={[0.43, 0, 0]}>
-              <icosahedronGeometry args={[1, 5]} />
-              <MeshDistortMaterial color="#59cfc8" emissive="#124d5d" emissiveIntensity={0.38} roughness={0.25} metalness={0.42} distort={0.24} speed={1.7} />
-            </mesh>
-            <mesh position={[-0.43, 0, 0]} scale={[1.006, 1.006, 1.006]}>
-              <icosahedronGeometry args={[1, 2]} />
-              <meshBasicMaterial color="#a8e7ff" wireframe transparent opacity={0.13} />
-            </mesh>
-            <mesh position={[0.43, 0, 0]} scale={[1.006, 1.006, 1.006]}>
-              <icosahedronGeometry args={[1, 2]} />
-              <meshBasicMaterial color="#a8fff0" wireframe transparent opacity={0.13} />
-            </mesh>
-            {brainNodes.map((point, i) => (
-              <mesh key={i} position={point} scale={i % 4 === 0 ? 0.045 : 0.025}>
-                <sphereGeometry args={[1, 12, 12]} />
-                <meshBasicMaterial color={i % 2 ? "#a4efff" : "#74e4d8"} />
-              </mesh>
-            ))}
-            {brainNodes.filter((_, i) => i % 2 === 0).map((point, i) => (
-              <Line key={i} points={[point, brainNodes[(i * 5 + 9) % brainNodes.length]]} color="#83dff2" transparent opacity={0.32} lineWidth={0.8} />
-            ))}
+    <div className="relative mx-auto h-[390px] w-full max-w-[680px] sm:h-[520px] lg:h-[590px]">
+      <div className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(45,151,230,.26),rgba(45,151,230,.08)_42%,transparent_70%)] blur-3xl" />
+      <Canvas camera={{ position: [0, 0, 5.2], fov: 38 }} dpr={[1, 1.7]}>
+        <ambientLight intensity={0.65} />
+        <pointLight position={[3, 3, 4]} intensity={45} color="#a5efff" />
+        <pointLight position={[-3, -2, 2]} intensity={34} color="#397cff" />
+        <pointLight position={[0, 3, -3]} intensity={28} color="#52e2cf" />
+        <Float speed={1.6} rotationIntensity={0.18} floatIntensity={0.32}>
+          <group scale={active ? 1.09 : 1} onPointerOver={() => setActive(true)} onPointerOut={() => setActive(false)}>
+            <EnergyCore />
           </group>
         </Float>
-        <Sparkles count={75} scale={3.7} size={2.2} speed={0.28} opacity={0.55} color="#8ddfff" />
-        <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 2.8} maxPolarAngle={Math.PI / 1.7} rotateSpeed={0.65} />
+        <Sparkles count={150} scale={4.4} size={3} speed={0.65} opacity={0.8} color="#9ceaff" />
+        <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 1.8} rotateSpeed={0.8} />
       </Canvas>
-      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold tracking-[.24em] text-[#80a9c8]">DRAG TO EXPLORE · INTERACTIVE 3D</div>
+      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold tracking-[.24em] text-[#80a9c8]">DRAG TO ROTATE · INTERACTIVE 3D</div>
     </div>
   );
 }
