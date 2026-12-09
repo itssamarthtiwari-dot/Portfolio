@@ -78,28 +78,40 @@ const inspirationSlides = [
     visual: 'intelligence', credit: 'AI INFRASTRUCTURE · VISUAL REFERENCE',
   },
   {
-    number: '02', category: 'LARGE LANGUAGE MODELS', name: 'THE POWER OF LANGUAGE',
-    line: 'Patterns become understanding. Context gives it direction.',
-    connection: 'Large language models show how far machine reasoning and communication have come. STATIC APEX takes inspiration from that progress while keeping the experience purposeful and considered.',
-    visual: 'llms', credit: 'LLM ARCHITECTURE · VISUAL REFERENCE',
+    number: '02', category: 'SUPERCOMPUTING', name: 'THE MACHINES BEHIND THE BREAKTHROUGHS',
+    line: 'Big ideas need extraordinary computing.',
+    connection: 'Modern supercomputers show the scale of engineering behind scientific discovery and advanced AI.',
+    visual: 'supercomputer', credit: 'REAL SUPERCOMPUTING FACILITY · VISUAL REFERENCE',
   },
   {
-    number: '03', category: 'TONY STARK', name: 'THINK LIKE A BUILDER',
+    number: '03', category: 'RESEARCH & INNOVATION', name: 'WHERE THE NEXT IDEAS TAKE SHAPE',
+    line: 'Experimentation turns possibility into progress.',
+    connection: 'Research labs bring people, hardware and imagination together. They represent the patience and precision behind meaningful innovation.',
+    visual: 'lab', credit: 'ENGINEERING RESEARCH · VISUAL REFERENCE',
+  },
+  {
+    number: '04', category: 'SOFTWARE & ENGINEERING', name: 'BUILD, TEST, REFINE',
+    line: 'Every useful experience begins with thoughtful work.',
+    connection: 'A developer workspace represents the everyday craft behind ambitious technology: writing, testing, learning and improving.',
+    visual: 'coding', credit: 'DEVELOPMENT WORKSPACE · VISUAL REFERENCE',
+  },
+  {
+    number: '05', category: 'TONY STARK', name: 'THINK LIKE A BUILDER',
     line: 'Imagine it. Engineer it. Improve it.',
-    connection: 'Tony Stark represents the maker mindset: curiosity, experimentation, ambitious ideas and the determination to turn concepts into working technology. That spirit is a major inspiration behind STATIC APEX.',
-    visual: 'stark', credit: 'TONY STARK · MARVEL STUDIOS',
+    connection: 'Tony Stark represents the maker mindset: curiosity, experimentation, ambitious ideas and the determination to turn concepts into working technology.',
+    visual: 'stark', credit: 'TONY STARK · IRON MAN FILM STILL',
   },
   {
-    number: '04', category: 'J.A.R.V.I.S.', name: 'A MORE NATURAL WAY TO INTERACT',
-    line: 'Technology should feel like a capable partner.',
-    connection: 'J.A.R.V.I.S. is the fictional reference point: an intelligent assistant that feels present, useful and seamlessly integrated. STATIC APEX is our own independent interpretation of that ambition.',
-    visual: 'jarvis', credit: 'J.A.R.V.I.S. · FILM INSPIRATION',
+    number: '06', category: 'J.A.R.V.I.S.', name: 'A MORE NATURAL WAY TO INTERACT',
+    line: 'Technology should feel capable, clear and intuitive.',
+    connection: 'J.A.R.V.I.S. is the fictional reference point: an intelligent assistant that feels present and seamlessly integrated. STATIC APEX is our own independent interpretation of that ambition.',
+    visual: 'jarvis', credit: 'J.A.R.V.I.S. · IRON MAN FILM STILL',
   },
   {
-    number: '05', category: 'THE BUILDER’S MINDSET', name: 'THINK BEYOND THE OBVIOUS',
-    line: 'Stay curious. Build carefully. Keep raising the standard.',
-    connection: 'The mindset behind this project is to question what exists, research before deciding, turn ambitious ideas into practical steps, and keep refining until the result feels right.',
-    visual: 'mindset', credit: 'THE MAKER MINDSET · CONCEPTUAL IMAGE',
+    number: '07', category: 'THE IRON MAN IDEA', name: 'INSPIRED BY IMAGINATION',
+    line: 'A reminder that the future starts as an idea.',
+    connection: 'The Iron Man story captures the imagination that drives this project: explore what might be possible, then work carefully to make something real.',
+    visual: 'finale', credit: 'IRON MAN · MARVEL FILM STILL',
   },
 ];
 
@@ -107,38 +119,52 @@ function ApexVisual({ type }: { type: string }) {
   const visuals: Record<string, { sources: string[]; alt: string }> = {
     intelligence: {
       sources: [
+        'https://colocation.yotta.com/wp-content/uploads/2025/02/How-AI-and-ML-Are-Shaping-Data-Center-Infrastructure-and-Operations.jpg',
         'https://cdn.prod.website-files.com/688af3c3b556a2c3deb298c0/6967ed68c75ae1f9a5f340c1_AI%20Cluster.webp',
-        'https://etimg.etb2bimg.com/photo/131329877.cms',
       ],
-      alt: 'Photograph of high-density AI computing server racks',
+      alt: 'AI-ready data centre with a blue-lit neural network visualisation',
     },
-    llms: {
+    supercomputer: {
       sources: [
-        'https://www.hostease.com/assets/images/gpu-server-monitoring-usage-temperature-power-ecc-guide__b567973ddd7faad4d2b698d3224539b2bef15618.webp',
-        'https://www.gpu.fm/products/datacenter-racks-hall.jpg',
+        'https://tacc.utexas.edu/media/filer_public_thumbnails/filer_public/de/62/de62fcc2-a4b8-4158-ac70-6fa067f793ac/frontera-row.jpg__992x992_q85_subsampling-2.jpg',
+        'https://static.scientificamerican.com/sciam/cache/file/A057E419-FAE5-4072-9BF11CAE1A8A5206_source.jpg?w=1350',
       ],
-      alt: 'Photograph of GPU servers used for large-scale machine learning',
+      alt: 'Rows of compute racks inside the Frontera supercomputer facility',
+    },
+    lab: {
+      sources: [
+        'https://www.phytium.com.cn/media/ckeditor/2026/04/23/b01001c6f8caaab6cd8a6d3b2650ef1f.jpg',
+        'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1800&q=85',
+      ],
+      alt: 'Engineers collaborating on hardware testing in a research laboratory',
+    },
+    coding: {
+      sources: [
+        'https://cdn.radancy.eu/company/2743/cms/img/content-pages/tech-digital-data/tech-digital-data-our-tech-stack.jpg',
+        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85',
+      ],
+      alt: 'Developer workstation with code displayed on multiple screens',
     },
     stark: {
       sources: [
         'https://cdn.marvel.com/content/2x/002irm_ons_inl_14.jpg',
-        'https://248006.selcdn.ru/main/iblock/2c6/2c683eb6aee91e5a43213bc44bd9aea9/a94923761e4c6e1a17b5e80594c7234a.jpg',
+        'https://m.media-amazon.com/images/M/MV5BMTQ5MjUyNTY5NV5BMl5BanBnXkFtZTcwMzUyNTIzMw%40%40._V1_FMjpg_UX1000_.jpg',
       ],
-      alt: 'Tony Stark in his workshop in an Iron Man film still',
+      alt: 'Tony Stark working on Iron Man armour in his workshop',
     },
     jarvis: {
       sources: [
-        'https://deusens.com/uploads/blog/2022/04/interfaz-de-hologramas-iron-man.webp',
         'https://www.focus.it/site_stored/imgs/0004/047/jarvis.1020x680.jpg',
+        'https://deusens.com/uploads/blog/2022/04/interfaz-de-hologramas-iron-man.webp',
       ],
-      alt: 'Tony Stark interacting with a holographic interface in an Iron Man film still',
+      alt: 'Tony Stark interacting with a holographic JARVIS interface',
     },
-    mindset: {
+    finale: {
       sources: [
-        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85',
-        'https://assets.makes.news/p/69fc8cbeff11fec4bae1dbc2/tech-intelligence/2026/05/08/ai-coding-assistants-vulnerable-to-malicious-code-execution-through-trust-prompts/image_2432476.jpg',
+        'https://www.latimes.com/projects/la_et_stan_lee_timeline_obituary/static/img/Iron_man_movie.jpg',
+        'https://sinetopya.com/content/images/2025/03/tony-afganistan--jensen.jpg',
       ],
-      alt: 'Photograph of a real software development workspace',
+      alt: 'Iron Man in red and gold armour, representing the film inspiration behind the project',
     },
   };
   const visual = visuals[type] ?? visuals.intelligence;
@@ -175,7 +201,7 @@ function ApexVisual({ type }: { type: string }) {
 function HorizontalInspirationGallery() {
   const galleryRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({ target: galleryRef, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-80%']);
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-85.7142857%']);
 
   return (
     <>
@@ -202,9 +228,9 @@ function HorizontalInspirationGallery() {
       </div>
 
       {/* Desktop: retain the full-screen pinned horizontal storytelling sequence. */}
-      <div ref={galleryRef} className="relative left-1/2 hidden h-[500vh] w-screen -translate-x-1/2 lg:block">
+      <div ref={galleryRef} className="relative left-1/2 hidden h-[700vh] w-screen -translate-x-1/2 lg:block">
         <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-          <motion.div style={{ x }} className="flex h-full w-[500vw] will-change-transform">
+          <motion.div style={{ x }} className="flex h-full w-[700vw] will-change-transform">
             {inspirationSlides.map((slide) => (
               <article key={slide.number} className="relative flex h-full w-screen min-w-[100vw] items-center justify-center overflow-hidden px-5 py-20 sm:px-10 lg:px-16">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
@@ -234,7 +260,7 @@ function HorizontalInspirationGallery() {
             ))}
           </motion.div>
           <div className="pointer-events-none absolute bottom-7 left-10 right-10 flex items-center justify-between text-[9px] font-semibold tracking-[.2em] text-[#7189A2]">
-            <span>AI · IDEAS · INSPIRATION</span><span>01 — 05</span>
+            <span>AI · IDEAS · INSPIRATION</span><span>01 — 07</span>
           </div>
         </div>
       </div>
