@@ -115,73 +115,12 @@ const inspirationSlides = [
   },
 ];
 
-function ApexVisual({ type }: { type: string }) {
-  const visuals: Record<string, { sources: string[]; alt: string }> = {
-    intelligence: {
-      sources: [
-        'https://colocation.yotta.com/wp-content/uploads/2025/02/How-AI-and-ML-Are-Shaping-Data-Center-Infrastructure-and-Operations.jpg',
-        'https://cdn.prod.website-files.com/688af3c3b556a2c3deb298c0/6967ed68c75ae1f9a5f340c1_AI%20Cluster.webp',
-      ],
-      alt: 'AI-ready data centre with a blue-lit neural network visualisation',
-    },
-    supercomputer: {
-      sources: [
-        'https://tacc.utexas.edu/media/filer_public_thumbnails/filer_public/de/62/de62fcc2-a4b8-4158-ac70-6fa067f793ac/frontera-row.jpg__992x992_q85_subsampling-2.jpg',
-        'https://static.scientificamerican.com/sciam/cache/file/A057E419-FAE5-4072-9BF11CAE1A8A5206_source.jpg?w=1350',
-      ],
-      alt: 'Rows of compute racks inside the Frontera supercomputer facility',
-    },
-    lab: {
-      sources: [
-        'https://www.phytium.com.cn/media/ckeditor/2026/04/23/b01001c6f8caaab6cd8a6d3b2650ef1f.jpg',
-        'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1800&q=85',
-      ],
-      alt: 'Engineers collaborating on hardware testing in a research laboratory',
-    },
-    coding: {
-      sources: [
-        'https://cdn.radancy.eu/company/2743/cms/img/content-pages/tech-digital-data/tech-digital-data-our-tech-stack.jpg',
-        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85',
-      ],
-      alt: 'Developer workstation with code displayed on multiple screens',
-    },
-    stark: {
-      sources: [
-        'https://cdn.marvel.com/content/2x/002irm_ons_inl_14.jpg',
-        'https://m.media-amazon.com/images/M/MV5BMTQ5MjUyNTY5NV5BMl5BanBnXkFtZTcwMzUyNTIzMw%40%40._V1_FMjpg_UX1000_.jpg',
-      ],
-      alt: 'Tony Stark working on Iron Man armour in his workshop',
-    },
-    jarvis: {
-      sources: [
-        'https://www.focus.it/site_stored/imgs/0004/047/jarvis.1020x680.jpg',
-        'https://deusens.com/uploads/blog/2022/04/interfaz-de-hologramas-iron-man.webp',
-      ],
-      alt: 'Tony Stark interacting with a holographic JARVIS interface',
-    },
-    finale: {
-      sources: [
-        'https://www.latimes.com/projects/la_et_stan_lee_timeline_obituary/static/img/Iron_man_movie.jpg',
-        'https://sinetopya.com/content/images/2025/03/tony-afganistan--jensen.jpg',
-      ],
-      alt: 'Iron Man in red and gold armour, representing the film inspiration behind the project',
-    },
-  };
-  const visual = visuals[type] ?? visuals.intelligence;
-  const [sourceIndex, setSourceIndex] = useState(0);
-
+function ApexVisual() {
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#071B30]">
-      <img
-        key={visual.sources[sourceIndex]}
-        src={visual.sources[sourceIndex]}
-        alt={visual.alt}
-        className="absolute inset-0 h-full w-full object-cover"
-        loading="lazy"
-        decoding="async"
-        onError={() => setSourceIndex((current) => Math.min(current + 1, visual.sources.length - 1))}
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/70 via-transparent to-[#06172B]/10" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(69,143,205,.24),transparent_48%),linear-gradient(135deg,#071B30_0%,#0B2947_52%,#061426_100%)]" />
+      <div aria-hidden="true" className="absolute inset-6 rounded-[1rem] border border-white/[.08] sm:inset-8" />
+      <div aria-hidden="true" className="absolute inset-0 opacity-[.12] [background-image:linear-gradient(rgba(128,190,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(128,190,255,.35)_1px,transparent_1px)] [background-size:38px_38px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
       <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2 sm:bottom-6 sm:left-6">
         <span className="flex items-center gap-2 rounded-full border border-white/35 bg-[#071B30]/70 px-3 py-2 text-[9px] font-semibold tracking-[.16em] text-white backdrop-blur-md">
           <Mark /> ST / PERSONAL MARK
@@ -210,8 +149,8 @@ function HorizontalInspirationGallery() {
         {inspirationSlides.map((slide) => (
           <article key={slide.number} className="overflow-hidden rounded-[1.35rem] border border-[#DCE7F1] bg-white shadow-[0_14px_40px_-28px_rgba(20,55,95,.35)]">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#071B30]">
-              <ApexVisual type={slide.visual} />
-              <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-2 text-[9px] font-semibold tracking-[.18em] text-[#183452]">{slide.number} / 05</span>
+              <ApexVisual />
+              <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-2 text-[9px] font-semibold tracking-[.18em] text-[#183452]">{slide.number} / 07</span>
             </div>
             <div className="px-5 pb-6 pt-5">
               <p className="mb-3 flex items-center gap-2 text-[9px] font-semibold tracking-[.2em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
@@ -237,9 +176,9 @@ function HorizontalInspirationGallery() {
                 <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
                   <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
                     <div className="relative aspect-[1.16/1] h-[58svh] max-h-[58svh] w-full overflow-hidden rounded-[1.4rem] bg-[#EAF2F9] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)]">
-                      <ApexVisual type={slide.visual} />
+                      <ApexVisual />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/20 via-transparent to-white/5" />
-                      <span className="absolute left-6 top-6 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur">{slide.number} / 05</span>
+                      <span className="absolute left-6 top-6 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur">{slide.number} / 07</span>
                       <span className="absolute bottom-6 right-6 text-[9px] font-medium tracking-[.18em] text-white/90">STATIC APEX / {slide.credit}</span>
                     </div>
                   </div>
