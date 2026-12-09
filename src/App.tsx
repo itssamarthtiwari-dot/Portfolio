@@ -103,38 +103,115 @@ const inspirationSlides = [
   },
 ];
 
+function ApexFallback({ type }: { type: string }) {
+  const common = (
+    <>
+      <defs>
+        <linearGradient id="apex-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#102D4B" />
+          <stop offset="55%" stopColor="#071B30" />
+          <stop offset="100%" stopColor="#030B16" />
+        </linearGradient>
+        <linearGradient id="apex-glow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#8AE8E2" />
+          <stop offset="100%" stopColor="#3985D7" />
+        </linearGradient>
+        <pattern id="apex-grid" width="42" height="42" patternUnits="userSpaceOnUse">
+          <path d="M42 0H0V42" fill="none" stroke="#A8D8F0" strokeOpacity=".12" strokeWidth="1" />
+        </pattern>
+        <filter id="apex-blur"><feGaussianBlur stdDeviation="12" /></filter>
+      </defs>
+      <rect width="1200" height="760" fill="url(#apex-bg)" />
+      <rect width="1200" height="760" fill="url(#apex-grid)" />
+      <circle cx="600" cy="350" r="235" fill="#40B9D2" opacity=".12" filter="url(#apex-blur)" />
+    </>
+  );
+  return (
+    <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" role="img" aria-label="Original STATIC APEX themed visual artwork">
+      {common}
+      {type === 'intelligence' && (
+        <>
+          <g fill="none" stroke="#75DAD8" strokeOpacity=".75" strokeWidth="2">
+            {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M${160 + i * 125} 180 Q600 30 ${1040 - i * 55} 570`} opacity=".3" />)}
+            <path d="M180 420 360 260 510 420 690 210 850 410 1030 250" />
+            <path d="M180 420 370 550 510 420 690 560 850 410 1030 540" opacity=".55" />
+          </g>
+          {[[180,420],[360,260],[510,420],[690,210],[850,410],[1030,250],[370,550],[690,560],[1030,540]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="22" fill="#65D8D5" opacity=".12"/><circle cx={x} cy={y} r="7" fill="#A6F5ED"/><circle cx={x} cy={y} r="3" fill="#fff"/></g>)}
+          <text x="600" y="680" textAnchor="middle" fill="#EAFBFF" fontSize="22" letterSpacing="9">NEURAL SYSTEMS / INTELLIGENCE</text>
+        </>
+      )}
+      {type === 'llms' && (
+        <>
+          <g stroke="#6DD9D4" strokeWidth="2" fill="none" opacity=".75">
+            {[0,1,2,3,4].map((i)=><g key={i}><path d={`M250 ${190+i*82} L460 ${230+i*64} L700 ${190+i*82} L950 ${230+i*64}`}/></g>)}
+            <rect x="420" y="250" width="360" height="260" rx="28" stroke="#9CEFE9" strokeWidth="3" fill="#0D3450" fillOpacity=".8"/>
+            <path d="M480 320H720M480 380H720M480 440H720" opacity=".65"/>
+          </g>
+          {Array.from({length:5},(_,i)=><g key={i}><circle cx="250" cy={190+i*82} r="13" fill="#A3F4E9"/><circle cx="950" cy={230+i*64} r="13" fill="#A3F4E9"/></g>)}
+          <text x="600" y="350" textAnchor="middle" fill="#E9FFFF" fontSize="54" fontWeight="700" letterSpacing="7">LLM</text>
+          <text x="600" y="405" textAnchor="middle" fill="#8BDDDC" fontSize="19" letterSpacing="5">TOKENS · CONTEXT · REASONING</text>
+          <text x="600" y="680" textAnchor="middle" fill="#EAFBFF" fontSize="22" letterSpacing="9">LANGUAGE MODEL ARCHITECTURE</text>
+        </>
+      )}
+      {type === 'stark' && (
+        <>
+          <path d="M0 590 300 390 500 540 760 260 1200 550V760H0Z" fill="#0B2740" stroke="#387FA0" strokeWidth="2"/>
+          <path d="M0 620H1200M120 0V760M1080 0V760" stroke="#5BB9C9" strokeOpacity=".3" strokeWidth="2"/>
+          <circle cx="600" cy="350" r="150" fill="none" stroke="#73E2DB" strokeWidth="3" opacity=".75"/>
+          <circle cx="600" cy="350" r="112" fill="#1B7890" fillOpacity=".22" stroke="#8CEDE5" strokeWidth="2"/>
+          <path d="M600 260 690 430H510Z" fill="url(#apex-glow)" opacity=".9"/>
+          <path d="M565 385H635" stroke="#071B30" strokeWidth="12" strokeLinecap="round"/>
+          <g fill="#D7F8F5"><circle cx="170" cy="210" r="5"/><circle cx="1030" cy="170" r="5"/><circle cx="930" cy="520" r="5"/></g>
+          <text x="600" y="610" textAnchor="middle" fill="#F0FFFF" fontSize="38" letterSpacing="8">THE BUILDER'S MINDSET</text>
+          <text x="600" y="660" textAnchor="middle" fill="#8BDDDC" fontSize="18" letterSpacing="5">IMAGINE / ENGINEER / ITERATE</text>
+        </>
+      )}
+      {type === 'jarvis' && (
+        <>
+          <g fill="none" stroke="#77E1DE" strokeWidth="2">
+            {[0,1,2,3].map((i)=><ellipse key={i} cx="600" cy="340" rx={150+i*75} ry={90+i*45} opacity={.75-i*.12} transform={`rotate(${i*18} 600 340)`}/>)}
+          </g>
+          <circle cx="600" cy="340" r="78" fill="#4CC6CE" fillOpacity=".14" stroke="#A1F3EC" strokeWidth="3"/>
+          <path d="M600 282 652 386H548Z" fill="url(#apex-glow)"/>
+          <path d="M574 370H626" stroke="#09213A" strokeWidth="9" strokeLinecap="round"/>
+          <g fill="#A5F3EE"><circle cx="340" cy="340" r="8"/><circle cx="860" cy="340" r="8"/><circle cx="600" cy="150" r="7"/><circle cx="600" cy="530" r="7"/></g>
+          <path d="M340 340H522M678 340H860M600 150V262M600 418V530" stroke="#7BDDDC" strokeDasharray="5 10" strokeWidth="2"/>
+          <text x="600" y="650" textAnchor="middle" fill="#F0FFFF" fontSize="38" letterSpacing="10">A MORE NATURAL INTERFACE</text>
+        </>
+      )}
+      {type === 'mindset' && (
+        <>
+          <path d="M150 560 380 330 520 450 760 180 1040 500" fill="none" stroke="#78E1DA" strokeWidth="4"/>
+          <g fill="#A6F4EC">{[[150,560],[380,330],[520,450],[760,180],[1040,500]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="20" opacity=".2"/><circle cx={x} cy={y} r="7"/></g>)}</g>
+          <circle cx="600" cy="355" r="220" fill="none" stroke="#5ABFCB" strokeOpacity=".4" strokeWidth="2" strokeDasharray="3 13"/>
+          <path d="M600 255 700 445H500Z" fill="url(#apex-glow)" opacity=".85"/>
+          <path d="M560 400H640" stroke="#08213A" strokeWidth="12" strokeLinecap="round"/>
+          <text x="600" y="650" textAnchor="middle" fill="#F0FFFF" fontSize="38" letterSpacing="9">THINK BEYOND THE OBVIOUS</text>
+        </>
+      )}
+    </svg>
+  );
+}
+
 function ApexVisual({ type }: { type: string }) {
   const visuals: Record<string, { src: string; alt: string }> = {
-    intelligence: {
-      src: 'https://redmondmag.com/-/media/ECG/redmondmag/Images/IntroImages2024/AIsupercomputerdata1.jpg',
-      alt: 'A visualisation of an AI computing environment and neural network',
-    },
-    llms: {
-      src: 'https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AefC4dJ-xKWO6XJS3cvNGcg.png',
-      alt: 'Diagram illustrating the architecture of a large language model',
-    },
-    stark: {
-      src: 'https://cdn.marvel.com/content/2x/002irm_ons_inl_14.jpg',
-      alt: 'Tony Stark working on technology in his workshop',
-    },
-    jarvis: {
-      src: 'https://www.focus.it/site_stored/imgs/0004/047/jarvis.1020x680.jpg',
-      alt: 'Tony Stark interacting with a holographic JARVIS interface',
-    },
-    mindset: {
-      src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85',
-      alt: 'A focused technology workspace with a laptop and development tools',
-    },
+    intelligence: { src: 'https://redmondmag.com/-/media/ECG/redmondmag/Images/IntroImages2024/AIsupercomputerdata1.jpg', alt: 'AI computing environment and neural network' },
+    llms: { src: 'https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AefC4dJ-xKWO6XJS3cvNGcg.png', alt: 'Large language model architecture' },
+    stark: { src: 'https://cdn.marvel.com/content/2x/002irm_ons_inl_14.jpg', alt: 'Tony Stark working on technology' },
+    jarvis: { src: 'https://www.focus.it/site_stored/imgs/0004/047/jarvis.1020x680.jpg', alt: 'JARVIS-inspired holographic interface' },
+    mindset: { src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85', alt: 'Technology workspace' },
   };
   const visual = visuals[type] ?? visuals.intelligence;
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#DCEAF6]">
+    <div className="relative h-full w-full overflow-hidden bg-[#071B30]">
+      <ApexFallback type={type} />
       <img
         src={visual.src}
         alt={visual.alt}
         className="absolute inset-0 h-full w-full object-cover"
         loading={type === 'intelligence' ? 'eager' : 'lazy'}
         referrerPolicy="no-referrer"
+        onError={(event) => { event.currentTarget.style.display = 'none'; }}
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/75 via-[#06172B]/5 to-[#06172B]/10" />
       <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2 sm:bottom-6 sm:left-6">
