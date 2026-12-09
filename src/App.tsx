@@ -1,5 +1,3 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Compass,
   Github, Layers3, Lightbulb, Mail, Menu, Search, Send, ShieldCheck, X, Youtube,
@@ -25,6 +23,7 @@ const principles = [
   { number: '02', icon: Compass, title: 'Clarity over complexity', copy: 'Make the purpose clear. Choose thoughtful solutions instead of adding complexity for its own sake.' },
   { number: '03', icon: ShieldCheck, title: 'Technology with responsibility', copy: 'Consider usefulness, privacy and the people affected by the things we build.' },
 ];
+
 
 const searchItems = [
   { title: 'Home', description: 'Introduction and personal identity', href: '#home', keywords: 'intro samarth' },
@@ -192,7 +191,7 @@ export default function App() {
                 <Reveal delay={0.12}><p className="hero-intro">I’m Samarth Tiwari. I’m interested in what happens when curiosity meets careful engineering. I enjoy exploring practical AI, software and the ideas shaping technology.</p></Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#values" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore what matters <ArrowDownRight size={16} /></motion.a>
+                    <motion.a href="#about" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Get to know me <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.22} className="hero-logo-wrap">
@@ -231,10 +230,11 @@ export default function App() {
             </div>
           </section>
 
+
           <section id="values" className="values-section section-pad">
             <div className="section-topline">
               <SectionHeading label="What guides me" title={<>Good ideas need<br /><em>good principles.</em></>} description="A few principles that shape how I learn, think about technology and approach a challenge." />
-              <span className="section-index">02 — THE PRINCIPLES</span>
+              <span className="section-index">03 — THE PRINCIPLES</span>
             </div>
             <div className="principles-grid">
               {principles.map((item, index) => {
@@ -256,18 +256,20 @@ export default function App() {
             <div className="about-layout">
               <Reveal>
                 <p className="eyebrow"><span />Profile</p>
-                <h2 className="section-heading">Curious by nature.<br /><em>Focused on building.</em></h2>
-                <p className="about-copy">I’m interested in building technology that helps people do more. My focus is practical AI, software and the process of turning complex ideas into clear, useful products.</p>
-                <p className="about-copy">My approach is grounded in curiosity, research and iteration: understand the problem, explore the possibilities, build carefully and keep improving. This portfolio shares my interests and work.</p>
+                <h2 className="section-heading">A curious mind.<br /><em>A builder’s mindset.</em></h2>
+                <p className="about-copy">I’m Samarth — an independent learner with a strong interest in technology and the possibilities it creates. I’m drawn to questions, ideas and problems that invite me to think deeper, experiment and make something useful.</p>
+                <p className="about-copy">I’m especially interested in artificial intelligence, software development and how thoughtful products are designed. I enjoy looking beyond how a technology works to understand why it matters, who it helps and how it can be made better.</p>
+                <p className="about-copy">I see learning as an ongoing process. I explore unfamiliar concepts, break bigger challenges into manageable steps, test ideas and learn from what does not work. I value progress built on understanding rather than shortcuts or appearances.</p>
+                <p className="about-copy">This website is a snapshot of what I’m curious about, the principles I try to follow and the direction in which I’m growing. It will evolve as I learn, create and discover new interests.</p>
                 <a href="mailto:getsamarthtiwari@gmail.com" className="text-link about-link">Say hello <ArrowUpRight size={16} /></a>
               </Reveal>
               <Reveal delay={0.1}>
                 <div className="about-panel">
-                  <div className="about-panel-head"><span>THE WAY I LIKE TO WORK</span><span>MY APPROACH</span></div>
-                  <div className="about-step"><span>01</span><div><strong>Stay curious</strong><p>Ask better questions before reaching for an answer.</p></div></div>
-                  <div className="about-step"><span>02</span><div><strong>Make it useful</strong><p>Keep the goal clear and the experience simple.</p></div></div>
-                  <div className="about-step"><span>03</span><div><strong>Keep improving</strong><p>Test, learn and make each iteration more considered.</p></div></div>
-                  <div className="about-panel-foot"><span>LEARN → BUILD → SHARE</span><ArrowUpRight size={17} /></div>
+                  <div className="about-panel-head"><span>WHAT SHAPES MY PERSPECTIVE</span><span>MY MINDSET</span></div>
+                  <div className="about-step"><span>01</span><div><strong>Explore deeply</strong><p>Understand the fundamentals, ask questions and stay open to new perspectives.</p></div></div>
+                  <div className="about-step"><span>02</span><div><strong>Think independently</strong><p>Compare ideas, challenge assumptions and make decisions with purpose.</p></div></div>
+                  <div className="about-step"><span>03</span><div><strong>Create with care</strong><p>Focus on usefulness, clear experiences and continuous improvement.</p></div></div>
+                  <div className="about-panel-foot"><span>EXPLORE → UNDERSTAND → CREATE</span><ArrowUpRight size={17} /></div>
                 </div>
               </Reveal>
             </div>
@@ -297,7 +299,7 @@ export default function App() {
 
         <footer className="site-footer">
           <a href="#home" className="footer-brand" aria-label="Samarth Tiwari home"><BrandLockup footer /></a>
-          <span className="footer-note">Exploring. Building. Improving.</span>
+          <span className="footer-note">Curiosity. Thoughtful work. Continuous growth.</span>
           <div className="footer-links">
             {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
             <a href="https://github.com/itssamarthtiwari-dot" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12} /></a>
