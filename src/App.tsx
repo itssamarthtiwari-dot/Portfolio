@@ -18,13 +18,7 @@ const focus = [
   { number: '03', icon: Layers3, title: 'Product design & thinking', copy: 'Shaping ideas around clear problems, considered decisions and useful outcomes.' },
 ];
 
-const project = {
-  name: 'STATIC APEX',
-  category: 'Flagship project · Personal AI system',
-  status: 'In development',
-  copy: 'A privacy-first personal AI system designed around a local, offline core, user-controlled memory and a carefully controlled one-way gateway for world updates.',
-  tags: ['Local-first AI', 'Privacy by design', 'Adaptive intelligence'],
-};
+
 
 function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
