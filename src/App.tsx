@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import * as THREE from 'three';
 import { MotionConfig, motion } from 'framer-motion';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, OrbitControls, Sparkles } from '@react-three/drei';
+import { Float, MeshDistortMaterial, OrbitControls, Sparkles } from '@react-three/drei';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
 } from 'lucide-react';
@@ -29,104 +29,93 @@ const focus = [
 
 function OrbitalSystem() {
   const root = useRef<THREE.Group>(null);
-  const ring1 = useRef<THREE.Mesh>(null);
-  const ring2 = useRef<THREE.Mesh>(null);
-  const ring3 = useRef<THREE.Mesh>(null);
-  const satellites = useRef<THREE.Group>(null);
+  const halo = useRef<THREE.Group>(null);
+  const filament = useRef<THREE.Mesh>(null);
+  const shell = useRef<THREE.Mesh>(null);
   useFrame((state, delta) => {
+    const t = state.clock.elapsedTime;
     if (root.current) {
-      root.current.rotation.y += delta * 0.075;
-      root.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.18) * 0.045;
+      root.current.rotation.y += delta * 0.11;
+      root.current.rotation.x = Math.sin(t * 0.22) * 0.12;
+      root.current.position.y = Math.sin(t * 0.55) * 0.045;
     }
-    if (ring1.current) ring1.current.rotation.z += delta * 0.32;
-    if (ring2.current) ring2.current.rotation.x -= delta * 0.22;
-    if (ring3.current) ring3.current.rotation.y += delta * 0.17;
-    if (satellites.current) satellites.current.rotation.y -= delta * 0.42;
+    if (halo.current) {
+      halo.current.rotation.z -= delta * 0.09;
+      halo.current.rotation.x = Math.sin(t * 0.17) * 0.12;
+    }
+    if (filament.current) filament.current.rotation.y -= delta * 0.24;
+    if (shell.current) {
+      const pulse = 1 + Math.sin(t * 1.25) * 0.018;
+      shell.current.scale.setScalar(pulse);
+    }
   });
   return (
     <group ref={root}>
-      <mesh>
-        <sphereGeometry args={[0.62, 96, 96]} />
-        <meshPhysicalMaterial color="#0d477b" emissive="#0879bd" emissiveIntensity={1.05} metalness={0.72} roughness={0.16} clearcoat={1} clearcoatRoughness={0.08} />
+      <mesh ref={shell}>
+        <icosahedronGeometry args={[0.83, 5]} />
+        <MeshDistortMaterial color="#0b8cc3" emissive="#0875a9" emissiveIntensity={0.8} roughness={0.18} metalness={0.28} distort={0.42} speed={1.7} radius={1} transparent opacity={0.88} />
       </mesh>
-      <mesh scale={0.91}>
-        <sphereGeometry args={[0.62, 64, 64]} />
-        <meshBasicMaterial color="#8deaff" wireframe transparent opacity={0.2} />
+      <mesh scale={0.78}>
+        <icosahedronGeometry args={[0.83, 4]} />
+        <meshBasicMaterial color="#b9fbff" wireframe transparent opacity={0.12} />
       </mesh>
-      <mesh scale={0.56}>
-        <sphereGeometry args={[0.62, 48, 48]} />
-        <meshBasicMaterial color="#b5faff" transparent opacity={0.12} />
+      <mesh scale={0.52}>
+        <sphereGeometry args={[0.83, 64, 64]} />
+        <meshBasicMaterial color="#8af5e8" transparent opacity={0.12} />
       </mesh>
-      <mesh>
-        <icosahedronGeometry args={[0.34, 2]} />
-        <meshBasicMaterial color="#8ef7ed" wireframe transparent opacity={0.62} />
+      <mesh ref={filament}>
+        <torusKnotGeometry args={[1.02, 0.009, 240, 8, 2, 5]} />
+        <meshBasicMaterial color="#9ceeff" transparent opacity={0.72} />
       </mesh>
-      <mesh ref={ring1} rotation={[Math.PI / 2.15, 0.12, 0]}>
-        <torusGeometry args={[0.92, 0.012, 8, 220, Math.PI * 1.72]} />
-        <meshBasicMaterial color="#8deeff" transparent opacity={0.92} />
-      </mesh>
-      <mesh ref={ring2} rotation={[0.42, Math.PI / 2.8, 0.7]}>
-        <torusGeometry args={[1.17, 0.009, 8, 220, Math.PI * 1.38]} />
-        <meshBasicMaterial color="#438fff" transparent opacity={0.88} />
-      </mesh>
-      <mesh ref={ring3} rotation={[1.1, 0.35, 1.25]}>
-        <torusGeometry args={[1.39, 0.006, 8, 220, Math.PI * 1.55]} />
-        <meshBasicMaterial color="#65e8d5" transparent opacity={0.78} />
-      </mesh>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.55, 0.0025, 4, 240]} />
-        <meshBasicMaterial color="#5ba8db" transparent opacity={0.34} />
-      </mesh>
-      <group ref={satellites}>
-        {Array.from({ length: 8 }, (_, i) => {
-          const angle = (i / 8) * Math.PI * 2;
-          const radius = i % 2 ? 1.22 : 1.48;
-          return (
-            <group key={i} position={[Math.cos(angle) * radius, Math.sin(angle) * radius * 0.62, Math.sin(angle * 2) * 0.24]}>
-              <mesh>
-                <sphereGeometry args={[i % 3 === 0 ? 0.052 : 0.027, 20, 20]} />
-                <meshBasicMaterial color={i % 2 ? "#a3f8f0" : "#8fcfff"} />
-              </mesh>
-              <pointLight color={i % 2 ? "#63e9dc" : "#5b9fff"} intensity={0.7} distance={0.55} />
-            </group>
-          );
-        })}
+      <group ref={halo}>
+        <mesh rotation={[Math.PI / 2.5, 0.15, 0.2]}>
+          <torusGeometry args={[1.32, 0.014, 8, 240, Math.PI * 1.62]} />
+          <meshBasicMaterial color="#5ee8d7" transparent opacity={0.82} />
+        </mesh>
+        <mesh rotation={[0.25, Math.PI / 2.4, 0.8]}>
+          <torusGeometry args={[1.52, 0.008, 8, 240, Math.PI * 1.72]} />
+          <meshBasicMaterial color="#64aaff" transparent opacity={0.68} />
+        </mesh>
+        <mesh rotation={[1.1, 0.4, 1.3]}>
+          <torusGeometry args={[1.72, 0.004, 6, 240, Math.PI * 1.45]} />
+          <meshBasicMaterial color="#a0eaff" transparent opacity={0.42} />
+        </mesh>
       </group>
+      <mesh rotation={[0.4, 0.2, 0.8]}>
+        <torusGeometry args={[0.94, 0.003, 4, 220]} />
+        <meshBasicMaterial color="#b7fff5" transparent opacity={0.35} />
+      </mesh>
+      <pointLight position={[0, 0, 0]} color="#45e5dc" intensity={2.2} distance={3.8} />
     </group>
   );
 }
 
 function ApexBrain() {
   return (
-    <div className="relative mx-auto h-[420px] w-full max-w-[760px] sm:h-[550px] lg:h-[620px]">
-      <div className="pointer-events-none absolute inset-[5%] rounded-full bg-[radial-gradient(circle,rgba(36,143,222,.25),rgba(28,88,157,.10)_44%,transparent_72%)] blur-3xl" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(86vw,440px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#64c9ef]/10 shadow-[0_0_90px_rgba(38,147,224,.10),inset_0_0_70px_rgba(38,147,224,.06)]" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(72vw,365px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#75d9ed]/20" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(58vw,292px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#5b9fff]/15" />
-      <motion.div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(86vw,440px)] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70" animate={{ rotate: 360 }} transition={{ duration: 42, repeat: Infinity, ease: "linear" }}>
-        <div className="absolute left-1/2 top-0 h-8 w-px bg-gradient-to-b from-[#9ceeff] to-transparent" />
-        <div className="absolute bottom-0 left-1/2 h-5 w-px bg-gradient-to-t from-[#5de2d0] to-transparent" />
-      </motion.div>
-      <Canvas camera={{ position: [0, 0, 5.4], fov: 37 }} dpr={[1, 1.5]}>
-        <ambientLight intensity={0.55} />
-        <pointLight position={[3, 3, 4]} intensity={42} color="#a5efff" />
-        <pointLight position={[-3, -2, 2]} intensity={28} color="#397cff" />
-        <pointLight position={[0, 3, -3]} intensity={24} color="#52e2cf" />
-        <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.18}>
+    <div className="relative mx-auto h-[440px] w-full max-w-[900px] sm:h-[570px] lg:h-[660px]">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(92vw,600px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(28,151,205,.26),rgba(26,103,161,.13)_38%,rgba(26,103,161,.04)_58%,transparent_72%)] blur-2xl" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(86vw,540px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#74e3ec]/10 shadow-[0_0_120px_rgba(53,181,222,.12),inset_0_0_90px_rgba(42,171,208,.08)]" />
+      <motion.div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(80vw,500px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#73d9ec]/10" animate={{ rotate: 360 }} transition={{ duration: 80, repeat: Infinity, ease: "linear" }} />
+      <Canvas camera={{ position: [0, 0, 5.1], fov: 34 }} dpr={[1, 1.5]}>
+        <ambientLight intensity={0.35} />
+        <pointLight position={[3, 2, 4]} intensity={48} color="#a6f5ff" />
+        <pointLight position={[-3, -2, 2]} intensity={36} color="#347eff" />
+        <pointLight position={[0, 3, -2]} intensity={34} color="#50ead7" />
+        <Float speed={1.05} rotationIntensity={0.12} floatIntensity={0.16}>
           <OrbitalSystem />
         </Float>
-        <Sparkles count={105} scale={4.2} size={2.2} speed={0.35} opacity={0.68} color="#9ceaff" />
-        <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3.1} maxPolarAngle={Math.PI / 1.9} rotateSpeed={0.58} />
+        <Sparkles count={125} scale={5.2} size={2.1} speed={0.28} opacity={0.55} color="#9deaff" />
+        <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 1.85} rotateSpeed={0.48} />
       </Canvas>
-      <div className="pointer-events-none absolute left-[8%] top-[27%] hidden text-left sm:block">
-        <p className="text-[8px] font-semibold tracking-[.28em] text-[#70c9e8]">CORE SYSTEM</p>
-        <p className="mt-1 font-mono text-[10px] text-[#b3d8ed]/65">APEX / 001</p>
+      <div className="pointer-events-none absolute left-[4%] top-[28%] hidden sm:block">
+        <p className="text-[8px] font-semibold tracking-[.3em] text-[#8be6ee]/80">AWARENESS</p>
+        <div className="mt-2 h-px w-16 bg-gradient-to-r from-[#69d9e9]/60 to-transparent" />
       </div>
-      <div className="pointer-events-none absolute right-[7%] top-[35%] hidden text-right sm:block">
-        <p className="text-[8px] font-semibold tracking-[.28em] text-[#70c9e8]">NEURAL FIELD</p>
-        <p className="mt-1 font-mono text-[10px] text-[#b3d8ed]/65">SYNCHRONIZED</p>
+      <div className="pointer-events-none absolute right-[3%] top-[62%] hidden text-right sm:block">
+        <p className="text-[8px] font-semibold tracking-[.3em] text-[#8be6ee]/80">INTELLIGENCE</p>
+        <div className="ml-auto mt-2 h-px w-16 bg-gradient-to-l from-[#69d9e9]/60 to-transparent" />
       </div>
-      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold tracking-[.24em] text-[#80a9c8]">DRAG TO INTERACT · 3D SYSTEM</div>
+      <div className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] font-medium tracking-[.28em] text-[#8cb9cb]/65">MOVE THROUGH THE FIELD · DRAG TO EXPLORE</div>
     </div>
   );
 }
@@ -283,41 +272,39 @@ export default function App() {
           </section>
 
 
-          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#030912] text-white">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(19,105,159,.24),transparent_55%),linear-gradient(135deg,rgba(8,27,45,.9),#030912_52%,rgba(4,18,31,.98))]" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.11] [background-image:linear-gradient(rgba(105,174,211,.3)_1px,transparent_1px),linear-gradient(90deg,rgba(105,174,211,.3)_1px,transparent_1px)] [background-size:54px_54px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_82%)]" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#53c8e8]/60 to-transparent" />
-            <div className="relative mx-auto flex min-h-[850px] max-w-[1440px] flex-col px-4 pb-16 pt-14 sm:min-h-[980px] sm:px-8 sm:pt-20 lg:px-12">
-              <Reveal>
-                <div className="flex items-center justify-between border-b border-[#75c9e8]/15 pb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center border border-[#66cde8]/40 bg-[#0b2638] text-[10px] font-black tracking-[-.1em] text-[#9ceeff]">SA</div>
-                    <div className="text-left"><p className="text-[10px] font-bold tracking-[.28em] text-[#d8f5ff]">STATIC APEX</p><p className="mt-1 text-[8px] tracking-[.2em] text-[#6e9db6]">AUTONOMOUS INTELLIGENCE INTERFACE</p></div>
+          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate min-h-screen overflow-hidden bg-[#020812] text-white">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(17,102,151,.22),transparent_48%),radial-gradient(ellipse_at_50%_100%,rgba(12,67,101,.2),transparent_55%),linear-gradient(180deg,#030b16_0%,#020812_60%,#030b13_100%)]" />
+            <div className="pointer-events-none absolute inset-0 opacity-[.12] [background-image:radial-gradient(rgba(142,215,235,.65)_0.6px,transparent_0.8px)] [background-size:30px_30px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
+            <div className="pointer-events-none absolute left-1/2 top-[38%] h-[1px] w-[90vw] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#67cce7]/20 to-transparent" />
+            <div className="relative mx-auto flex min-h-screen max-w-[1500px] flex-col px-5 pb-8 pt-8 sm:px-10 sm:pt-10 lg:px-16">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#7de5ec]/30 bg-[#0a2639]/50 shadow-[0_0_28px_rgba(73,201,219,.12)]">
+                    <span className="h-2 w-2 rounded-full bg-[#9df8ef] shadow-[0_0_14px_#6de8df]" />
                   </div>
-                  <div className="hidden items-center gap-5 font-mono text-[8px] tracking-[.16em] text-[#6e9db6] sm:flex"><span>SYS.UI / 01</span><span>BUILD 0.01</span><span className="flex items-center gap-2 text-[#83e8df]"><i className="h-1.5 w-1.5 rounded-full bg-[#69e7d9] shadow-[0_0_10px_#69e7d9]" /> ONLINE</span></div>
+                  <div><p className="text-[10px] font-semibold tracking-[.28em] text-[#e2f7ff]">STATIC APEX</p><p className="mt-1 text-[8px] tracking-[.2em] text-[#6795aa]">PERSONAL INTELLIGENCE</p></div>
                 </div>
-              </Reveal>
-              <div className="relative flex flex-1 flex-col items-center justify-center py-12 text-center">
+                <p className="hidden text-[8px] tracking-[.25em] text-[#62869b] sm:block">AN EXPERIMENT IN WHAT'S POSSIBLE</p>
+                <span className="flex items-center gap-2 text-[8px] tracking-[.2em] text-[#81dcd9]"><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#7ce9d8]" /> IN DEVELOPMENT</span>
+              </div>
+              <div className="flex flex-1 flex-col items-center justify-center pt-8 text-center">
                 <Reveal>
-                  <div className="mb-3 flex items-center justify-center gap-3 text-[8px] font-bold tracking-[.38em] text-[#72cde8] sm:text-[9px]"><span className="h-px w-8 bg-[#55b9dc]/60" /> SYSTEM INTERFACE <span className="h-px w-8 bg-[#55b9dc]/60" /></div>
-                  <h2 className="font-display text-[clamp(3.4rem,10vw,8.4rem)] font-semibold leading-[.82] tracking-[-.095em] text-[#e9f7ff]">STATIC <span className="bg-gradient-to-r from-[#8bdcf4] via-[#5eaef0] to-[#7ce8dc] bg-clip-text text-transparent">APEX</span></h2>
-                  <p className="mt-5 text-[9px] font-medium tracking-[.3em] text-[#779eb7] sm:text-[10px]">A NEW INTERFACE FOR WHAT COMES NEXT</p>
+                  <p className="mb-5 text-[8px] font-semibold tracking-[.42em] text-[#80dbe8] sm:text-[9px]">A DIFFERENT KIND OF INTELLIGENCE</p>
+                  <h2 className="font-display text-[clamp(3.1rem,9vw,7.8rem)] font-semibold leading-[.86] tracking-[-.09em] text-[#edfaff]">STATIC <span className="bg-gradient-to-r from-[#a1e9fa] via-[#6fb8f5] to-[#7de9d9] bg-clip-text text-transparent">APEX</span></h2>
+                  <p className="mx-auto mt-5 max-w-lg text-[11px] leading-6 text-[#8ba9ba] sm:text-[13px]">An evolving vision for a more personal kind of technology.</p>
                 </Reveal>
                 <div className="relative mt-2 w-full">
-                  <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[410px] w-[min(90vw,1050px)] -translate-x-1/2 -translate-y-1/2 items-center justify-between lg:flex">
-                    <div className="w-[190px] border-l border-[#64b9dc]/25 py-4 pl-4 text-left"><p className="text-[8px] tracking-[.25em] text-[#75cde7]">01 / PROCESS</p><p className="mt-3 text-[11px] font-semibold tracking-[.12em] text-[#d3eaf5]">THINK</p><div className="mt-2 h-px w-24 bg-[#5aa9ce]/30" /><p className="mt-2 text-[8px] leading-5 tracking-[.12em] text-[#6e91a7]">ANALYSE<br/>CONNECT<br/>EVOLVE</p></div>
-                    <div className="w-[190px] border-r border-[#64b9dc]/25 py-4 pr-4 text-right"><p className="text-[8px] tracking-[.25em] text-[#75cde7]">02 / OUTPUT</p><p className="mt-3 text-[11px] font-semibold tracking-[.12em] text-[#d3eaf5]">CREATE</p><div className="ml-auto mt-2 h-px w-24 bg-[#5aa9ce]/30" /><p className="mt-2 text-[8px] leading-5 tracking-[.12em] text-[#6e91a7]">DESIGN<br/>BUILD<br/>REFINE</p></div>
-                  </div>
                   <ApexBrain />
                 </div>
-                <Reveal delay={0.14}>
-                  <div className="mt-5 flex flex-col items-center gap-4">
-                    <div className="flex items-center gap-2 border border-[#62cbe4]/25 bg-[#071b2a]/70 px-4 py-2.5 shadow-[0_0_35px_rgba(43,157,201,.09)]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#75e6db] shadow-[0_0_10px_#75e6db]" /><span className="text-[9px] font-bold tracking-[.3em] text-[#a9ddec]">COMING SOON</span></div>
-                    <p className="max-w-md text-[10px] leading-6 tracking-[.08em] text-[#63859b]">A personal project in development. The next chapter is taking shape.</p>
+                <Reveal delay={0.12}>
+                  <div className="mt-1 flex flex-col items-center gap-3">
+                    <p className="text-[10px] font-semibold tracking-[.38em] text-[#c4f4f4]">COMING SOON</p>
+                    <div className="h-px w-24 bg-gradient-to-r from-transparent via-[#6de2e1]/70 to-transparent" />
+                    <p className="text-[8px] tracking-[.2em] text-[#587e91]">THE NEXT CHAPTER IS TAKING SHAPE</p>
                   </div>
                 </Reveal>
               </div>
-              <div className="flex items-center justify-between border-t border-[#75c9e8]/15 pt-4 font-mono text-[8px] tracking-[.16em] text-[#557b92]"><span>STATIC APEX <span className="text-[#77d9e5]">/</span> INITIALIZING</span><span className="hidden sm:block">PRIVATE BUILD · PREVIEW INTERFACE</span><span>END OF TRANSMISSION</span></div>
+              <div className="flex items-center justify-between pt-5 text-[8px] tracking-[.18em] text-[#54788d]"><span>STATIC APEX <span className="text-[#72dcd9]">/</span> 001</span><span className="hidden sm:block">DESIGNED TO EVOLVE</span><span>BLUE × TEAL</span></div>
             </div>
           </section>
 
