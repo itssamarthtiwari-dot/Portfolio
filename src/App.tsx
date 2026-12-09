@@ -107,38 +107,38 @@ function ApexVisual({ type }: { type: string }) {
   const visuals: Record<string, { sources: string[]; alt: string }> = {
     intelligence: {
       sources: [
-        'https://images.squarespace-cdn.com/content/v1/66b64ca5a3384f4c01fb9ad1/87bfd89d-9cf8-4f58-8f4b-1eb733bd1e1d/large-language-model-traning-ai-datacenter.jpg?format=1500w',
-        'https://live-production.wcms.abc-cdn.net.au/9d9fd38b46cf8f00bfa9722a889406f8?cropH=799&cropW=1197&height=575&impolicy=wcms_crop_resize&width=862&xPos=1&yPos=0',
+        'https://cdn.prod.website-files.com/688af3c3b556a2c3deb298c0/6967ed68c75ae1f9a5f340c1_AI%20Cluster.webp',
+        'https://etimg.etb2bimg.com/photo/131329877.cms',
       ],
-      alt: 'Photograph of real AI computing infrastructure and server racks',
+      alt: 'Photograph of high-density AI computing server racks',
     },
     llms: {
       sources: [
-        'https://live-production.wcms.abc-cdn.net.au/9d9fd38b46cf8f00bfa9722a889406f8?cropH=799&cropW=1197&height=575&impolicy=wcms_crop_resize&width=862&xPos=1&yPos=0',
-        'https://images.squarespace-cdn.com/content/v1/66b64ca5a3384f4c01fb9ad1/87bfd89d-9cf8-4f58-8f4b-1eb733bd1e1d/large-language-model-traning-ai-datacenter.jpg?format=1500w',
+        'https://www.hostease.com/assets/images/gpu-server-monitoring-usage-temperature-power-ecc-guide__b567973ddd7faad4d2b698d3224539b2bef15618.webp',
+        'https://www.gpu.fm/products/datacenter-racks-hall.jpg',
       ],
-      alt: 'Photograph of a large-scale computing cluster used for AI workloads',
+      alt: 'Photograph of GPU servers used for large-scale machine learning',
     },
     stark: {
       sources: [
         'https://cdn.marvel.com/content/2x/002irm_ons_inl_14.jpg',
         'https://248006.selcdn.ru/main/iblock/2c6/2c683eb6aee91e5a43213bc44bd9aea9/a94923761e4c6e1a17b5e80594c7234a.jpg',
       ],
-      alt: 'Tony Stark working at his workshop bench in an Iron Man film still',
+      alt: 'Tony Stark in his workshop in an Iron Man film still',
     },
     jarvis: {
       sources: [
+        'https://deusens.com/uploads/blog/2022/04/interfaz-de-hologramas-iron-man.webp',
         'https://www.focus.it/site_stored/imgs/0004/047/jarvis.1020x680.jpg',
-        'https://media.licdn.com/dms/image/v2/D4E12AQEOevbCNfANFw/article-cover_image-shrink_720_1280/B4EZ2o2gQhH0AI-/0/1776654353796?e=2147483647&t=5w-di8nJaiH11fQIqA2ZxtrDeBqanelt3IMmRlYQ-MM&v=beta',
       ],
-      alt: 'Tony Stark interacting with a holographic J.A.R.V.I.S. interface in a film still',
+      alt: 'Tony Stark interacting with a holographic interface in an Iron Man film still',
     },
     mindset: {
       sources: [
-        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=90',
-        'https://www.monks.com/data/styles/2880xauto/s3/2023-01/Creative-careers-media.monks-final.jpg?VersionId=zqgjSJf21GgifSgeKzl20tePQNA0JUq7&itok=kRniSriq',
+        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85',
+        'https://assets.makes.news/p/69fc8cbeff11fec4bae1dbc2/tech-intelligence/2026/05/08/ai-coding-assistants-vulnerable-to-malicious-code-execution-through-trust-prompts/image_2432476.jpg',
       ],
-      alt: 'Photograph of a real creative technology workspace',
+      alt: 'Photograph of a real software development workspace',
     },
   };
   const visual = visuals[type] ?? visuals.intelligence;
@@ -151,10 +151,11 @@ function ApexVisual({ type }: { type: string }) {
         src={visual.sources[sourceIndex]}
         alt={visual.alt}
         className="absolute inset-0 h-full w-full object-cover"
-        loading={type === 'intelligence' ? 'eager' : 'lazy'}
+        loading="lazy"
+        decoding="async"
         onError={() => setSourceIndex((current) => Math.min(current + 1, visual.sources.length - 1))}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/75 via-[#06172B]/5 to-[#06172B]/10" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/70 via-transparent to-[#06172B]/10" />
       <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2 sm:bottom-6 sm:left-6">
         <span className="flex items-center gap-2 rounded-full border border-white/35 bg-[#071B30]/70 px-3 py-2 text-[9px] font-semibold tracking-[.16em] text-white backdrop-blur-md">
           <Mark /> ST / PERSONAL MARK
@@ -177,46 +178,67 @@ function HorizontalInspirationGallery() {
   const x = useTransform(scrollYProgress, [0, 1], ['0%', '-80%']);
 
   return (
-    <div ref={galleryRef} className="relative left-1/2 w-screen -translate-x-1/2 h-[500vh]">
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-        <motion.div style={{ x }} className="flex h-full w-[500vw] will-change-transform">
-          {inspirationSlides.map((slide, index) => (
-            <article key={slide.number} className="relative flex h-full w-screen min-w-[100vw] items-center justify-center overflow-hidden px-5 py-20 sm:px-10 lg:px-16">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
-              <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
-                <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
-                  <div className="relative aspect-[1.16/1] h-[36svh] max-h-[36svh] w-full overflow-hidden rounded-[1.4rem] bg-[#EAF2F9] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] sm:aspect-[1.35/1] sm:h-[58svh] sm:max-h-[58svh]">
-                    <ApexVisual type={slide.visual} />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/20 via-transparent to-white/5" />
-                    <span className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur sm:left-6 sm:top-6">{slide.number} / 05</span>
-                    <span className="absolute bottom-4 right-4 text-[9px] font-medium tracking-[.18em] text-white/90 sm:bottom-6 sm:right-6">STATIC APEX / {slide.credit}</span>
-                  </div>
-                </div>
-                <div className="order-1 flex flex-col justify-center lg:order-2">
-                  <p className="mb-5 flex items-center gap-2 text-[9px] font-semibold tracking-[.24em] text-[#4774A5] sm:text-[10px]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
-                  <p className="mb-4 text-[10px] font-semibold tracking-[.22em] text-[#7C91A8]">AN IDEA THAT SHAPES THE VISION</p>
-                  <h3 className="max-w-2xl font-display text-[clamp(2.5rem,6.5vw,6.2rem)] font-semibold leading-[.94] tracking-[-.075em] text-[#0B1C33]">{slide.name}</h3>
-                  <p className="mt-6 max-w-xl text-xl font-medium leading-snug tracking-[-.035em] text-[#397FC2] sm:mt-8 sm:text-3xl">{slide.line}</p>
-                  <div className="mt-7 max-w-xl border-l-2 border-[#58BFC6] pl-4 sm:mt-8">
-                    <p className="mb-2 text-[9px] font-bold tracking-[.2em] text-[#4774A5]">THE STATIC APEX CONNECTION</p>
-                    <p className="text-sm leading-7 text-[#526579] sm:text-base">{slide.connection}</p>
-                  </div>
-                  <p className="mt-7 w-fit text-[10px] font-semibold tracking-[.16em] text-slate-500">{slide.credit}</p>
-                  <div className="mt-10 flex items-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#7890A8] sm:mt-14">
-                    <span className="h-px w-10 bg-[#9DB8D1]" />
-                    SCROLL TO CONTINUE
-                  </div>
-                </div>
+    <>
+      {/* Mobile: natural vertical cards. No pinned horizontal scroll or clipped copy. */}
+      <div className="grid gap-5 lg:hidden">
+        {inspirationSlides.map((slide) => (
+          <article key={slide.number} className="overflow-hidden rounded-[1.35rem] border border-[#DCE7F1] bg-white shadow-[0_14px_40px_-28px_rgba(20,55,95,.35)]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#071B30]">
+              <ApexVisual type={slide.visual} />
+              <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-2 text-[9px] font-semibold tracking-[.18em] text-[#183452]">{slide.number} / 05</span>
+            </div>
+            <div className="px-5 pb-6 pt-5">
+              <p className="mb-3 flex items-center gap-2 text-[9px] font-semibold tracking-[.2em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
+              <h3 className="font-display text-[clamp(2rem,9vw,3rem)] font-semibold leading-[.98] tracking-[-.065em] text-[#0B1C33]">{slide.name}</h3>
+              <p className="mt-4 text-lg font-medium leading-snug tracking-[-.03em] text-[#397FC2]">{slide.line}</p>
+              <div className="mt-5 border-l-2 border-[#58BFC6] pl-4">
+                <p className="mb-2 text-[9px] font-bold tracking-[.18em] text-[#4774A5]">THE STATIC APEX CONNECTION</p>
+                <p className="text-[13px] leading-6 text-[#526579]">{slide.connection}</p>
               </div>
-            </article>
-          ))}
-        </motion.div>
-        <div className="pointer-events-none absolute bottom-5 left-6 right-6 flex items-center justify-between text-[9px] font-semibold tracking-[.2em] text-[#7189A2] sm:bottom-7 sm:left-10 sm:right-10">
-          <span>AI · IDEAS · INSPIRATION</span>
-          <span>01 — 05</span>
+              <p className="mt-5 text-[9px] font-semibold tracking-[.14em] text-slate-500">{slide.credit}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Desktop: retain the full-screen pinned horizontal storytelling sequence. */}
+      <div ref={galleryRef} className="relative left-1/2 hidden h-[500vh] w-screen -translate-x-1/2 lg:block">
+        <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+          <motion.div style={{ x }} className="flex h-full w-[500vw] will-change-transform">
+            {inspirationSlides.map((slide) => (
+              <article key={slide.number} className="relative flex h-full w-screen min-w-[100vw] items-center justify-center overflow-hidden px-5 py-20 sm:px-10 lg:px-16">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
+                <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
+                  <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
+                    <div className="relative aspect-[1.16/1] h-[58svh] max-h-[58svh] w-full overflow-hidden rounded-[1.4rem] bg-[#EAF2F9] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)]">
+                      <ApexVisual type={slide.visual} />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/20 via-transparent to-white/5" />
+                      <span className="absolute left-6 top-6 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur">{slide.number} / 05</span>
+                      <span className="absolute bottom-6 right-6 text-[9px] font-medium tracking-[.18em] text-white/90">STATIC APEX / {slide.credit}</span>
+                    </div>
+                  </div>
+                  <div className="order-1 flex flex-col justify-center lg:order-2">
+                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
+                    <p className="mb-4 text-[10px] font-semibold tracking-[.22em] text-[#7C91A8]">AN IDEA THAT SHAPES THE VISION</p>
+                    <h3 className="max-w-2xl font-display text-[clamp(2.5rem,6.5vw,6.2rem)] font-semibold leading-[.94] tracking-[-.075em] text-[#0B1C33]">{slide.name}</h3>
+                    <p className="mt-8 max-w-xl text-3xl font-medium leading-snug tracking-[-.035em] text-[#397FC2]">{slide.line}</p>
+                    <div className="mt-8 max-w-xl border-l-2 border-[#58BFC6] pl-4">
+                      <p className="mb-2 text-[9px] font-bold tracking-[.2em] text-[#4774A5]">THE STATIC APEX CONNECTION</p>
+                      <p className="text-base leading-7 text-[#526579]">{slide.connection}</p>
+                    </div>
+                    <p className="mt-7 w-fit text-[10px] font-semibold tracking-[.16em] text-slate-500">{slide.credit}</p>
+                    <div className="mt-14 flex items-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#7890A8]"><span className="h-px w-10 bg-[#9DB8D1]" />SCROLL TO CONTINUE</div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </motion.div>
+          <div className="pointer-events-none absolute bottom-7 left-10 right-10 flex items-center justify-between text-[9px] font-semibold tracking-[.2em] text-[#7189A2]">
+            <span>AI · IDEAS · INSPIRATION</span><span>01 — 05</span>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
