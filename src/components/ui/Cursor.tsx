@@ -165,15 +165,6 @@ export default function Cursor() {
         context.fillText(hoverLabel.slice(0, 9), 0, radius * 0.7);
       }
 
-      // Pointer pinpoint remains exactly at the real mouse position.
-      context.beginPath();
-      context.arc(dotX, dotY, pressed ? 2.5 : 2, 0, Math.PI * 2);
-      context.fillStyle = '#F4FBFF';
-      context.strokeStyle = 'rgba(13, 72, 112, 0.95)';
-      context.lineWidth = 1;
-      context.fill();
-      context.stroke();
-
       context.restore();
     };
 
