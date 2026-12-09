@@ -7,6 +7,7 @@ import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
+  { label: 'STATIC APEX', href: '#static-apex' },
   { label: 'Focus', href: '#focus' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
@@ -135,7 +136,7 @@ export default function App() {
                 </Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#focus" className="button-primary" whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>Explore my interests <ArrowUpRight size={16} /></motion.a>
+                    <motion.a href="#static-apex" className="button-primary" whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>View STATIC APEX <ArrowUpRight size={16} /></motion.a>
                     <motion.a href="#about" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>A little about me <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
@@ -168,6 +169,32 @@ export default function App() {
               </div>
             </div>
             <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
+          </section>
+
+          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate flex min-h-[480px] items-center justify-center overflow-hidden bg-[#071A33] px-6 py-28 text-white sm:min-h-[560px] sm:py-36">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(53,106,230,.24),transparent_58%),radial-gradient(ellipse_at_85%_20%,rgba(38,190,190,.10),transparent_38%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.12] [background-image:linear-gradient(rgba(255,255,255,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.16)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_76%)]" />
+            <Reveal className="relative z-10 flex flex-col items-center gap-8 text-center">
+              <motion.div
+                whileHover={{ y: -5, scale: 1.035 }}
+                transition={{ type: 'spring', stiffness: 190, damping: 20 }}
+                className="flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white/15 bg-white/[.06] shadow-[0_24px_80px_-30px_rgba(53,106,230,.8)] backdrop-blur-xl sm:h-32 sm:w-32"
+              >
+                <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[82px] sm:w-[82px]" role="img" aria-labelledby="static-apex-logo-title">
+                  <title id="static-apex-logo-title">STATIC APEX logo</title>
+                  <defs>
+                    <linearGradient id="static-apex-gradient" x1="18" y1="100" x2="102" y2="18" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#4B8BFF" />
+                      <stop offset="1" stopColor="#5DE0D0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M60 12 108 104H87L60 52 33 104H12L60 12Z" fill="url(#static-apex-gradient)" />
+                  <path d="M43 77H77" stroke="#071A33" strokeWidth="7" strokeLinecap="round" />
+                  <path d="M60 12V3" stroke="#5DE0D0" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </motion.div>
+              <h2 className="font-display text-[clamp(2.8rem,7vw,5.8rem)] font-semibold leading-none tracking-[-.075em] text-white">STATIC <span className="text-[#75B9FF]">APEX</span></h2>
+            </Reveal>
           </section>
 
           <section id="focus" className="focus-section section-pad">
