@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Code2, ExternalLink,
@@ -109,6 +109,17 @@ export default function App() {
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
   const [formStatus, setFormStatus] = useState('');
+
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isTyping = !!target && (target.isContentEditable || ['INPUT', 'TEXTAREA'].includes(target.tagName));
+      if (event.key === '/' && !isTyping) { event.preventDefault(); setSearchOpen(true); }
+      if (event.key === 'Escape') setSearchOpen(false);
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   const filteredSearch = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
