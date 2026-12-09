@@ -182,20 +182,19 @@ export default function App() {
               <div className="apex-banner-grid" aria-hidden="true" />
               <div className="apex-banner-content">
                 <div className="apex-emblem" aria-hidden="true">
-                  <svg viewBox="0 0 100 100" fill="none">
-                    <path d="M50 8 91 82H9L50 8Z" />
-                    <path d="M31 66 50 31 69 66M39 52H61" />
-                    <path d="M18 87H82" />
+                  <svg viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="48" />
+                    <path d="M60 25 91 84H29L60 25Z" />
+                    <path d="M45 68 60 39 75 68M50 58H70" />
+                    <path d="M39 94H81" />
                   </svg>
                 </div>
                 <div className="apex-banner-copy">
-                  <span className="apex-banner-kicker">A VISION IN PROGRESS</span>
+                  <span className="apex-banner-kicker">INTELLIGENCE · DESIGN · POSSIBILITY</span>
                   <h2>STATIC <em>APEX</em></h2>
-                  <p>Thinking beyond the ordinary. Building toward what’s next.</p>
-                  <div className="apex-banner-bottom"><span>PERSONAL PROJECT</span><span className="apex-banner-divider" /><span>COMING SOON</span></div>
+                  <p>A thoughtful exploration of intelligent technology, shaped by curiosity, precision and purpose.</p>
                 </div>
               </div>
-              <span className="apex-banner-index" aria-hidden="true">SA<span> / </span>01</span>
             </div>
           </section>
           <section id="focus" className="focus-section section-pad">
