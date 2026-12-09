@@ -24,10 +24,10 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-70px' }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 30, scale: 0.985, filter: 'blur(7px)' }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={{ once: true, margin: '-80px', amount: 0.16 }}
+      transition={{ duration: 0.82, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -140,7 +140,7 @@ export default function App() {
                   </div>
                 </Reveal>
                 <Reveal delay={0.22} className="hero-logo-wrap">
-                  <motion.div className="hero-logo-stage" aria-label="Samarth Tiwari personal logo" whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 220, damping: 24 }}>
+                  <motion.div className="hero-logo-stage" aria-label="Samarth Tiwari personal logo" whileHover={{ y: -6, scale: 1.008 }} transition={{ type: "spring", stiffness: 190, damping: 22 }}>
                     <div className="logo-stage-grid" aria-hidden="true" />
                     <div className="logo-stage-topline"><span>PERSONAL MARK</span></div>
                     <div className="hero-logo-lockup">
@@ -184,7 +184,7 @@ export default function App() {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.number} delay={index * 0.06}>
-                    <motion.article className="focus-row" whileHover={{ x: 7 }} transition={{ type: 'spring', stiffness: 240, damping: 24 }}>
+                    <motion.article className="focus-row" whileHover={{ x: 9, y: -2 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}>
                       <span className="focus-number">{item.number}</span>
                       <span className="focus-icon"><Icon size={22} strokeWidth={1.6} /></span>
                       <div className="focus-text"><h3>{item.title}</h3><p>{item.copy}</p></div>
