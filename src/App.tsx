@@ -75,7 +75,8 @@ const inspirationSlides = [
     number: '01',
     category: 'THINKERS',
     name: 'ALBERT EINSTEIN',
-    line: 'Question what you know.',
+    line: 'Better questions lead to better answers.',
+    connection: 'The starting point for STATIC APEX: stay curious, challenge assumptions and look for clearer ways to understand a problem.',
     image: 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Einstein.jpg',
     alt: 'Archival portrait of Albert Einstein',
     source: 'https://commons.wikimedia.org/wiki/File:Einstein.jpg',
@@ -86,7 +87,8 @@ const inspirationSlides = [
     number: '02',
     category: 'FIRST PRINCIPLES',
     name: 'ADA LOVELACE',
-    line: 'Imagine what does not exist yet.',
+    line: 'An idea can become something real.',
+    connection: 'Ada’s work represents the leap from imagination to a system — the same ambition that sits behind the STATIC APEX name.'
     image: 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg',
     alt: 'Watercolour portrait of Ada Lovelace',
     source: 'https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg',
@@ -97,7 +99,8 @@ const inspirationSlides = [
     number: '03',
     category: 'INVENTION',
     name: 'NIKOLA TESLA',
-    line: 'Think beyond the possible.',
+    line: 'Curiosity needs the courage to be engineered.',
+    connection: 'A reminder that bold ideas matter most when they are explored carefully and shaped into useful technology.'
     image: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Nikola_Tesla_%281856-1943%29_early_portrait.jpg',
     alt: 'Early portrait of Nikola Tesla',
     source: 'https://commons.wikimedia.org/wiki/File:Nikola_Tesla_(1856-1943)_early_portrait.jpg',
@@ -108,7 +111,8 @@ const inspirationSlides = [
     number: '04',
     category: 'THE MACHINES THAT CAME BEFORE',
     name: "CHARLES BABBAGE'S DIFFERENCE ENGINE",
-    line: 'Every new era begins with an idea.',
+    line: 'Build tools that extend human thinking.',
+    connection: 'The Difference Engine represents an early vision of machines helping people work through complex tasks — a powerful influence on the idea of STATIC APEX.'
     image: 'https://upload.wikimedia.org/wikipedia/commons/8/8b/Babbage_Difference_Engine.jpg',
     alt: 'Charles Babbage Difference Engine No. 2',
     source: 'https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg',
@@ -119,7 +123,8 @@ const inspirationSlides = [
     number: '05',
     category: 'A DIFFERENT PERSPECTIVE · NASA / APOLLO 8',
     name: 'EARTHRISE',
-    line: 'Sometimes, all it takes is seeing the world differently.',
+    line: 'Perspective changes what becomes possible.',
+    connection: 'STATIC APEX is inspired by the idea that better context can lead to better decisions. The bigger picture matters.'
     image: 'https://assets.science.nasa.gov/dynamicimage/assets/science/esd/climate/2023/12/August-2013_1920x1200.jpg',
     alt: 'Earth rising above the lunar horizon, photographed during Apollo 8',
     source: 'https://science.nasa.gov/resource/image-earthrise/',
@@ -148,10 +153,20 @@ function HorizontalInspirationGallery() {
                       alt={slide.alt}
                       loading="eager"
                       decoding="async"
-                      referrerPolicy="no-referrer"
                       className="apex-gallery-image h-full w-full object-cover"
                       style={{ objectPosition: slide.position }}
+                      onError={(event) => {
+                        const image = event.currentTarget;
+                        image.style.display = "none";
+                        const fallback = image.parentElement?.querySelector("[data-image-fallback]");
+                        if (fallback) fallback.classList.remove("hidden");
+                      }}
                     />
+                    <div data-image-fallback className="hidden absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_50%_42%,rgba(90,151,205,.32),transparent_55%),linear-gradient(145deg,#dce7f2,#eef4fa)] px-8 text-center">
+                      <span className="mb-4 text-[9px] font-bold tracking-[.24em] text-[#4774A5]">ARCHIVE IMAGE UNAVAILABLE</span>
+                      <span className="font-display text-3xl font-semibold tracking-[-.05em] text-[#183452]">{slide.name}</span>
+                      <span className="mt-3 max-w-xs text-xs leading-6 text-[#526579]">The story and its connection to STATIC APEX remain available.</span>
+                    </div>
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/25 via-transparent to-white/5" />
                     <span className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur sm:left-6 sm:top-6">{slide.number} / 05</span>
                     <span className="absolute bottom-4 right-4 text-[9px] font-medium tracking-[.18em] text-white/80 sm:bottom-6 sm:right-6">STATIC APEX / INFLUENCES</span>
@@ -159,9 +174,13 @@ function HorizontalInspirationGallery() {
                 </div>
                 <div className="order-1 flex flex-col justify-center lg:order-2">
                   <p className="mb-5 flex items-center gap-2 text-[9px] font-semibold tracking-[.24em] text-[#4774A5] sm:text-[10px]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
-                  <p className="mb-4 text-[10px] font-semibold tracking-[.22em] text-[#7C91A8]">A STUDY IN CURIOSITY</p>
+                  <p className="mb-4 text-[10px] font-semibold tracking-[.22em] text-[#7C91A8]">AN IDEA THAT SHAPES THE VISION</p>
                   <h3 className="max-w-2xl font-display text-[clamp(2.5rem,6.5vw,6.2rem)] font-semibold leading-[.94] tracking-[-.075em] text-[#0B1C33]">{slide.name}</h3>
                   <p className="mt-6 max-w-xl text-xl font-medium leading-snug tracking-[-.035em] text-[#397FC2] sm:mt-8 sm:text-3xl">{slide.line}</p>
+                  <div className="mt-7 max-w-xl border-l-2 border-[#58BFC6] pl-4 sm:mt-8">
+                    <p className="mb-2 text-[9px] font-bold tracking-[.2em] text-[#4774A5]">THE STATIC APEX CONNECTION</p>
+                    <p className="text-sm leading-7 text-[#526579] sm:text-base">{slide.connection}</p>
+                  </div>
                   <a href={slide.source} target="_blank" rel="noreferrer" className="mt-7 w-fit text-[10px] text-slate-500 underline underline-offset-4 transition-colors hover:text-[#397FC2]">{slide.credit} · View source</a>
                   <div className="mt-10 flex items-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#7890A8] sm:mt-14">
                     <span className="h-px w-10 bg-[#9DB8D1]" />
@@ -288,10 +307,10 @@ export default function App() {
               <Reveal>
                 <div className="mb-14 flex flex-col justify-between gap-5 sm:mb-20 sm:flex-row sm:items-end">
                   <div>
-                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> AN OPEN COLLECTION OF INFLUENCES</p>
+                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> IDEAS THAT SHAPE STATIC APEX</p>
                     <h2 className="font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[.88] tracking-[-.075em]">STATIC <span className="text-[#397FC2]">APEX</span></h2>
                   </div>
-                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">A collection of people, ideas and moments that remind us how far curiosity can take us.</p>
+                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">Not a random gallery of famous names. Each person, invention and moment represents a principle behind the vision for STATIC APEX — curiosity, imagination, engineering and perspective.</p>
                 </div>
               </Reveal>
 
