@@ -15,7 +15,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; background: var(--paper); -webkit-text-size-adjust: 100%; }
-body { margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1,h2,h3,p { margin-top: 0; }
 h1,h2,h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -1659,4 +1659,23 @@ body { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .hero-section::after, .hero-logo-stage::after, .contact-panel::before { animation: none !important; }
   .hero-logo-stage:hover .brand-mark-large, .about-panel:hover { transform: none !important; }
+}
+
+
+/* STATIC APEX gallery: allow sticky pinning and force true viewport-wide slides */
+.site-shell { overflow-x: clip !important; }
+#static-apex { overflow-x: clip !important; overflow-y: visible !important; }
+#static-apex .apex-gallery-image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+#static-apex [data-gallery-image-frame] { background: #dce7f2; }
+@media (max-width: 700px) {
+  #static-apex .apex-gallery-image { object-fit: cover !important; }
 }

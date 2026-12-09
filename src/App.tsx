@@ -134,7 +134,7 @@ function HorizontalInspirationGallery() {
   const x = useTransform(scrollYProgress, [0, 1], ['0%', '-80%']);
 
   return (
-    <div ref={galleryRef} className="relative h-[500vh]">
+    <div ref={galleryRef} className="relative left-1/2 w-screen -translate-x-1/2 h-[500vh]">
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <motion.div style={{ x }} className="flex h-full w-[500vw] will-change-transform">
           {inspirationSlides.map((slide, index) => (
@@ -142,19 +142,15 @@ function HorizontalInspirationGallery() {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
               <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
                 <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
-                  <div className="relative aspect-[1.16/1] max-h-[36svh] overflow-hidden sm:aspect-[1.35/1] sm:max-h-[58svh]">
+                  <div className="relative aspect-[1.16/1] h-[36svh] max-h-[36svh] w-full overflow-hidden sm:aspect-[1.35/1] sm:h-[58svh] sm:max-h-[58svh]">
                     <img
                       src={slide.image}
                       alt={slide.alt}
                       loading="eager"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
+                      className="apex-gallery-image h-full w-full object-cover"
                       style={{ objectPosition: slide.position }}
-                      onError={(event) => {
-                        event.currentTarget.style.opacity = '0';
-                        event.currentTarget.parentElement?.classList.add('image-load-failed');
-                      }}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/25 via-transparent to-white/5" />
                     <span className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur sm:left-6 sm:top-6">{slide.number} / 05</span>
@@ -190,7 +186,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="site-shell min-h-screen overflow-hidden bg-white text-slate-950">
+      <div className="site-shell min-h-screen overflow-x-clip bg-white text-slate-950">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Cursor />
         <ScrollProgress />
@@ -287,7 +283,7 @@ export default function App() {
             <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
           </section>
 
-          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#F5F8FC] text-[#0B1C33]">
+          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-x-clip bg-[#F5F8FC] text-[#0B1C33]">
             <div className="mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 sm:pb-28 sm:pt-32">
               <Reveal>
                 <div className="mb-14 flex flex-col justify-between gap-5 sm:mb-20 sm:flex-row sm:items-end">
