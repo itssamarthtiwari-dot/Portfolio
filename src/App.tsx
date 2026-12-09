@@ -230,7 +230,7 @@ export default function App() {
                 <Reveal className="md:col-span-12 md:mt-5">
                   <article className="group relative overflow-hidden rounded-[1.6rem] bg-[#071A33] text-white">
                     <div className="relative aspect-[1.7/1] max-h-[570px] overflow-hidden">
-                      <img src="https://science.nasa.gov/wp-content/uploads/2023/04/earthrise.jpg" alt="Earth rising above the lunar horizon, photographed during Apollo 8" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.025]" />
+                      <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/esd/climate/2023/12/August-2013_1920x1200.jpg" alt="Earth rising above the lunar horizon, photographed during Apollo 8" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.025]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#06172B]/85 via-transparent to-[#06172B]/10" />
                       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
                         <p className="mb-3 text-[10px] font-semibold tracking-[.24em] text-[#A8D8F4]">05 / A DIFFERENT PERSPECTIVE · NASA / APOLLO 8</p>
