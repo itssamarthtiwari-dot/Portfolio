@@ -1,14 +1,11 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Compass,
-  Accessibility, ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, BookOpen, Code2, Compass, ExternalLink, Gauge, Github, GraduationCap, Layers3, Lightbulb, Mail, Menu, Search, Send, ShieldCheck, Sparkles, X, Youtube,
+  Github, Layers3, Lightbulb, Mail, Menu, Search, Send, ShieldCheck, X, Youtube,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
-  { label: 'Resources', href: '#resources' },
   { label: 'Values', href: '#values' },
   { label: 'Focus', href: '#focus' },
   { label: 'About', href: '#about' },
@@ -28,23 +25,9 @@ const principles = [
 ];
 
 
-const resources = [
-  { title: 'MDN Web Docs', category: 'Learn', type: 'Documentation', description: 'Clear, structured guides for HTML, CSS, JavaScript and the modern web.', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development', icon: BookOpen },
-  { title: 'Google AI learning', category: 'AI', type: 'Courses & explainers', description: 'Build a grounded understanding of AI, generative models and responsible use.', url: 'https://ai.google/learn-ai-skills/', icon: Sparkles },
-  { title: 'Google Developer Pathways', category: 'Learn', type: 'Guided learning', description: 'Self-paced paths with articles, hands-on codelabs, quizzes and videos.', url: 'https://developers.google.com/learn/pathways', icon: GraduationCap },
-  { title: 'freeCodeCamp', category: 'Learn', type: 'Interactive practice', description: 'Learn by working through practical coding lessons and projects.', url: 'https://www.freecodecamp.org/learn/', icon: Code2 },
-  { title: 'GitHub Docs', category: 'Build', type: 'Official documentation', description: 'Understand repositories, collaboration, version control and developer workflows.', url: 'https://docs.github.com/', icon: Github },
-  { title: 'roadmap.sh', category: 'Build', type: 'Learning roadmaps', description: 'Explore visual roadmaps that help organise what to learn next.', url: 'https://roadmap.sh/', icon: Compass },
-  { title: 'web.dev Learn', category: 'Quality', type: 'Practical guides', description: 'Improve web performance, accessibility, privacy and user experience.', url: 'https://web.dev/learn/', icon: Gauge },
-  { title: 'W3C Accessibility', category: 'Quality', type: 'Accessibility guidance', description: 'Learn practical ways to make websites more accessible to everyone.', url: 'https://www.w3.org/WAI/tips/', icon: Accessibility },
-];
-
-const resourceFilters = ['All', 'Learn', 'AI', 'Build', 'Quality'];
-
 const searchItems = [
   { title: 'Home', description: 'Introduction and personal identity', href: '#home', keywords: 'intro samarth' },
   { title: 'Areas of interest', description: 'AI, software development and product thinking', href: '#focus', keywords: 'ai software product design technology' },
-  { title: 'Resources', description: 'Curated learning, AI, development and accessibility resources', href: '#resources', keywords: 'learn documentation ai coding github roadmap accessibility web tools' },
   { title: 'Values', description: 'Principles that guide my approach', href: '#values', keywords: 'curiosity clarity responsibility privacy' },
   { title: 'About', description: 'Approach and working principles', href: '#about', keywords: 'profile process approach' },
   { title: 'Contact', description: 'Send a message', href: '#contact', keywords: 'email message contact' },
@@ -128,9 +111,6 @@ export default function App() {
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
   const [formStatus, setFormStatus] = useState('');
-  const [resourceFilter, setResourceFilter] = useState('All');
-
-  const visibleResources = resourceFilter === 'All' ? resources : resources.filter((resource) => resource.category === resourceFilter);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -211,7 +191,7 @@ export default function App() {
                 <Reveal delay={0.12}><p className="hero-intro">I’m Samarth Tiwari. I’m interested in what happens when curiosity meets careful engineering. I enjoy exploring practical AI, software and the ideas shaping technology.</p></Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#resources" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore useful resources <ArrowDownRight size={16} /></motion.a>
+                    <motion.a href="#about" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Get to know me <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.22} className="hero-logo-wrap">
@@ -251,40 +231,10 @@ export default function App() {
           </section>
 
 
-          <section id="resources" className="resources-section section-pad">
-            <div className="section-topline">
-              <SectionHeading label="A useful starting point" title={<>Good places to<br /><em>learn and explore.</em></>} description="A hand-picked collection of trusted resources from across the web — useful for learning, building and making better digital experiences." />
-              <span className="section-index">03 — THE RESOURCE LIBRARY</span>
-            </div>
-            <div className="resource-toolbar" aria-label="Filter resources">
-              <span>EXPLORE BY TOPIC</span>
-              <div className="resource-filters">
-                {resourceFilters.map((filter) => (
-                  <button key={filter} type="button" className={resourceFilter === filter ? 'resource-filter active' : 'resource-filter'} aria-pressed={resourceFilter === filter} onClick={() => setResourceFilter(filter)}>{filter}</button>
-                ))}
-              </div>
-            </div>
-            <div className="resource-grid" aria-live="polite">
-              {visibleResources.map((resource, index) => {
-                const Icon = resource.icon;
-                return (
-                  <Reveal key={resource.title} delay={index * 0.035}>
-                    <a className="resource-card" href={resource.url} target="_blank" rel="noreferrer">
-                      <div className="resource-card-top"><span className="resource-icon"><Icon size={20} strokeWidth={1.7} /></span><span className="resource-category">{resource.category}</span></div>
-                      <div className="resource-card-copy"><span>{resource.type}</span><h3>{resource.title}</h3><p>{resource.description}</p></div>
-                      <div className="resource-card-foot"><span>VISIT RESOURCE</span><ExternalLink size={15} /></div>
-                    </a>
-                  </Reveal>
-                );
-              })}
-            </div>
-            <p className="resource-note">External websites open in a new tab. Resources are independently maintained by their respective publishers.</p>
-          </section>
-
           <section id="values" className="values-section section-pad">
             <div className="section-topline">
               <SectionHeading label="What guides me" title={<>Good ideas need<br /><em>good principles.</em></>} description="A few principles that shape how I learn, think about technology and approach a challenge." />
-              <span className="section-index">02 — THE PRINCIPLES</span>
+              <span className="section-index">03 — THE PRINCIPLES</span>
             </div>
             <div className="principles-grid">
               {principles.map((item, index) => {
@@ -306,18 +256,20 @@ export default function App() {
             <div className="about-layout">
               <Reveal>
                 <p className="eyebrow"><span />Profile</p>
-                <h2 className="section-heading">Curious by nature.<br /><em>Focused on building.</em></h2>
-                <p className="about-copy">I’m interested in building technology that helps people do more. My focus is practical AI, software and the process of turning complex ideas into clear, useful products.</p>
-                <p className="about-copy">My approach is grounded in curiosity, research and iteration: understand the problem, explore the possibilities, build carefully and keep improving. This portfolio shares my interests and work.</p>
+                <h2 className="section-heading">A curious mind.<br /><em>A builder’s mindset.</em></h2>
+                <p className="about-copy">I’m Samarth — an independent learner with a strong interest in technology and the possibilities it creates. I’m drawn to questions, ideas and problems that invite me to think deeper, experiment and make something useful.</p>
+                <p className="about-copy">I’m especially interested in artificial intelligence, software development and how thoughtful products are designed. I enjoy looking beyond how a technology works to understand why it matters, who it helps and how it can be made better.</p>
+                <p className="about-copy">I see learning as an ongoing process. I explore unfamiliar concepts, break bigger challenges into manageable steps, test ideas and learn from what does not work. I value progress built on understanding rather than shortcuts or appearances.</p>
+                <p className="about-copy">This website is a snapshot of what I’m curious about, the principles I try to follow and the direction in which I’m growing. It will evolve as I learn, create and discover new interests.</p>
                 <a href="mailto:getsamarthtiwari@gmail.com" className="text-link about-link">Say hello <ArrowUpRight size={16} /></a>
               </Reveal>
               <Reveal delay={0.1}>
                 <div className="about-panel">
-                  <div className="about-panel-head"><span>THE WAY I LIKE TO WORK</span><span>MY APPROACH</span></div>
-                  <div className="about-step"><span>01</span><div><strong>Stay curious</strong><p>Ask better questions before reaching for an answer.</p></div></div>
-                  <div className="about-step"><span>02</span><div><strong>Make it useful</strong><p>Keep the goal clear and the experience simple.</p></div></div>
-                  <div className="about-step"><span>03</span><div><strong>Keep improving</strong><p>Test, learn and make each iteration more considered.</p></div></div>
-                  <div className="about-panel-foot"><span>LEARN → BUILD → SHARE</span><ArrowUpRight size={17} /></div>
+                  <div className="about-panel-head"><span>WHAT SHAPES MY PERSPECTIVE</span><span>MY MINDSET</span></div>
+                  <div className="about-step"><span>01</span><div><strong>Explore deeply</strong><p>Understand the fundamentals, ask questions and stay open to new perspectives.</p></div></div>
+                  <div className="about-step"><span>02</span><div><strong>Think independently</strong><p>Compare ideas, challenge assumptions and make decisions with purpose.</p></div></div>
+                  <div className="about-step"><span>03</span><div><strong>Create with care</strong><p>Focus on usefulness, clear experiences and continuous improvement.</p></div></div>
+                  <div className="about-panel-foot"><span>EXPLORE → UNDERSTAND → CREATE</span><ArrowUpRight size={17} /></div>
                 </div>
               </Reveal>
             </div>
@@ -347,7 +299,7 @@ export default function App() {
 
         <footer className="site-footer">
           <a href="#home" className="footer-brand" aria-label="Samarth Tiwari home"><BrandLockup footer /></a>
-          <span className="footer-note">Exploring. Building. Improving.</span>
+          <span className="footer-note">Curiosity. Thoughtful work. Continuous growth.</span>
           <div className="footer-links">
             {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
             <a href="https://github.com/itssamarthtiwari-dot" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12} /></a>
