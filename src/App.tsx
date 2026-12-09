@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { MotionConfig, motion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
 } from 'lucide-react';
@@ -69,143 +69,6 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
   );
 }
 
-
-const inspirationSlides = [
-  {
-    number: '01', category: 'ARTIFICIAL INTELLIGENCE', name: 'INTELLIGENCE, BUILT FROM IDEAS',
-    line: 'A new kind of capability begins with curiosity.',
-    connection: 'AI is the starting point of the STATIC APEX vision: technology that can understand, organise and help turn complex questions into useful outcomes.',
-    visual: 'intelligence', credit: 'AI INFRASTRUCTURE · VISUAL REFERENCE',
-  },
-  {
-    number: '02', category: 'SUPERCOMPUTING', name: 'THE MACHINES BEHIND THE BREAKTHROUGHS',
-    line: 'Big ideas need extraordinary computing.',
-    connection: 'Modern supercomputers show the scale of engineering behind scientific discovery and advanced AI.',
-    visual: 'supercomputer', credit: 'REAL SUPERCOMPUTING FACILITY · VISUAL REFERENCE',
-  },
-  {
-    number: '03', category: 'RESEARCH & INNOVATION', name: 'WHERE THE NEXT IDEAS TAKE SHAPE',
-    line: 'Experimentation turns possibility into progress.',
-    connection: 'Research labs bring people, hardware and imagination together. They represent the patience and precision behind meaningful innovation.',
-    visual: 'lab', credit: 'ENGINEERING RESEARCH · VISUAL REFERENCE',
-  },
-  {
-    number: '04', category: 'SOFTWARE & ENGINEERING', name: 'BUILD, TEST, REFINE',
-    line: 'Every useful experience begins with thoughtful work.',
-    connection: 'A developer workspace represents the everyday craft behind ambitious technology: writing, testing, learning and improving.',
-    visual: 'coding', credit: 'DEVELOPMENT WORKSPACE · VISUAL REFERENCE',
-  },
-  {
-    number: '05', category: 'TONY STARK', name: 'THINK LIKE A BUILDER',
-    line: 'Imagine it. Engineer it. Improve it.',
-    connection: 'Tony Stark represents the maker mindset: curiosity, experimentation, ambitious ideas and the determination to turn concepts into working technology.',
-    visual: 'stark', credit: 'TONY STARK · IRON MAN FILM STILL',
-  },
-  {
-    number: '06', category: 'J.A.R.V.I.S.', name: 'A MORE NATURAL WAY TO INTERACT',
-    line: 'Technology should feel capable, clear and intuitive.',
-    connection: 'J.A.R.V.I.S. is the fictional reference point: an intelligent assistant that feels present and seamlessly integrated. STATIC APEX is our own independent interpretation of that ambition.',
-    visual: 'jarvis', credit: 'J.A.R.V.I.S. · IRON MAN FILM STILL',
-  },
-  {
-    number: '07', category: 'THE IRON MAN IDEA', name: 'INSPIRED BY IMAGINATION',
-    line: 'A reminder that the future starts as an idea.',
-    connection: 'The Iron Man story captures the imagination that drives this project: explore what might be possible, then work carefully to make something real.',
-    visual: 'finale', credit: 'IRON MAN · MARVEL FILM STILL',
-  },
-];
-
-function ApexVisual() {
-  return (
-    <div className="relative h-full w-full overflow-hidden bg-[#071B30]">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(69,143,205,.24),transparent_48%),linear-gradient(135deg,#071B30_0%,#0B2947_52%,#061426_100%)]" />
-      <div aria-hidden="true" className="absolute inset-6 rounded-[1rem] border border-white/[.08] sm:inset-8" />
-      <div aria-hidden="true" className="absolute inset-0 opacity-[.12] [background-image:linear-gradient(rgba(128,190,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(128,190,255,.35)_1px,transparent_1px)] [background-size:38px_38px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
-      <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2 sm:bottom-6 sm:left-6">
-        <span className="flex items-center gap-2 rounded-full border border-white/35 bg-[#071B30]/70 px-3 py-2 text-[9px] font-semibold tracking-[.16em] text-white backdrop-blur-md">
-          <Mark /> ST / PERSONAL MARK
-        </span>
-        <span className="flex items-center gap-2 rounded-full border border-white/35 bg-[#071B30]/70 px-3 py-2 text-[9px] font-semibold tracking-[.16em] text-white backdrop-blur-md">
-          <svg viewBox="0 0 32 32" className="h-4 w-4" aria-hidden="true">
-            <path d="M16 3 30 29H23L16 15 9 29H2Z" fill="#70D5D3" />
-            <path d="M11 21H21" stroke="#071B30" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-          STATIC APEX
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function HorizontalInspirationGallery() {
-  const galleryRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({ target: galleryRef, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-85.7142857%']);
-
-  return (
-    <>
-      {/* Mobile: natural vertical cards. No pinned horizontal scroll or clipped copy. */}
-      <div className="grid gap-5 lg:hidden">
-        {inspirationSlides.map((slide) => (
-          <article key={slide.number} className="overflow-hidden rounded-[1.35rem] border border-[#DCE7F1] bg-white shadow-[0_14px_40px_-28px_rgba(20,55,95,.35)]">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#071B30]">
-              <ApexVisual />
-              <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-2 text-[9px] font-semibold tracking-[.18em] text-[#183452]">{slide.number} / 07</span>
-            </div>
-            <div className="px-5 pb-6 pt-5">
-              <p className="mb-3 flex items-center gap-2 text-[9px] font-semibold tracking-[.2em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
-              <h3 className="font-display text-[clamp(2rem,9vw,3rem)] font-semibold leading-[.98] tracking-[-.065em] text-[#0B1C33]">{slide.name}</h3>
-              <p className="mt-4 text-lg font-medium leading-snug tracking-[-.03em] text-[#397FC2]">{slide.line}</p>
-              <div className="mt-5 border-l-2 border-[#58BFC6] pl-4">
-                <p className="mb-2 text-[9px] font-bold tracking-[.18em] text-[#4774A5]">THE STATIC APEX CONNECTION</p>
-                <p className="text-[13px] leading-6 text-[#526579]">{slide.connection}</p>
-              </div>
-              <p className="mt-5 text-[9px] font-semibold tracking-[.14em] text-slate-500">{slide.credit}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {/* Desktop: retain the full-screen pinned horizontal storytelling sequence. */}
-      <div ref={galleryRef} className="relative left-1/2 hidden h-[700vh] w-screen -translate-x-1/2 lg:block">
-        <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-          <motion.div style={{ x }} className="flex h-full w-[700vw] will-change-transform">
-            {inspirationSlides.map((slide) => (
-              <article key={slide.number} className="relative flex h-full w-screen min-w-[100vw] items-center justify-center overflow-hidden px-5 py-20 sm:px-10 lg:px-16">
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
-                <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
-                  <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
-                    <div className="relative aspect-[1.16/1] h-[58svh] max-h-[58svh] w-full overflow-hidden rounded-[1.4rem] bg-[#EAF2F9] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)]">
-                      <ApexVisual />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/20 via-transparent to-white/5" />
-                      <span className="absolute left-6 top-6 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur">{slide.number} / 07</span>
-                      <span className="absolute bottom-6 right-6 text-[9px] font-medium tracking-[.18em] text-white/90">STATIC APEX / {slide.credit}</span>
-                    </div>
-                  </div>
-                  <div className="order-1 flex flex-col justify-center lg:order-2">
-                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" />{slide.category}</p>
-                    <p className="mb-4 text-[10px] font-semibold tracking-[.22em] text-[#7C91A8]">AN IDEA THAT SHAPES THE VISION</p>
-                    <h3 className="max-w-2xl font-display text-[clamp(2.5rem,6.5vw,6.2rem)] font-semibold leading-[.94] tracking-[-.075em] text-[#0B1C33]">{slide.name}</h3>
-                    <p className="mt-8 max-w-xl text-3xl font-medium leading-snug tracking-[-.035em] text-[#397FC2]">{slide.line}</p>
-                    <div className="mt-8 max-w-xl border-l-2 border-[#58BFC6] pl-4">
-                      <p className="mb-2 text-[9px] font-bold tracking-[.2em] text-[#4774A5]">THE STATIC APEX CONNECTION</p>
-                      <p className="text-base leading-7 text-[#526579]">{slide.connection}</p>
-                    </div>
-                    <p className="mt-7 w-fit text-[10px] font-semibold tracking-[.16em] text-slate-500">{slide.credit}</p>
-                    <div className="mt-14 flex items-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#7890A8]"><span className="h-px w-10 bg-[#9DB8D1]" />SCROLL TO CONTINUE</div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </motion.div>
-          <div className="pointer-events-none absolute bottom-7 left-10 right-10 flex items-center justify-between text-[9px] font-semibold tracking-[.2em] text-[#7189A2]">
-            <span>AI · IDEAS · INSPIRATION</span><span>01 — 07</span>
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -309,54 +172,39 @@ export default function App() {
             <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
           </section>
 
-          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-x-clip bg-[#F5F8FC] text-[#0B1C33]">
-            <div className="mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 sm:pb-28 sm:pt-32">
+          <section id="static-apex" aria-label="STATIC APEX" className="relative isolate overflow-hidden bg-[#F5F8FC] text-[#0B1C33]">
+            <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32">
               <Reveal>
-                <div className="mb-14 flex flex-col justify-between gap-5 sm:mb-20 sm:flex-row sm:items-end">
+                <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
                   <div>
-                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> IDEAS THAT SHAPE STATIC APEX</p>
+                    <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> PERSONAL PROJECT</p>
                     <h2 className="font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[.88] tracking-[-.075em]">STATIC <span className="text-[#397FC2]">APEX</span></h2>
                   </div>
-                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">The inspirations behind STATIC APEX: modern AI, language models, Tony Stark’s builder mindset, the J.A.R.V.I.S. idea and the principles that shape how I approach building.</p>
+                  <p className="max-w-xl text-base leading-8 text-slate-600 sm:text-lg">A long-term exploration of intelligent software, thoughtful engineering and more natural ways to work with technology. The goal is to turn an ambitious idea into something genuinely useful, through research, experimentation and careful iteration.</p>
                 </div>
               </Reveal>
 
-              <HorizontalInspirationGallery />
-
-              <Reveal>
-                <div className="mx-auto mt-24 max-w-3xl text-center sm:mt-32">
-                  <p className="mb-5 text-[10px] font-semibold tracking-[.26em] text-[#4D84B7]">THE IDEA IS BIGGER THAN THE FRAME</p>
-                  <p className="font-display text-3xl font-medium leading-tight tracking-[-.045em] text-[#183452] sm:text-5xl">Inspired by what came before.<br /><span className="text-[#4B8BC7]">Curious about what comes next.</span></p>
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="relative overflow-hidden bg-[#061426] px-6 py-24 text-white sm:py-36">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(44,139,226,.24),transparent_48%),radial-gradient(ellipse_at_50%_100%,rgba(33,196,199,.12),transparent_42%)]" />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.10] [background-image:linear-gradient(rgba(128,190,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(128,190,255,.35)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-              <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
-                <p className="mb-8 text-[10px] font-semibold tracking-[.3em] text-[#83C9E8]">A GLIMPSE OF WHAT'S POSSIBLE</p>
-                <div className="relative mb-10 flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80">
-                  <motion.div aria-hidden="true" className="absolute inset-2 rounded-full border border-[#6BBCEB]/20" animate={{ rotate: 360 }} transition={{ duration: 32, repeat: Infinity, ease: 'linear' }} />
-                  <motion.div aria-hidden="true" className="absolute inset-8 rounded-full border border-dashed border-[#6BBCEB]/25" animate={{ rotate: -360 }} transition={{ duration: 44, repeat: Infinity, ease: 'linear' }} />
-                  <motion.div aria-hidden="true" className="absolute inset-[4.5rem] rounded-full border border-[#70D8D0]/30 shadow-[0_0_65px_rgba(65,171,226,.12)] sm:inset-24" animate={{ scale: [1, 1.045, 1], opacity: [.5, .9, .5] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} />
-                  <div className="relative flex h-28 w-28 items-center justify-center rounded-[2rem] border border-[#8ACFFF]/30 bg-[#0B2B4B]/80 shadow-[0_0_70px_rgba(55,157,225,.28)] backdrop-blur-xl sm:h-36 sm:w-36">
-                    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20" role="img" aria-label="STATIC APEX symbol">
-                      <defs><linearGradient id="apex-final-gradient" x1="12" y1="108" x2="108" y2="12"><stop stopColor="#4B8BFF" /><stop offset="1" stopColor="#5DE0D0" /></linearGradient></defs>
-                      <path d="M60 12 108 104H87L60 52 33 104H12L60 12Z" fill="url(#apex-final-gradient)" />
-                      <path d="M43 77H77" stroke="#071A33" strokeWidth="7" strokeLinecap="round" />
-                    </svg>
+              <Reveal delay={0.08}>
+                <div className="mt-16 border-y border-[#D7E3EF] py-8 sm:mt-20 sm:py-10">
+                  <div className="grid gap-8 sm:grid-cols-3 sm:gap-10">
+                    <div>
+                      <p className="mb-3 text-[10px] font-semibold tracking-[.2em] text-[#6B88A5]">01 / DIRECTION</p>
+                      <h3 className="font-display text-2xl font-semibold tracking-[-.045em]">Think ambitiously.</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-600">Start with meaningful problems and a clear sense of what could be better.</p>
+                    </div>
+                    <div>
+                      <p className="mb-3 text-[10px] font-semibold tracking-[.2em] text-[#6B88A5]">02 / PROCESS</p>
+                      <h3 className="font-display text-2xl font-semibold tracking-[-.045em]">Build thoughtfully.</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-600">Learn, experiment and make deliberate decisions at every stage.</p>
+                    </div>
+                    <div>
+                      <p className="mb-3 text-[10px] font-semibold tracking-[.2em] text-[#6B88A5]">03 / PURPOSE</p>
+                      <h3 className="font-display text-2xl font-semibold tracking-[-.045em]">Make it useful.</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-600">Keep the experience clear, practical and centred on real value.</p>
+                    </div>
                   </div>
                 </div>
-                <p className="mb-4 text-[10px] font-semibold tracking-[.28em] text-[#82C8E8]">SYSTEM CONCEPT · STATIC APEX</p>
-                <h3 className="font-display text-4xl font-semibold tracking-[-.06em] sm:text-6xl">A more thoughtful kind<br />of intelligence.</h3>
-                <p className="mt-6 max-w-lg text-sm leading-7 text-slate-300">Inspired by the future-facing imagination of science fiction. Built around curiosity, clarity and possibility.</p>
-                <div className="mt-10 flex items-center gap-3 rounded-full border border-[#80C8EF]/20 bg-[#0C2A45]/60 px-5 py-3 text-[10px] font-semibold tracking-[.22em] text-[#A7D9F2]">
-                  <motion.span className="h-2 w-2 rounded-full bg-[#63D8C9]" animate={{ opacity: [.35, 1, .35], scale: [.85, 1.15, .85] }} transition={{ duration: 2, repeat: Infinity }} />
-                  STATIC APEX · ONLINE IN SPIRIT
-                </div>
-                <p className="mt-5 text-[10px] tracking-[.14em] text-slate-500">A nod to the J.A.R.V.I.S. idea — an original STATIC APEX identity.</p>
-              </div>
+              </Reveal>
             </div>
           </section>
 
