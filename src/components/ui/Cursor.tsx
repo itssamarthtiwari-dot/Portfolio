@@ -88,7 +88,7 @@ export default function Cursor() {
 
       const x = shell.x;
       const y = shell.y;
-      const radius = (hovering ? 25 : 21) * (pressed ? 0.93 : 1);
+      const radius = (hovering ? 21 : 18) * (pressed ? 0.93 : 1);
       const scale = hovering ? 1.04 : 1;
       const dotX = pointer.x - x;
       const dotY = pointer.y - y;
@@ -124,7 +124,7 @@ export default function Cursor() {
 
       // Four aiming marks with clear gaps: technical, but not a bulky crosshair.
       const inner = radius + 4;
-      const outer = radius + (hovering ? 10 : 8);
+      const outer = radius + (hovering ? 8 : 7);
       context.strokeStyle = 'rgba(24, 104, 163, 0.9)';
       context.lineWidth = 1.5;
       context.lineCap = 'round';
