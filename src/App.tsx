@@ -72,66 +72,88 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
 
 const inspirationSlides = [
   {
-    number: '01',
-    category: 'THINKERS',
-    name: 'ALBERT EINSTEIN',
-    line: 'Better questions lead to better answers.',
-    connection: 'The starting point for STATIC APEX: stay curious, challenge assumptions and look for clearer ways to understand a problem.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Einstein.jpg',
-    alt: 'Archival portrait of Albert Einstein',
-    source: 'https://commons.wikimedia.org/wiki/File:Einstein.jpg',
-    credit: 'Image: Doris Ulmann · Public domain',
-    position: 'center 38%',
+    number: '01', category: 'INTELLIGENCE', name: 'A CLEARER WAY TO THINK',
+    line: 'Turn complexity into clarity.',
+    connection: 'The central ambition of STATIC APEX: make complicated information feel understandable, organised and useful.',
+    visual: 'intelligence', credit: 'CONCEPT 01 · INTELLIGENCE',
   },
   {
-    number: '02',
-    category: 'FIRST PRINCIPLES',
-    name: 'ADA LOVELACE',
-    line: 'An idea can become something real.',
-    connection: 'Ada’s work represents the leap from imagination to a system — the same ambition that sits behind the STATIC APEX name.'
-    image: 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg',
-    alt: 'Watercolour portrait of Ada Lovelace',
-    source: 'https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg',
-    credit: 'Image: Alfred Edward Chalon · Public domain',
-    position: 'center 30%',
+    number: '02', category: 'CONNECTED SYSTEMS', name: 'EVERYTHING IN ITS PLACE',
+    line: 'Separate parts. One coherent system.',
+    connection: 'A strong system is more than a collection of features. Its parts should work together with purpose, consistency and control.',
+    visual: 'systems', credit: 'CONCEPT 02 · SYSTEMS',
   },
   {
-    number: '03',
-    category: 'INVENTION',
-    name: 'NIKOLA TESLA',
-    line: 'Curiosity needs the courage to be engineered.',
-    connection: 'A reminder that bold ideas matter most when they are explored carefully and shaped into useful technology.'
-    image: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Nikola_Tesla_%281856-1943%29_early_portrait.jpg',
-    alt: 'Early portrait of Nikola Tesla',
-    source: 'https://commons.wikimedia.org/wiki/File:Nikola_Tesla_(1856-1943)_early_portrait.jpg',
-    credit: 'Image: Wikimedia Commons · Public domain mark',
-    position: 'center 30%',
+    number: '03', category: 'MEMORY & CONTEXT', name: 'MORE THAN THE MOMENT',
+    line: 'Context gives information meaning.',
+    connection: 'STATIC APEX is shaped around the idea that useful assistance depends on understanding relevant context, not just reacting to isolated words.',
+    visual: 'memory', credit: 'CONCEPT 03 · CONTEXT',
   },
   {
-    number: '04',
-    category: 'THE MACHINES THAT CAME BEFORE',
-    name: "CHARLES BABBAGE'S DIFFERENCE ENGINE",
-    line: 'Build tools that extend human thinking.',
-    connection: 'The Difference Engine represents an early vision of machines helping people work through complex tasks — a powerful influence on the idea of STATIC APEX.'
-    image: 'https://upload.wikimedia.org/wikipedia/commons/8/8b/Babbage_Difference_Engine.jpg',
-    alt: 'Charles Babbage Difference Engine No. 2',
-    source: 'https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg',
-    credit: 'Photo: Geni · CC BY-SA 4.0',
-    position: 'center',
+    number: '04', category: 'SIGNAL & INFORMATION', name: 'FIND THE SIGNAL',
+    line: 'Less noise. More meaning.',
+    connection: 'The goal is not to overwhelm with information. It is to identify what matters and present it at the right moment.',
+    visual: 'signal', credit: 'CONCEPT 04 · INFORMATION',
   },
   {
-    number: '05',
-    category: 'A DIFFERENT PERSPECTIVE · NASA / APOLLO 8',
-    name: 'EARTHRISE',
-    line: 'Perspective changes what becomes possible.',
-    connection: 'STATIC APEX is inspired by the idea that better context can lead to better decisions. The bigger picture matters.'
-    image: 'https://assets.science.nasa.gov/dynamicimage/assets/science/esd/climate/2023/12/August-2013_1920x1200.jpg',
-    alt: 'Earth rising above the lunar horizon, photographed during Apollo 8',
-    source: 'https://science.nasa.gov/resource/image-earthrise/',
-    credit: 'Source: NASA · Apollo 8',
-    position: 'center',
+    number: '05', category: 'HUMAN INTERACTION', name: 'TECHNOLOGY THAT FEELS NATURAL',
+    line: 'Powerful ideas. Thoughtful experiences.',
+    connection: 'The most impressive technology should still feel clear and approachable. The experience matters as much as the capability.',
+    visual: 'interface', credit: 'CONCEPT 05 · INTERACTION',
   },
 ];
+
+function ApexVisual({ type }: { type: string }) {
+  const nodes = type === 'systems'
+    ? [[170,180],[330,120],[500,190],[630,330],[460,470],[250,430],[350,300]]
+    : type === 'memory'
+    ? [[190,210],[310,140],[500,160],[620,270],[530,450],[300,470],[400,310]]
+    : type === 'signal'
+    ? [[120,320],[230,260],[340,350],[450,210],[560,300],[680,250],[390,470]]
+    : type === 'interface'
+    ? [[180,160],[620,160],[180,470],[620,470],[400,315]]
+    : [[180,320],[270,200],[400,150],[530,200],[620,320],[530,440],[400,490],[270,440]];
+  return (
+    <svg viewBox="0 0 800 640" className="h-full w-full" role="img" aria-label={`Abstract ${type} illustration for STATIC APEX`}>
+      <defs>
+        <radialGradient id={`apex-glow-${type}`} cx="50%" cy="48%" r="58%">
+          <stop offset="0%" stopColor="#5BA9E8" stopOpacity=".34" />
+          <stop offset="58%" stopColor="#3B83C8" stopOpacity=".12" />
+          <stop offset="100%" stopColor="#DCEAF6" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`apex-core-${type}`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#163B62" /><stop offset="1" stopColor="#397FC2" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="640" fill="#EAF2F9" />
+      <rect width="800" height="640" fill={`url(#apex-glow-${type})`} />
+      <g stroke="#8EB4D4" strokeOpacity=".23" strokeWidth="1">
+        {Array.from({length: 17}, (_, i) => <line key={`v${i}`} x1={i*50} y1="0" x2={i*50} y2="640" />)}
+        {Array.from({length: 14}, (_, i) => <line key={`h${i}`} x1="0" y1={i*50} x2="800" y2={i*50} />)}
+      </g>
+      <g fill="none" stroke="#4C8FC5" strokeOpacity=".38">
+        <circle cx="400" cy="320" r="235" strokeDasharray="3 10" />
+        <circle cx="400" cy="320" r="175" />
+        <circle cx="400" cy="320" r="115" strokeDasharray="2 8" />
+      </g>
+      <g stroke="#397FC2" strokeOpacity=".48" strokeWidth="2">
+        {nodes.map(([x,y],i) => <line key={i} x1="400" y1="320" x2={x} y2={y} />)}
+        {nodes.map(([x,y],i) => <line key={`n${i}`} x1={x} y1={y} x2={nodes[(i+1)%nodes.length][0]} y2={nodes[(i+1)%nodes.length][1]} strokeOpacity=".22" />)}
+      </g>
+      <g>
+        {nodes.map(([x,y],i) => <g key={i}><circle cx={x} cy={y} r="13" fill="#DDF2FA" stroke="#3989C7" strokeWidth="2" /><circle cx={x} cy={y} r="4" fill="#35AEB9" /></g>)}
+      </g>
+      <circle cx="400" cy="320" r="66" fill="#6CC6D2" opacity=".14" />
+      <circle cx="400" cy="320" r="49" fill={`url(#apex-core-${type})`} stroke="#A8DDF0" strokeWidth="2" />
+      <path d="M400 286 432 350H417L400 316 383 350H368Z" fill="#EAF8FF" />
+      <path d="M389 337H411" stroke="#55D6D0" strokeWidth="5" strokeLinecap="round" />
+      <g fill="#39739F" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="3">
+        <text x="34" y="48">STATIC APEX / CONCEPT STUDY</text>
+        <text x="766" y="606" textAnchor="end">SYSTEMS · IDEAS · POSSIBILITY</text>
+      </g>
+    </svg>
+  );
+}
 
 function HorizontalInspirationGallery() {
   const galleryRef = useRef<HTMLDivElement | null>(null);
@@ -147,29 +169,11 @@ function HorizontalInspirationGallery() {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(90,151,205,.13),transparent_48%)]" />
               <div className="relative grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
                 <div className="relative order-2 overflow-hidden rounded-[1.4rem] bg-[#DCE7F2] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] lg:order-1">
-                  <div className="relative aspect-[1.16/1] h-[36svh] max-h-[36svh] w-full overflow-hidden sm:aspect-[1.35/1] sm:h-[58svh] sm:max-h-[58svh]">
-                    <img
-                      src={slide.image}
-                      alt={slide.alt}
-                      loading="eager"
-                      decoding="async"
-                      className="apex-gallery-image h-full w-full object-cover"
-                      style={{ objectPosition: slide.position }}
-                      onError={(event) => {
-                        const image = event.currentTarget;
-                        image.style.display = "none";
-                        const fallback = image.parentElement?.querySelector("[data-image-fallback]");
-                        if (fallback) fallback.classList.remove("hidden");
-                      }}
-                    />
-                    <div data-image-fallback className="hidden absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_50%_42%,rgba(90,151,205,.32),transparent_55%),linear-gradient(145deg,#dce7f2,#eef4fa)] px-8 text-center">
-                      <span className="mb-4 text-[9px] font-bold tracking-[.24em] text-[#4774A5]">ARCHIVE IMAGE UNAVAILABLE</span>
-                      <span className="font-display text-3xl font-semibold tracking-[-.05em] text-[#183452]">{slide.name}</span>
-                      <span className="mt-3 max-w-xs text-xs leading-6 text-[#526579]">The story and its connection to STATIC APEX remain available.</span>
-                    </div>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/25 via-transparent to-white/5" />
+                  <div className="relative aspect-[1.16/1] h-[36svh] max-h-[36svh] w-full overflow-hidden rounded-[1.4rem] bg-[#EAF2F9] shadow-[0_28px_90px_-42px_rgba(20,55,95,.42)] sm:aspect-[1.35/1] sm:h-[58svh] sm:max-h-[58svh]">
+                    <ApexVisual type={slide.visual} />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/20 via-transparent to-white/5" />
                     <span className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[9px] font-semibold tracking-[.2em] text-[#183452] backdrop-blur sm:left-6 sm:top-6">{slide.number} / 05</span>
-                    <span className="absolute bottom-4 right-4 text-[9px] font-medium tracking-[.18em] text-white/80 sm:bottom-6 sm:right-6">STATIC APEX / INFLUENCES</span>
+                    <span className="absolute bottom-4 right-4 text-[9px] font-medium tracking-[.18em] text-white/90 sm:bottom-6 sm:right-6">STATIC APEX / {slide.credit}</span>
                   </div>
                 </div>
                 <div className="order-1 flex flex-col justify-center lg:order-2">
@@ -181,7 +185,7 @@ function HorizontalInspirationGallery() {
                     <p className="mb-2 text-[9px] font-bold tracking-[.2em] text-[#4774A5]">THE STATIC APEX CONNECTION</p>
                     <p className="text-sm leading-7 text-[#526579] sm:text-base">{slide.connection}</p>
                   </div>
-                  <a href={slide.source} target="_blank" rel="noreferrer" className="mt-7 w-fit text-[10px] text-slate-500 underline underline-offset-4 transition-colors hover:text-[#397FC2]">{slide.credit} · View source</a>
+                  <p className="mt-7 w-fit text-[10px] font-semibold tracking-[.16em] text-slate-500">{slide.credit}</p>
                   <div className="mt-10 flex items-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#7890A8] sm:mt-14">
                     <span className="h-px w-10 bg-[#9DB8D1]" />
                     SCROLL TO CONTINUE
@@ -310,7 +314,7 @@ export default function App() {
                     <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> IDEAS THAT SHAPE STATIC APEX</p>
                     <h2 className="font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[.88] tracking-[-.075em]">STATIC <span className="text-[#397FC2]">APEX</span></h2>
                   </div>
-                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">Not a random gallery of famous names. Each person, invention and moment represents a principle behind the vision for STATIC APEX — curiosity, imagination, engineering and perspective.</p>
+                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">A visual exploration of the ideas behind STATIC APEX — intelligence, connected systems, context, information and thoughtful human interaction.</p>
                 </div>
               </Reveal>
 
