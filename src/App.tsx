@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Code2, ExternalLink,
-  Github, Layers3, Mail, Menu, Search, Send, X, Youtube,
+  ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Compass,
+  Github, Layers3, Lightbulb, Mail, Menu, Search, Send, ShieldCheck, X, Youtube,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
-  { label: 'Work', href: '#work' },
+  { label: 'Values', href: '#values' },
   { label: 'Focus', href: '#focus' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
@@ -20,13 +20,16 @@ const focus = [
   { number: '03', icon: Layers3, title: 'Product design & thinking', copy: 'Shaping ideas around clear problems, considered decisions and useful outcomes.' },
 ];
 
-const technologies = ['React', 'TypeScript', 'Vite', 'Framer Motion', 'Tailwind CSS', 'Lucide'];
+const principles = [
+  { number: '01', icon: Lightbulb, title: 'Curiosity before assumptions', copy: 'Start by asking better questions, understanding the context and staying open to learning.' },
+  { number: '02', icon: Compass, title: 'Clarity over complexity', copy: 'Make the purpose clear. Choose thoughtful solutions instead of adding complexity for its own sake.' },
+  { number: '03', icon: ShieldCheck, title: 'Technology with responsibility', copy: 'Consider usefulness, privacy and the people affected by the things we build.' },
+];
 
 const searchItems = [
   { title: 'Home', description: 'Introduction and personal identity', href: '#home', keywords: 'intro samarth' },
-  { title: 'Selected work', description: 'Portfolio website case study and source code', href: '#work', keywords: 'project portfolio case study github' },
-  { title: 'Areas of interest', description: 'AI, software development and product thinking', href: '#focus', keywords: 'skills interests ai software design' },
-  { title: 'Website toolkit', description: 'Technologies used to build this website', href: '#toolkit', keywords: 'react typescript vite code tools' },
+  { title: 'Areas of interest', description: 'AI, software development and product thinking', href: '#focus', keywords: 'ai software product design technology' },
+  { title: 'Values', description: 'Principles that guide my approach', href: '#values', keywords: 'curiosity clarity responsibility privacy' },
   { title: 'About', description: 'Approach and working principles', href: '#about', keywords: 'profile process approach' },
   { title: 'Contact', description: 'Send a message', href: '#contact', keywords: 'email message contact' },
 ];
@@ -189,7 +192,7 @@ export default function App() {
                 <Reveal delay={0.12}><p className="hero-intro">I’m Samarth Tiwari. I’m interested in what happens when curiosity meets careful engineering. I enjoy exploring practical AI, software and the ideas shaping technology.</p></Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#work" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore selected work <ArrowDownRight size={16} /></motion.a>
+                    <motion.a href="#values" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore what matters <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.22} className="hero-logo-wrap">
@@ -212,46 +215,7 @@ export default function App() {
                 </Reveal>
               </div>
             </div>
-            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 05</span></div>
-          </section>
-
-          <section id="work" className="work-section section-pad">
-            <div className="section-topline">
-              <SectionHeading label="Selected work" title={<>Made with care.<br /><em>Built to be useful.</em></>} description="A closer look at a real digital project, the decisions behind it and the tools used to build it." />
-              <span className="section-index">01 — THE WORK</span>
-            </div>
-            <Reveal className="project-feature">
-              <div className="project-feature-visual">
-                <div className="project-feature-grid" />
-                <div className="project-feature-orbit orbit-a" /><div className="project-feature-orbit orbit-b" />
-                <div className="project-feature-mark"><Mark large /></div>
-                <span className="project-feature-label">PERSONAL WEBSITE / 2026</span>
-                <span className="project-feature-caption">DESIGN · DEVELOPMENT · INTERACTION</span>
-              </div>
-              <div className="project-feature-content">
-                <div className="project-feature-top"><span className="project-type"><i /> LIVE WEBSITE</span><span className="project-number">01 / 01</span></div>
-                <h3>Personal Portfolio</h3>
-                <p>A responsive personal website designed to introduce my interests, share selected work and make it easy to get in touch. Built with a focus on clear content, considered motion and a consistent visual identity.</p>
-                <div className="project-tags">{technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
-                <div className="project-actions">
-                  <a className="project-link-primary" href="https://samarthtiwari.com" target="_blank" rel="noreferrer">Visit live site <ExternalLink size={15} /></a>
-                  <a className="project-link-secondary" href="https://github.com/itssamarthtiwari-dot/Portfolio" target="_blank" rel="noreferrer">View source on GitHub <Github size={15} /></a>
-                </div>
-                <details className="case-study">
-                  <summary>Explore the case study <ArrowDownRight size={16} /></summary>
-                  <div className="case-study-content">
-                    <div><span>THE GOAL</span><p>Create a clear, memorable place to present a personal profile and selected work.</p></div>
-                    <div><span>THE APPROACH</span><p>Use a restrained blue-led visual system, responsive layouts, accessible navigation and motion that supports the content.</p></div>
-                    <div><span>THE BUILD</span><p>React and TypeScript structure the interface; Vite powers the build; Framer Motion handles transitions; Tailwind CSS and custom CSS shape the presentation.</p></div>
-                  </div>
-                </details>
-              </div>
-            </Reveal>
-            <div className="github-feature">
-              <div className="github-feature-icon"><Github size={24} /></div>
-              <div><span className="eyebrow"><span />SOURCE CODE</span><h3>Follow the code, not just the screenshots.</h3><p>Browse the public repository for this website and explore how it is put together.</p></div>
-              <a href="https://github.com/itssamarthtiwari-dot/Portfolio" target="_blank" rel="noreferrer" aria-label="Open portfolio source code on GitHub">Open repository <ArrowUpRight size={16} /></a>
-            </div>
+            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
           </section>
 
           <section id="focus" className="focus-section section-pad">
@@ -267,20 +231,24 @@ export default function App() {
             </div>
           </section>
 
-          <section id="toolkit" className="toolkit-section section-pad">
-            <div className="toolkit-layout">
-              <Reveal>
-                <p className="eyebrow"><span />Behind the build</p>
-                <h2 className="section-heading">The tools behind<br /><em>this website.</em></h2>
-                <p className="section-description">A transparent look at the technologies used in this portfolio—not a claim of expertise in every tool.</p>
-                <a className="text-link toolkit-link" href="https://github.com/itssamarthtiwari-dot/Portfolio" target="_blank" rel="noreferrer">Explore the source <ArrowUpRight size={16} /></a>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <div className="toolkit-card">
-                  <div className="toolkit-card-head"><span>TECH STACK</span><span>USED ON THIS SITE</span></div>
-                  <div className="toolkit-list">{technologies.map((tech, index) => <div key={tech}><span className="toolkit-index">0{index + 1}</span><strong>{tech}</strong><ArrowUpRight size={15} /></div>)}</div>
-                </div>
-              </Reveal>
+          <section id="values" className="values-section section-pad">
+            <div className="section-topline">
+              <SectionHeading label="What guides me" title={<>Good ideas need<br /><em>good principles.</em></>} description="A few principles that shape how I learn, think about technology and approach a challenge." />
+              <span className="section-index">02 — THE PRINCIPLES</span>
+            </div>
+            <div className="principles-grid">
+              {principles.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal key={item.number} delay={index * 0.07}>
+                    <motion.article className="principle-card" whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}>
+                      <div className="principle-card-top"><span>{item.number}</span><Icon size={21} strokeWidth={1.6} /></div>
+                      <h3>{item.title}</h3>
+                      <p>{item.copy}</p>
+                    </motion.article>
+                  </Reveal>
+                );
+              })}
             </div>
           </section>
 
