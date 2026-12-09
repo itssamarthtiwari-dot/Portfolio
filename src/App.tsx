@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import StaticApexPage from '@/components/StaticApexPage';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Mail, Menu, X, Youtube,
@@ -8,7 +7,6 @@ import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
-  { label: 'Work', href: '#work' },
   { label: 'Focus', href: '#focus' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
@@ -79,8 +77,6 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  if (window.location.pathname === '/static-apex' || window.location.pathname === '/static-apex/') return <StaticApexPage />;
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="site-shell min-h-screen overflow-hidden bg-white text-slate-950">
@@ -140,12 +136,12 @@ export default function App() {
                 </Reveal>
                 <Reveal delay={0.12}>
                   <p className="hero-intro">
-                    I’m Samarth Tiwari. I’m interested in what happens when ambitious ideas meet careful engineering. I explore practical AI and software, then turn that curiosity into focused projects — starting with STATIC APEX.
+                    I’m Samarth Tiwari. I’m interested in what happens when curiosity meets careful engineering. I enjoy exploring practical AI, software and the ideas shaping technology.
                   </p>
                 </Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#work" className="button-primary" whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>Explore STATIC APEX <ArrowUpRight size={16} /></motion.a>
+                    <motion.a href="#focus" className="button-primary" whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>Explore my interests <ArrowUpRight size={16} /></motion.a>
                     <motion.a href="#about" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>A little about me <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
@@ -165,8 +161,7 @@ export default function App() {
                     <div className="logo-stage-accent" aria-hidden="true" />
                   </motion.div>
                   <div className="hero-proof" aria-label="Portfolio highlights">
-                    <div><strong>01</strong><span>Flagship project</span></div>
-                    <div><strong>03</strong><span>Areas of focus</span></div>
+                    <div><strong>03</strong><span>Areas of interest</span></div>
                   </div>
                 </Reveal>
                 <Reveal delay={0.28}>
@@ -178,7 +173,7 @@ export default function App() {
                 </Reveal>
               </div>
             </div>
-            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 05</span></div>
+            <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="hero-line" /><span>01 / 04</span></div>
           </section>
 
           <section id="focus" className="focus-section section-pad">
@@ -207,53 +202,6 @@ export default function App() {
             </div>
           </section>
 
-          <section id="work" className="work-section section-pad">
-            <div className="section-topline">
-              <SectionHeading
-                label="Selected work"
-                title={<>A long-term project.<br /><em>Designed with intent.</em></>}
-                description="The primary project currently in development."
-              />
-              <span className="section-index">02 — THE WORK</span>
-            </div>
-
-            <Reveal className="project-feature-wrap">
-              <motion.article className="project-feature" whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}>
-                <div className="project-feature-visual">
-                  <div className="feature-grid" />
-                  <span className="feature-label">PRIVATE BY DESIGN</span>
-                  <div className="feature-orbit feature-orbit-a" />
-                  <div className="feature-orbit feature-orbit-b" />
-                  <div className="feature-core"><span>APEX</span><small>PRIVATE SYSTEM</small></div>
-                  
-                </div>
-                <div className="project-feature-content">
-                  <div className="feature-meta"><span>{project.category}</span><span className="project-status"><i />{project.status}</span></div>
-                  <h3>{project.name}</h3>
-                  <p>{project.copy}</p>
-                  <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                  <details className="project-details">
-                    <summary>Explore the project direction <ArrowDownRight size={15} /></summary>
-                    <div className="project-details-grid">
-                      <div><span>01 / FOUNDATION</span><h4>Local-first by design</h4><p>The core assistant is intended to run privately on the user's own device, without depending on a constant cloud connection.</p></div>
-                      <div><span>02 / PERSONAL CONTEXT</span><h4>User-controlled memory</h4><p>Personal context is designed to remain reviewable and under the user's control, with approval for sensitive or uncertain details.</p></div>
-                      <div><span>03 / WORLD UPDATES</span><h4>A one-way gateway</h4><p>Curated information can be brought in through a separate update path while the core system remains offline.</p></div>
-                    </div>
-                    <p className="project-details-note">These are design goals for a system in development, not claims that every feature is already complete.</p>
-                  </details>
-                  <div className="project-actions">
-                    <a className="project-link project-link-primary" href="/static-apex">
-                      Learn more about STATIC APEX <ArrowUpRight size={15} />
-                    </a>
-                    <a className="project-link project-link-secondary" href="mailto:getsamarthtiwari@gmail.com?subject=STATIC%20APEX">
-                      Ask me about the project <ArrowUpRight size={15} />
-                    </a>
-                  </div>
-                </div>
-              </motion.article>
-            </Reveal>
-          </section>
-
           <section id="about" className="about-section section-pad">
             <div className="about-layout">
               <Reveal>
@@ -263,7 +211,7 @@ export default function App() {
                   I’m interested in building technology that helps people do more. My focus is practical AI, software and the process of turning complex ideas into clear, useful products.
                 </p>
                 <p className="about-copy">
-                  My approach is grounded in curiosity, research and iteration: understand the problem, explore the possibilities, build carefully and keep improving. This portfolio documents that process and the progress of STATIC APEX.
+                  My approach is grounded in curiosity, research and iteration: understand the problem, explore the possibilities, build carefully and keep improving. This portfolio is a place to share what I’m learning and exploring.
                 </p>
                 <a href="mailto:getsamarthtiwari@gmail.com" className="text-link about-link">Say hello <ArrowUpRight size={16} /></a>
               </Reveal>
