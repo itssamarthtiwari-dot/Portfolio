@@ -26,90 +26,107 @@ const focus = [
 
 
 
-const spiralPaths = Array.from({ length: 9 }, (_, arm) =>
-  Array.from({ length: 150 }, (_, step) => {
-    const t = (step / 149) * Math.PI * 5.2;
-    const radius = 0.22 + (step / 149) * 1.18;
-    const angle = t + (arm / 9) * Math.PI * 2;
-    return [
-      Math.cos(angle) * radius,
-      Math.sin(angle) * radius * 0.72,
-      Math.sin(t * 0.7 + arm) * 0.16,
-    ] as [number, number, number];
-  })
-);
 
-function EnergyCore() {
-  const group = useRef<THREE.Group>(null);
-  const orbitA = useRef<THREE.Mesh>(null);
-  const orbitB = useRef<THREE.Mesh>(null);
-  const orbitC = useRef<THREE.Mesh>(null);
+function OrbitalSystem() {
+  const root = useRef<THREE.Group>(null);
+  const ring1 = useRef<THREE.Mesh>(null);
+  const ring2 = useRef<THREE.Mesh>(null);
+  const ring3 = useRef<THREE.Mesh>(null);
+  const satellites = useRef<THREE.Group>(null);
   useFrame((state, delta) => {
-    if (group.current) {
-      group.current.rotation.y += delta * 0.12;
-      group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.22) * 0.08;
+    if (root.current) {
+      root.current.rotation.y += delta * 0.075;
+      root.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.18) * 0.045;
     }
-    if (orbitA.current) orbitA.current.rotation.x += delta * 0.24;
-    if (orbitB.current) orbitB.current.rotation.y -= delta * 0.19;
-    if (orbitC.current) orbitC.current.rotation.z += delta * 0.16;
+    if (ring1.current) ring1.current.rotation.z += delta * 0.32;
+    if (ring2.current) ring2.current.rotation.x -= delta * 0.22;
+    if (ring3.current) ring3.current.rotation.y += delta * 0.17;
+    if (satellites.current) satellites.current.rotation.y -= delta * 0.42;
   });
   return (
-    <group ref={group}>
+    <group ref={root}>
       <mesh>
-        <sphereGeometry args={[0.72, 64, 64]} />
-        <MeshDistortMaterial color="#277fc1" emissive="#1263a0" emissiveIntensity={1.15} roughness={0.16} metalness={0.55} distort={0.2} speed={2.1} />
+        <sphereGeometry args={[0.62, 96, 96]} />
+        <meshPhysicalMaterial color="#0d477b" emissive="#0879bd" emissiveIntensity={1.05} metalness={0.72} roughness={0.16} clearcoat={1} clearcoatRoughness={0.08} />
       </mesh>
-      <mesh scale={1.035}>
-        <sphereGeometry args={[0.72, 32, 32]} />
-        <meshBasicMaterial color="#8beaff" wireframe transparent opacity={0.22} />
+      <mesh scale={0.91}>
+        <sphereGeometry args={[0.62, 64, 64]} />
+        <meshBasicMaterial color="#8deaff" wireframe transparent opacity={0.2} />
       </mesh>
-      <mesh ref={orbitA} rotation={[0.9, 0.2, 0.3]}>
-        <torusGeometry args={[1.02, 0.012, 8, 180]} />
-        <meshBasicMaterial color="#79e5f4" transparent opacity={0.8} />
+      <mesh scale={0.56}>
+        <sphereGeometry args={[0.62, 48, 48]} />
+        <meshBasicMaterial color="#b5faff" transparent opacity={0.12} />
       </mesh>
-      <mesh ref={orbitB} rotation={[1.8, 0.5, 0.1]}>
-        <torusGeometry args={[1.22, 0.009, 8, 180]} />
-        <meshBasicMaterial color="#4d9dff" transparent opacity={0.7} />
+      <mesh>
+        <icosahedronGeometry args={[0.34, 2]} />
+        <meshBasicMaterial color="#8ef7ed" wireframe transparent opacity={0.62} />
       </mesh>
-      <mesh ref={orbitC} rotation={[0.4, 1.2, 1.1]}>
-        <torusGeometry args={[1.42, 0.006, 8, 180]} />
-        <meshBasicMaterial color="#65d8c9" transparent opacity={0.65} />
+      <mesh ref={ring1} rotation={[Math.PI / 2.15, 0.12, 0]}>
+        <torusGeometry args={[0.92, 0.012, 8, 220, Math.PI * 1.72]} />
+        <meshBasicMaterial color="#8deeff" transparent opacity={0.92} />
       </mesh>
-      {spiralPaths.map((points, i) => (
-        <Line key={i} points={points} color={i % 3 === 0 ? "#72f0df" : i % 3 === 1 ? "#72baff" : "#b1eaff"} transparent opacity={0.7} lineWidth={i % 3 === 0 ? 1.25 : 0.85} />
-      ))}
-      {Array.from({ length: 24 }, (_, i) => {
-        const angle = (i / 24) * Math.PI * 2;
-        return (
-          <mesh key={i} position={[Math.cos(angle) * 1.5, Math.sin(angle) * 1.08, Math.sin(angle * 2) * 0.22]}>
-            <sphereGeometry args={[i % 4 === 0 ? 0.035 : 0.018, 12, 12]} />
-            <meshBasicMaterial color={i % 2 ? "#8beaff" : "#72e9d8"} />
-          </mesh>
-        );
-      })}
+      <mesh ref={ring2} rotation={[0.42, Math.PI / 2.8, 0.7]}>
+        <torusGeometry args={[1.17, 0.009, 8, 220, Math.PI * 1.38]} />
+        <meshBasicMaterial color="#438fff" transparent opacity={0.88} />
+      </mesh>
+      <mesh ref={ring3} rotation={[1.1, 0.35, 1.25]}>
+        <torusGeometry args={[1.39, 0.006, 8, 220, Math.PI * 1.55]} />
+        <meshBasicMaterial color="#65e8d5" transparent opacity={0.78} />
+      </mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[1.55, 0.0025, 4, 240]} />
+        <meshBasicMaterial color="#5ba8db" transparent opacity={0.34} />
+      </mesh>
+      <group ref={satellites}>
+        {Array.from({ length: 8 }, (_, i) => {
+          const angle = (i / 8) * Math.PI * 2;
+          const radius = i % 2 ? 1.22 : 1.48;
+          return (
+            <group key={i} position={[Math.cos(angle) * radius, Math.sin(angle) * radius * 0.62, Math.sin(angle * 2) * 0.24]}>
+              <mesh>
+                <sphereGeometry args={[i % 3 === 0 ? 0.052 : 0.027, 20, 20]} />
+                <meshBasicMaterial color={i % 2 ? "#a3f8f0" : "#8fcfff"} />
+              </mesh>
+              <pointLight color={i % 2 ? "#63e9dc" : "#5b9fff"} intensity={0.7} distance={0.55} />
+            </group>
+          );
+        })}
+      </group>
     </group>
   );
 }
 
 function ApexBrain() {
-  const [active, setActive] = useState(false);
   return (
-    <div className="relative mx-auto h-[390px] w-full max-w-[680px] sm:h-[520px] lg:h-[590px]">
-      <div className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(45,151,230,.26),rgba(45,151,230,.08)_42%,transparent_70%)] blur-3xl" />
-      <Canvas camera={{ position: [0, 0, 5.2], fov: 38 }} dpr={[1, 1.7]}>
-        <ambientLight intensity={0.65} />
-        <pointLight position={[3, 3, 4]} intensity={45} color="#a5efff" />
-        <pointLight position={[-3, -2, 2]} intensity={34} color="#397cff" />
-        <pointLight position={[0, 3, -3]} intensity={28} color="#52e2cf" />
-        <Float speed={1.6} rotationIntensity={0.18} floatIntensity={0.32}>
-          <group scale={active ? 1.09 : 1} onPointerOver={() => setActive(true)} onPointerOut={() => setActive(false)}>
-            <EnergyCore />
-          </group>
+    <div className="relative mx-auto h-[420px] w-full max-w-[760px] sm:h-[550px] lg:h-[620px]">
+      <div className="pointer-events-none absolute inset-[5%] rounded-full bg-[radial-gradient(circle,rgba(36,143,222,.25),rgba(28,88,157,.10)_44%,transparent_72%)] blur-3xl" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(86vw,440px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#64c9ef]/10 shadow-[0_0_90px_rgba(38,147,224,.10),inset_0_0_70px_rgba(38,147,224,.06)]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(72vw,365px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#75d9ed]/20" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(58vw,292px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#5b9fff]/15" />
+      <motion.div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(86vw,440px)] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70" animate={{ rotate: 360 }} transition={{ duration: 42, repeat: Infinity, ease: "linear" }}>
+        <div className="absolute left-1/2 top-0 h-8 w-px bg-gradient-to-b from-[#9ceeff] to-transparent" />
+        <div className="absolute bottom-0 left-1/2 h-5 w-px bg-gradient-to-t from-[#5de2d0] to-transparent" />
+      </motion.div>
+      <Canvas camera={{ position: [0, 0, 5.4], fov: 37 }} dpr={[1, 1.5]}>
+        <ambientLight intensity={0.55} />
+        <pointLight position={[3, 3, 4]} intensity={42} color="#a5efff" />
+        <pointLight position={[-3, -2, 2]} intensity={28} color="#397cff" />
+        <pointLight position={[0, 3, -3]} intensity={24} color="#52e2cf" />
+        <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.18}>
+          <OrbitalSystem />
         </Float>
-        <Sparkles count={150} scale={4.4} size={3} speed={0.65} opacity={0.8} color="#9ceaff" />
-        <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 1.8} rotateSpeed={0.8} />
+        <Sparkles count={105} scale={4.2} size={2.2} speed={0.35} opacity={0.68} color="#9ceaff" />
+        <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3.1} maxPolarAngle={Math.PI / 1.9} rotateSpeed={0.58} />
       </Canvas>
-      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold tracking-[.24em] text-[#80a9c8]">DRAG TO ROTATE · INTERACTIVE 3D</div>
+      <div className="pointer-events-none absolute left-[8%] top-[27%] hidden text-left sm:block">
+        <p className="text-[8px] font-semibold tracking-[.28em] text-[#70c9e8]">CORE SYSTEM</p>
+        <p className="mt-1 font-mono text-[10px] text-[#b3d8ed]/65">APEX / 001</p>
+      </div>
+      <div className="pointer-events-none absolute right-[7%] top-[35%] hidden text-right sm:block">
+        <p className="text-[8px] font-semibold tracking-[.28em] text-[#70c9e8]">NEURAL FIELD</p>
+        <p className="mt-1 font-mono text-[10px] text-[#b3d8ed]/65">SYNCHRONIZED</p>
+      </div>
+      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold tracking-[.24em] text-[#80a9c8]">DRAG TO INTERACT · 3D SYSTEM</div>
     </div>
   );
 }
