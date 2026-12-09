@@ -192,7 +192,7 @@ export default function App() {
                 <Reveal delay={0.12}><p className="hero-intro">I’m Samarth Tiwari. I’m interested in what happens when curiosity meets careful engineering. I enjoy exploring practical AI, software and the ideas shaping technology.</p></Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#work" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore what matters <ArrowDownRight size={16} /></motion.a>
+                    <motion.a href="#values" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore what matters <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.22} className="hero-logo-wrap">
