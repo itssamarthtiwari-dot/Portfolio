@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Compass,
-  Github, Layers3, Lightbulb, Mail, Menu, Search, Send, ShieldCheck, X, Youtube,
+  Accessibility, ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, BookOpen, Code2, Compass, ExternalLink, Gauge, Github, GraduationCap, Layers3, Lightbulb, Mail, Menu, Search, Send, ShieldCheck, Sparkles, X, Youtube,
 } from 'lucide-react';
 import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
+  { label: 'Resources', href: '#resources' },
   { label: 'Values', href: '#values' },
   { label: 'Focus', href: '#focus' },
   { label: 'About', href: '#about' },
@@ -26,9 +27,24 @@ const principles = [
   { number: '03', icon: ShieldCheck, title: 'Technology with responsibility', copy: 'Consider usefulness, privacy and the people affected by the things we build.' },
 ];
 
+
+const resources = [
+  { title: 'MDN Web Docs', category: 'Learn', type: 'Documentation', description: 'Clear, structured guides for HTML, CSS, JavaScript and the modern web.', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development', icon: BookOpen },
+  { title: 'Google AI learning', category: 'AI', type: 'Courses & explainers', description: 'Build a grounded understanding of AI, generative models and responsible use.', url: 'https://ai.google/learn-ai-skills/', icon: Sparkles },
+  { title: 'Google Developer Pathways', category: 'Learn', type: 'Guided learning', description: 'Self-paced paths with articles, hands-on codelabs, quizzes and videos.', url: 'https://developers.google.com/learn/pathways', icon: GraduationCap },
+  { title: 'freeCodeCamp', category: 'Learn', type: 'Interactive practice', description: 'Learn by working through practical coding lessons and projects.', url: 'https://www.freecodecamp.org/learn/', icon: Code2 },
+  { title: 'GitHub Docs', category: 'Build', type: 'Official documentation', description: 'Understand repositories, collaboration, version control and developer workflows.', url: 'https://docs.github.com/', icon: Github },
+  { title: 'roadmap.sh', category: 'Build', type: 'Learning roadmaps', description: 'Explore visual roadmaps that help organise what to learn next.', url: 'https://roadmap.sh/', icon: Compass },
+  { title: 'web.dev Learn', category: 'Quality', type: 'Practical guides', description: 'Improve web performance, accessibility, privacy and user experience.', url: 'https://web.dev/learn/', icon: Gauge },
+  { title: 'W3C Accessibility', category: 'Quality', type: 'Accessibility guidance', description: 'Learn practical ways to make websites more accessible to everyone.', url: 'https://www.w3.org/WAI/tips/', icon: Accessibility },
+];
+
+const resourceFilters = ['All', 'Learn', 'AI', 'Build', 'Quality'];
+
 const searchItems = [
   { title: 'Home', description: 'Introduction and personal identity', href: '#home', keywords: 'intro samarth' },
   { title: 'Areas of interest', description: 'AI, software development and product thinking', href: '#focus', keywords: 'ai software product design technology' },
+  { title: 'Resources', description: 'Curated learning, AI, development and accessibility resources', href: '#resources', keywords: 'learn documentation ai coding github roadmap accessibility web tools' },
   { title: 'Values', description: 'Principles that guide my approach', href: '#values', keywords: 'curiosity clarity responsibility privacy' },
   { title: 'About', description: 'Approach and working principles', href: '#about', keywords: 'profile process approach' },
   { title: 'Contact', description: 'Send a message', href: '#contact', keywords: 'email message contact' },
@@ -112,6 +128,9 @@ export default function App() {
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
   const [formStatus, setFormStatus] = useState('');
+  const [resourceFilter, setResourceFilter] = useState('All');
+
+  const visibleResources = resourceFilter === 'All' ? resources : resources.filter((resource) => resource.category === resourceFilter);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -192,7 +211,7 @@ export default function App() {
                 <Reveal delay={0.12}><p className="hero-intro">I’m Samarth Tiwari. I’m interested in what happens when curiosity meets careful engineering. I enjoy exploring practical AI, software and the ideas shaping technology.</p></Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#values" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore what matters <ArrowDownRight size={16} /></motion.a>
+                    <motion.a href="#resources" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>Explore useful resources <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
                 <Reveal delay={0.22} className="hero-logo-wrap">
@@ -229,6 +248,37 @@ export default function App() {
                 return <Reveal key={item.number} delay={index * 0.06}><motion.article className="focus-row" whileHover={{ x: 7, y: -1 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}><span className="focus-number">{item.number}</span><span className="focus-icon"><Icon size={22} strokeWidth={1.6} /></span><div className="focus-text"><h3>{item.title}</h3><p>{item.copy}</p></div><ArrowUpRight className="focus-arrow" size={20} /></motion.article></Reveal>;
               })}
             </div>
+          </section>
+
+
+          <section id="resources" className="resources-section section-pad">
+            <div className="section-topline">
+              <SectionHeading label="A useful starting point" title={<>Good places to<br /><em>learn and explore.</em></>} description="A hand-picked collection of trusted resources from across the web — useful for learning, building and making better digital experiences." />
+              <span className="section-index">03 — THE RESOURCE LIBRARY</span>
+            </div>
+            <div className="resource-toolbar" aria-label="Filter resources">
+              <span>EXPLORE BY TOPIC</span>
+              <div className="resource-filters">
+                {resourceFilters.map((filter) => (
+                  <button key={filter} type="button" className={resourceFilter === filter ? 'resource-filter active' : 'resource-filter'} aria-pressed={resourceFilter === filter} onClick={() => setResourceFilter(filter)}>{filter}</button>
+                ))}
+              </div>
+            </div>
+            <div className="resource-grid" aria-live="polite">
+              {visibleResources.map((resource, index) => {
+                const Icon = resource.icon;
+                return (
+                  <Reveal key={resource.title} delay={index * 0.035}>
+                    <a className="resource-card" href={resource.url} target="_blank" rel="noreferrer">
+                      <div className="resource-card-top"><span className="resource-icon"><Icon size={20} strokeWidth={1.7} /></span><span className="resource-category">{resource.category}</span></div>
+                      <div className="resource-card-copy"><span>{resource.type}</span><h3>{resource.title}</h3><p>{resource.description}</p></div>
+                      <div className="resource-card-foot"><span>VISIT RESOURCE</span><ExternalLink size={15} /></div>
+                    </a>
+                  </Reveal>
+                );
+              })}
+            </div>
+            <p className="resource-note">External websites open in a new tab. Resources are independently maintained by their respective publishers.</p>
           </section>
 
           <section id="values" className="values-section section-pad">
