@@ -7,7 +7,6 @@ import Cursor from '@/components/ui/Cursor';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const links = [
-  { label: 'STATIC APEX', href: '#static-apex' },
   { label: 'Focus', href: '#focus' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
@@ -140,7 +139,6 @@ export default function App() {
                 </Reveal>
                 <Reveal delay={0.18}>
                   <div className="hero-actions hero-actions-centered">
-                    <motion.a href="#static-apex" className="button-primary" whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>View STATIC APEX <ArrowUpRight size={16} /></motion.a>
                     <motion.a href="#about" className="text-link text-link-underlined" whileHover={{ x: 3 }} whileTap={{ scale: 0.98 }}>A little about me <ArrowDownRight size={16} /></motion.a>
                   </div>
                 </Reveal>
@@ -176,28 +174,7 @@ export default function App() {
           </section>
 
 
-          <section id="static-apex" aria-label="STATIC APEX" className="apex-brand-section">
-            <div className="apex-brand-banner">
-              <div className="apex-banner-glow" aria-hidden="true" />
-              <div className="apex-banner-grid" aria-hidden="true" />
-              <div className="apex-banner-content">
-                <div className="apex-emblem" aria-hidden="true">
-                  <svg viewBox="0 0 120 120" fill="none">
-                    <circle cx="60" cy="60" r="48" />
-                    <path d="M60 25 91 84H29L60 25Z" />
-                    <path d="M45 68 60 39 75 68M50 58H70" />
-                    <path d="M39 94H81" />
-                  </svg>
-                </div>
-                <div className="apex-banner-copy">
-                  <span className="apex-banner-kicker">INTELLIGENCE · DESIGN · POSSIBILITY</span>
-                  <h2>STATIC <em>APEX</em></h2>
-                  <p>A thoughtful exploration of intelligent technology, shaped by curiosity, precision and purpose.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section id="focus" className="focus-section section-pad">
+         <section id="focus" className="focus-section section-pad">
             <div className="section-topline">
               <SectionHeading
                 label="Areas of interest"
