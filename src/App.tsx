@@ -72,86 +72,84 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
 
 const inspirationSlides = [
   {
-    number: '01', category: 'INTELLIGENCE', name: 'A CLEARER WAY TO THINK',
-    line: 'Turn complexity into clarity.',
-    connection: 'The central ambition of STATIC APEX: make complicated information feel understandable, organised and useful.',
-    visual: 'intelligence', credit: 'CONCEPT 01 · INTELLIGENCE',
+    number: '01', category: 'ARTIFICIAL INTELLIGENCE', name: 'INTELLIGENCE, BUILT FROM IDEAS',
+    line: 'A new kind of capability begins with curiosity.',
+    connection: 'AI is the starting point of the STATIC APEX vision: technology that can understand, organise and help turn complex questions into useful outcomes.',
+    visual: 'intelligence', credit: 'AI INFRASTRUCTURE · VISUAL REFERENCE',
   },
   {
-    number: '02', category: 'CONNECTED SYSTEMS', name: 'EVERYTHING IN ITS PLACE',
-    line: 'Separate parts. One coherent system.',
-    connection: 'A strong system is more than a collection of features. Its parts should work together with purpose, consistency and control.',
-    visual: 'systems', credit: 'CONCEPT 02 · SYSTEMS',
+    number: '02', category: 'LARGE LANGUAGE MODELS', name: 'THE POWER OF LANGUAGE',
+    line: 'Patterns become understanding. Context gives it direction.',
+    connection: 'Large language models show how far machine reasoning and communication have come. STATIC APEX takes inspiration from that progress while keeping the experience purposeful and considered.',
+    visual: 'llms', credit: 'LLM ARCHITECTURE · VISUAL REFERENCE',
   },
   {
-    number: '03', category: 'MEMORY & CONTEXT', name: 'MORE THAN THE MOMENT',
-    line: 'Context gives information meaning.',
-    connection: 'STATIC APEX is shaped around the idea that useful assistance depends on understanding relevant context, not just reacting to isolated words.',
-    visual: 'memory', credit: 'CONCEPT 03 · CONTEXT',
+    number: '03', category: 'TONY STARK', name: 'THINK LIKE A BUILDER',
+    line: 'Imagine it. Engineer it. Improve it.',
+    connection: 'Tony Stark represents the maker mindset: curiosity, experimentation, ambitious ideas and the determination to turn concepts into working technology. That spirit is a major inspiration behind STATIC APEX.',
+    visual: 'stark', credit: 'TONY STARK · MARVEL STUDIOS',
   },
   {
-    number: '04', category: 'SIGNAL & INFORMATION', name: 'FIND THE SIGNAL',
-    line: 'Less noise. More meaning.',
-    connection: 'The goal is not to overwhelm with information. It is to identify what matters and present it at the right moment.',
-    visual: 'signal', credit: 'CONCEPT 04 · INFORMATION',
+    number: '04', category: 'J.A.R.V.I.S.', name: 'A MORE NATURAL WAY TO INTERACT',
+    line: 'Technology should feel like a capable partner.',
+    connection: 'J.A.R.V.I.S. is the fictional reference point: an intelligent assistant that feels present, useful and seamlessly integrated. STATIC APEX is our own independent interpretation of that ambition.',
+    visual: 'jarvis', credit: 'J.A.R.V.I.S. · FILM INSPIRATION',
   },
   {
-    number: '05', category: 'HUMAN INTERACTION', name: 'TECHNOLOGY THAT FEELS NATURAL',
-    line: 'Powerful ideas. Thoughtful experiences.',
-    connection: 'The most impressive technology should still feel clear and approachable. The experience matters as much as the capability.',
-    visual: 'interface', credit: 'CONCEPT 05 · INTERACTION',
+    number: '05', category: 'THE BUILDER’S MINDSET', name: 'THINK BEYOND THE OBVIOUS',
+    line: 'Stay curious. Build carefully. Keep raising the standard.',
+    connection: 'The mindset behind this project is to question what exists, research before deciding, turn ambitious ideas into practical steps, and keep refining until the result feels right.',
+    visual: 'mindset', credit: 'THE MAKER MINDSET · CONCEPTUAL IMAGE',
   },
 ];
 
 function ApexVisual({ type }: { type: string }) {
-  const nodes = type === 'systems'
-    ? [[170,180],[330,120],[500,190],[630,330],[460,470],[250,430],[350,300]]
-    : type === 'memory'
-    ? [[190,210],[310,140],[500,160],[620,270],[530,450],[300,470],[400,310]]
-    : type === 'signal'
-    ? [[120,320],[230,260],[340,350],[450,210],[560,300],[680,250],[390,470]]
-    : type === 'interface'
-    ? [[180,160],[620,160],[180,470],[620,470],[400,315]]
-    : [[180,320],[270,200],[400,150],[530,200],[620,320],[530,440],[400,490],[270,440]];
+  const visuals: Record<string, { src: string; alt: string }> = {
+    intelligence: {
+      src: 'https://redmondmag.com/-/media/ECG/redmondmag/Images/IntroImages2024/AIsupercomputerdata1.jpg',
+      alt: 'A visualisation of an AI computing environment and neural network',
+    },
+    llms: {
+      src: 'https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AefC4dJ-xKWO6XJS3cvNGcg.png',
+      alt: 'Diagram illustrating the architecture of a large language model',
+    },
+    stark: {
+      src: 'https://cdn.marvel.com/content/2x/002irm_ons_inl_14.jpg',
+      alt: 'Tony Stark working on technology in his workshop',
+    },
+    jarvis: {
+      src: 'https://www.focus.it/site_stored/imgs/0004/047/jarvis.1020x680.jpg',
+      alt: 'Tony Stark interacting with a holographic JARVIS interface',
+    },
+    mindset: {
+      src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85',
+      alt: 'A focused technology workspace with a laptop and development tools',
+    },
+  };
+  const visual = visuals[type] ?? visuals.intelligence;
   return (
-    <svg viewBox="0 0 800 640" className="h-full w-full" role="img" aria-label={`Abstract ${type} illustration for STATIC APEX`}>
-      <defs>
-        <radialGradient id={`apex-glow-${type}`} cx="50%" cy="48%" r="58%">
-          <stop offset="0%" stopColor="#5BA9E8" stopOpacity=".34" />
-          <stop offset="58%" stopColor="#3B83C8" stopOpacity=".12" />
-          <stop offset="100%" stopColor="#DCEAF6" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`apex-core-${type}`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#163B62" /><stop offset="1" stopColor="#397FC2" />
-        </linearGradient>
-      </defs>
-      <rect width="800" height="640" fill="#EAF2F9" />
-      <rect width="800" height="640" fill={`url(#apex-glow-${type})`} />
-      <g stroke="#8EB4D4" strokeOpacity=".23" strokeWidth="1">
-        {Array.from({length: 17}, (_, i) => <line key={`v${i}`} x1={i*50} y1="0" x2={i*50} y2="640" />)}
-        {Array.from({length: 14}, (_, i) => <line key={`h${i}`} x1="0" y1={i*50} x2="800" y2={i*50} />)}
-      </g>
-      <g fill="none" stroke="#4C8FC5" strokeOpacity=".38">
-        <circle cx="400" cy="320" r="235" strokeDasharray="3 10" />
-        <circle cx="400" cy="320" r="175" />
-        <circle cx="400" cy="320" r="115" strokeDasharray="2 8" />
-      </g>
-      <g stroke="#397FC2" strokeOpacity=".48" strokeWidth="2">
-        {nodes.map(([x,y],i) => <line key={i} x1="400" y1="320" x2={x} y2={y} />)}
-        {nodes.map(([x,y],i) => <line key={`n${i}`} x1={x} y1={y} x2={nodes[(i+1)%nodes.length][0]} y2={nodes[(i+1)%nodes.length][1]} strokeOpacity=".22" />)}
-      </g>
-      <g>
-        {nodes.map(([x,y],i) => <g key={i}><circle cx={x} cy={y} r="13" fill="#DDF2FA" stroke="#3989C7" strokeWidth="2" /><circle cx={x} cy={y} r="4" fill="#35AEB9" /></g>)}
-      </g>
-      <circle cx="400" cy="320" r="66" fill="#6CC6D2" opacity=".14" />
-      <circle cx="400" cy="320" r="49" fill={`url(#apex-core-${type})`} stroke="#A8DDF0" strokeWidth="2" />
-      <path d="M400 286 432 350H417L400 316 383 350H368Z" fill="#EAF8FF" />
-      <path d="M389 337H411" stroke="#55D6D0" strokeWidth="5" strokeLinecap="round" />
-      <g fill="#39739F" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="3">
-        <text x="34" y="48">STATIC APEX / CONCEPT STUDY</text>
-        <text x="766" y="606" textAnchor="end">SYSTEMS · IDEAS · POSSIBILITY</text>
-      </g>
-    </svg>
+    <div className="relative h-full w-full overflow-hidden bg-[#DCEAF6]">
+      <img
+        src={visual.src}
+        alt={visual.alt}
+        className="absolute inset-0 h-full w-full object-cover"
+        loading={type === 'intelligence' ? 'eager' : 'lazy'}
+        referrerPolicy="no-referrer"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06172B]/75 via-[#06172B]/5 to-[#06172B]/10" />
+      <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2 sm:bottom-6 sm:left-6">
+        <span className="flex items-center gap-2 rounded-full border border-white/35 bg-[#071B30]/70 px-3 py-2 text-[9px] font-semibold tracking-[.16em] text-white backdrop-blur-md">
+          <Mark /> ST / PERSONAL MARK
+        </span>
+        <span className="flex items-center gap-2 rounded-full border border-white/35 bg-[#071B30]/70 px-3 py-2 text-[9px] font-semibold tracking-[.16em] text-white backdrop-blur-md">
+          <svg viewBox="0 0 32 32" className="h-4 w-4" aria-hidden="true">
+            <path d="M16 3 30 29H23L16 15 9 29H2Z" fill="#70D5D3" />
+            <path d="M11 21H21" stroke="#071B30" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+          STATIC APEX
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -196,7 +194,7 @@ function HorizontalInspirationGallery() {
           ))}
         </motion.div>
         <div className="pointer-events-none absolute bottom-5 left-6 right-6 flex items-center justify-between text-[9px] font-semibold tracking-[.2em] text-[#7189A2] sm:bottom-7 sm:left-10 sm:right-10">
-          <span>THE INSPIRATION SERIES</span>
+          <span>AI · IDEAS · INSPIRATION</span>
           <span>01 — 05</span>
         </div>
       </div>
@@ -314,7 +312,7 @@ export default function App() {
                     <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[.24em] text-[#4774A5]"><span className="h-1.5 w-1.5 rounded-full bg-[#36AFC0]" /> IDEAS THAT SHAPE STATIC APEX</p>
                     <h2 className="font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[.88] tracking-[-.075em]">STATIC <span className="text-[#397FC2]">APEX</span></h2>
                   </div>
-                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">A visual exploration of the ideas behind STATIC APEX — intelligence, connected systems, context, information and thoughtful human interaction.</p>
+                  <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">The inspirations behind STATIC APEX: modern AI, language models, Tony Stark’s builder mindset, the J.A.R.V.I.S. idea and the principles that shape how I approach building.</p>
                 </div>
               </Reveal>
 
