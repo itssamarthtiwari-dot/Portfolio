@@ -80,26 +80,32 @@ button {
   .agent-orbit { animation: none !important; }
 }
 
-/* Static Apex particle field */
+/* Static Apex motion field */
 .apex-orbit {
-  animation: apex-orbit-turn 34s linear infinite;
+  animation: apex-orbit-turn 42s linear infinite;
 }
 
 .apex-wave {
   transform-origin: 200px 200px;
-  animation: apex-wave-drift 8s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-.apex-wave-secondary {
-  animation-duration: 11s;
-  animation-direction: alternate-reverse;
-}
+.apex-wave-one { animation: apex-wave-drift 9s ease-in-out infinite alternate; }
+.apex-wave-two { animation: apex-wave-drift 12s ease-in-out infinite alternate-reverse; }
+.apex-wave-three { animation: apex-wave-drift 15s ease-in-out infinite alternate; }
 
 .apex-particles {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  animation: apex-orbit-turn 26s linear infinite;
+  animation: apex-orbit-turn 30s linear infinite;
+  will-change: transform;
+}
+
+.apex-particles-inner {
+  animation-duration: 39s;
+  animation-direction: reverse;
+  opacity: .72;
 }
 
 .apex-particles span {
@@ -120,7 +126,7 @@ button {
   height: 6px;
   margin: -3px;
   background: #8ac8ef;
-  opacity: .8;
+  opacity: .85;
 }
 
 .apex-particles span:nth-child(4n) {
@@ -135,8 +141,8 @@ button {
 }
 
 @keyframes apex-wave-drift {
-  from { transform: rotate(-4deg) scale(.98); }
-  to { transform: rotate(4deg) scale(1.025); }
+  from { transform: rotate(-3deg) scale(.985); }
+  to { transform: rotate(3deg) scale(1.02); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -145,5 +151,6 @@ button {
   .apex-wave,
   .apex-particles {
     animation: none !important;
+    will-change: auto;
   }
 }
