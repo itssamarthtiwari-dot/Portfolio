@@ -241,31 +241,38 @@ const AGENTS = [
   { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative partner for turning rough ideas into structured outlines, visual directions and first drafts.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio could help shape a brief, explore a few directions and prepare editable starting points for a human to refine.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
 ];
 
-function AgentCard({ agent, index }: { agent: (typeof AGENTS)[number]; index: number }) {
+function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
   const [expanded, setExpanded] = useState(false);
   const Icon = agent.icon;
   return (
-    <Reveal delay={index * 0.045}>
-      <motion.article layout whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-white/90 bg-white/90 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)]">
-        <div className={'relative overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-7'}>
-          <div aria-hidden className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-[#8bbce0]/30 transition-transform duration-700 group-hover:scale-125" />
-          <div aria-hidden className="absolute -right-2 top-8 h-20 w-20 rounded-full border border-dashed border-[#8bbce0]/40 agent-orbit" />
-          <div className="relative flex items-start justify-between gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/80 bg-white/75 text-[#438fc9] shadow-sm"><Icon size={22} /></div>
-            <span className="rounded-full border border-white/90 bg-white/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">{agent.status}</span>
-          </div>
-          <div className="relative mt-8 flex items-end justify-between gap-3">
-            <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#6694b5]">{agent.category}</p><h3 className="mt-1 font-display text-3xl font-semibold tracking-[-.05em] text-[#214968]">{agent.name}<span className="text-[#438fc9]">.</span></h3></div>
-            <span className="font-mono text-[10px] font-semibold tracking-[.12em] text-[#83a9c7]">{agent.code}</span>
-          </div>
+    <motion.article
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      layout
+      whileHover={{ y: -5 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      className="group flex h-full flex-col overflow-y-auto rounded-[1.6rem] border border-white/90 bg-white/95 shadow-[0_30px_90px_-42px_rgba(37,85,125,.38)]"
+    >
+      <div className={'relative shrink-0 overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-7'}>
+        <div aria-hidden className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-[#8bbce0]/30 transition-transform duration-700 group-hover:scale-125" />
+        <div aria-hidden className="absolute -right-2 top-8 h-20 w-20 rounded-full border border-dashed border-[#8bbce0]/40 agent-orbit" />
+        <div className="relative flex items-start justify-between gap-3">
+          <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/80 bg-white/75 text-[#438fc9] shadow-sm"><Icon size={22} /></div>
+          <span className="rounded-full border border-white/90 bg-white/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">{agent.status}</span>
         </div>
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <p className="text-sm leading-7 text-[#6a8195]">{agent.description}</p>
-          <div className="mt-5 flex flex-wrap gap-2">{agent.capabilities.map((capability) => <span key={capability} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}</div>
-          {expanded && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-5 space-y-4 overflow-hidden border-t border-[#e5eff7] pt-5"><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">What it could do</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.detail}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">Trust & control</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.safety}</p></div></motion.div>}
-          <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">{expanded ? 'Show less' : 'Explore agent'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} /></button>
+        <div className="relative mt-8 flex items-end justify-between gap-3">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#6694b5]">{agent.category}</p><h3 className="mt-1 font-display text-3xl font-semibold tracking-[-.05em] text-[#214968]">{agent.name}<span className="text-[#438fc9]">.</span></h3></div>
+          <span className="font-mono text-[10px] font-semibold tracking-[.12em] text-[#83a9c7]">{agent.code}</span>
         </div>
-      </motion.article>
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <p className="text-sm leading-7 text-[#6a8195]">{agent.description}</p>
+        <div className="mt-5 flex flex-wrap gap-2">{agent.capabilities.map((capability) => <span key={capability} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}</div>
+        {expanded && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-5 space-y-4 overflow-hidden border-t border-[#e5eff7] pt-5"><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">What it could do</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.detail}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">Trust & control</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.safety}</p></div></motion.div>}
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">{expanded ? 'Show less' : 'Explore agent'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} /></button>
+      </div>
+    </motion.article>
   );
 }
 
@@ -277,7 +284,7 @@ function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[
   return (
     <motion.div className="flex h-[100svh] w-screen shrink-0 items-center justify-center px-5 pb-8 pt-24 sm:px-10 sm:pt-20" style={{ scale, opacity, y }}>
       <div className="h-[min(74svh,690px)] w-[min(88vw,860px)]">
-        <AgentCard agent={agent} index={index} />
+        <AgentCard agent={agent} />
       </div>
     </motion.div>
   );
