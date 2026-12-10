@@ -16,6 +16,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { CONTACT, FOCUS_AREAS } from '@/lib/data';
+import BrandMark from '@/components/ui/BrandMark';
 
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
@@ -69,9 +70,11 @@ function Header() {
         <a
           href="/"
           onClick={closeMenu}
-          className="font-display text-sm font-bold tracking-[-.04em] text-[#173b5b]"
+          aria-label="Samarth Tiwari home"
+          className="group flex items-center gap-3 rounded-xl font-display text-sm font-bold tracking-[-.04em] text-[#173b5b]"
         >
-          Samarth Tiwari<span className="text-[#438fc9]">.</span>
+          <BrandMark tileClassName="h-10 w-10 rounded-xl" />
+          <span>Samarth Tiwari<span className="text-[#438fc9]">.</span></span>
         </a>
 
         <div className="hidden items-center gap-2 rounded-xl border border-[#dceaf5] bg-[#f7fbff]/80 p-1 md:flex">
