@@ -4,22 +4,19 @@ import {
   ArrowRight,
   ArrowUpRight,
   BrainCircuit,
+  Code2,
   Compass,
-  Lightbulb,
+  Github,
   Mail,
   Menu,
-  X,
-  Youtube,
-  Github,
-  ExternalLink,
-  Globe2,
-  Code2,
   Sparkles,
-  BookOpen,
+  Youtube,
+  X,
 } from 'lucide-react';
-import { CONTACT, FOCUS_AREAS } from '@/lib/data';
 import BrandMark from '@/components/ui/BrandMark';
 
+const EMAIL = 'getsamarthtiwari@gmail.com';
+const GITHUB_URL = 'https://github.com/itssamarthtiwari-dot/Portfolio';
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
@@ -40,20 +37,20 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-function Eyebrow({ children }: { children: ReactNode }) {
+function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className="mb-4 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#438fc9]">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#65a9d9] shadow-[0_0_0_4px_rgba(101,169,217,.12)]" />
+    <p className={"mb-4 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] " + (light ? "text-[#d7efff]" : "text-[#438fc9]")}>
+      <span className="h-1.5 w-1.5 rounded-full bg-[#65a9d9]" />
       {children}
     </p>
   );
@@ -61,7 +58,6 @@ function Eyebrow({ children }: { children: ReactNode }) {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-7">
@@ -71,9 +67,9 @@ function Header() {
       >
         <a
           href="/"
-          onClick={closeMenu}
+          onClick={() => setMenuOpen(false)}
           aria-label="Samarth Tiwari home"
-          className="group flex items-center gap-3 rounded-xl font-display text-sm font-bold tracking-[-.04em] text-[#173b5b]"
+          className="flex items-center gap-3 rounded-xl font-display text-sm font-bold tracking-[-.04em] text-[#173b5b]"
         >
           <BrandMark tileClassName="h-10 w-10 rounded-xl" />
           <span>Samarth Tiwari<span className="text-[#438fc9]">.</span></span>
@@ -82,9 +78,11 @@ function Header() {
         <div className="hidden items-center gap-2 rounded-xl border border-[#dceaf5] bg-[#f7fbff]/80 p-1 md:flex">
           {navigation.map((item) => (
             <a
-              key={item.href}
+              key={item.label}
               href={item.href}
-              className={`rounded-lg px-4 py-2.5 text-xs font-semibold transition ${item.label === 'Contact' ? 'bg-[#244d70] text-white shadow-sm hover:bg-[#286b9f]' : 'text-[#617b91] hover:bg-white hover:text-[#286b9f]'}`}
+              className={item.label === 'Contact'
+                ? 'rounded-lg bg-[#244d70] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#286b9f]'
+                : 'rounded-lg px-4 py-2.5 text-xs font-semibold text-[#617b91] transition hover:bg-white hover:text-[#286b9f]'}
             >
               {item.label}
             </a>
@@ -104,15 +102,12 @@ function Header() {
       </nav>
 
       {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white bg-white/95 p-4 shadow-xl backdrop-blur-xl md:hidden"
-        >
+        <div id="mobile-menu" className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white bg-white/95 p-4 shadow-xl backdrop-blur-xl md:hidden">
           {navigation.map((item) => (
             <a
-              key={item.href}
+              key={item.label}
               href={item.href}
-              onClick={closeMenu}
+              onClick={() => setMenuOpen(false)}
               className="block border-b border-[#e8f0f7] px-2 py-3.5 text-sm font-medium text-[#355873] last:border-0"
             >
               {item.label}
@@ -126,106 +121,60 @@ function Header() {
 
 function Hero() {
   return (
-    <section
-      id="home"
-      className="relative isolate flex min-h-[min(820px,100svh)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12"
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_38%,rgba(173,218,248,.5),transparent_38%),linear-gradient(125deg,#fff_0%,#f5faff_45%,#e8f5ff_100%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute -right-36 top-24 -z-10 h-96 w-96 rounded-full border border-[#9cc9e8]/20"
-      />
-      <div
-        aria-hidden
-        className="absolute -right-20 top-40 -z-10 h-64 w-64 rounded-full border border-[#9cc9e8]/25"
-      />
-
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+    <section id="home" className="relative isolate flex min-h-[min(760px,100svh)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_38%,rgba(173,218,248,.48),transparent_38%),linear-gradient(125deg,#fff_0%,#f5faff_48%,#e8f5ff_100%)]" />
+      <div aria-hidden className="absolute -right-28 top-28 -z-10 h-80 w-80 rounded-full border border-[#9cc9e8]/25" />
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
         <div>
-          <Reveal>
-            <Eyebrow>A personal space for ideas</Eyebrow>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="max-w-[700px] font-display text-[clamp(3.6rem,8vw,6.9rem)] font-semibold leading-[.94] tracking-[-.085em] text-[#173b5b]">
-              Hello, I’m
+          <Reveal><Eyebrow>Student · Curious by nature</Eyebrow></Reveal>
+          <Reveal delay={0.04}>
+            <h1 className="max-w-[720px] font-display text-[clamp(3.5rem,8vw,6.8rem)] font-semibold leading-[.94] tracking-[-.085em] text-[#173b5b]">
+              Learning by
               <br />
-              Samarth<span className="text-[#438fc9]">.</span>
+              <span className="text-[#438fc9]">building.</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.09}>
             <p className="mt-7 max-w-[560px] text-base leading-[1.9] text-[#587187] sm:text-lg">
-              I’m curious about artificial intelligence, technology and creative
-              problem-solving. I enjoy learning how things work, exploring new
-              perspectives and following ideas wherever they lead.
+              I’m Samarth Tiwari. I’m interested in technology, artificial intelligence and thoughtful digital experiences. This is where I share what I’m exploring and the projects I’m working on.
             </p>
           </Reveal>
-          <Reveal delay={0.15}>
+          <Reveal delay={0.14}>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a
-                href="/about"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_-15px_rgba(36,77,112,.55)] transition hover:-translate-y-0.5 hover:bg-[#286b9f]"
-              >
-                Get to know me <ArrowUpRight size={15} />
+              <a href="#work" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_-15px_rgba(36,77,112,.55)] transition hover:-translate-y-0.5 hover:bg-[#286b9f]">
+                See my work <ArrowRight size={15} />
               </a>
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e] transition hover:bg-white"
-              >
-                <Youtube size={16} /> YouTube <ArrowUpRight size={14} />
+              <a href="/about" className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e] transition hover:bg-white">
+                A little about me <ArrowUpRight size={14} />
               </a>
             </div>
           </Reveal>
-          <Reveal delay={0.2}>
-            <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#b7d5eb]/70 pt-5 text-[11px] font-semibold text-[#6b8499]">
-              <span>Artificial intelligence</span>
+          <Reveal delay={0.19}>
+            <div className="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#b7d5eb]/70 pt-5 text-[11px] font-semibold text-[#6b8499]">
               <span>Technology</span>
-              <span>Creative thinking</span>
+              <span>AI</span>
+              <span>Web &amp; design</span>
             </div>
           </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="mx-auto w-full max-w-[430px]">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/90 bg-[linear-gradient(145deg,rgba(255,255,255,.94),rgba(220,239,253,.94))] p-7 shadow-[0_30px_80px_-52px_rgba(34,91,137,.38)] sm:p-9">
-            <div
-              aria-hidden
-              className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#83b8df]/30"
-            />
-            <div
-              aria-hidden
-              className="absolute -right-5 -top-9 h-44 w-44 rounded-full border border-[#83b8df]/35"
-            />
+        <Reveal delay={0.1} className="mx-auto w-full max-w-[390px]">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/90 bg-[linear-gradient(145deg,rgba(255,255,255,.96),rgba(220,239,253,.94))] p-7 shadow-[0_30px_80px_-52px_rgba(34,91,137,.38)] sm:p-9">
+            <div aria-hidden className="absolute -right-12 -top-16 h-56 w-56 rounded-full border border-[#83b8df]/35" />
             <div className="relative flex items-center justify-between border-b border-[#b9d7ec]/70 pb-5">
-              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-[#6686a0]">
-                A curious mind
-              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-[#6686a0]">Personal workspace</span>
               <Sparkles size={16} className="text-[#438fc9]" />
             </div>
-
-            <div className="relative flex min-h-[260px] flex-col justify-center py-9">
-              <div aria-label="ST monogram" className="font-display text-[clamp(8rem,19vw,11rem)] font-semibold leading-[.78] tracking-[-.13em] text-[#397fb4]">
+            <div className="relative flex min-h-[245px] flex-col justify-center py-8">
+              <div aria-label="ST monogram" className="font-display text-[clamp(8rem,19vw,10rem)] font-semibold leading-[.78] tracking-[-.13em] text-[#397fb4]">
                 S<span className="text-[#9bcbed]">T.</span>
               </div>
               <p className="mt-7 max-w-[245px] text-sm leading-6 text-[#58758d]">
-                Learning, questioning and finding new ways to look at the world.
+                Curious about how things work. Interested in making useful things.
               </p>
             </div>
-
-            <div className="relative grid grid-cols-3 gap-2 border-t border-[#b9d7ec]/70 pt-5">
-              {[
-                { label: 'Learn', icon: BookOpen },
-                { label: 'Explore', icon: Compass },
-                { label: 'Imagine', icon: Lightbulb },
-              ].map(({ label, icon: Icon }) => (
-                <div key={label} className="flex items-center gap-1.5 text-[10px] font-semibold text-[#6686a0]">
-                  <Icon size={13} className="text-[#438fc9]" />
-                  {label}
-                </div>
-              ))}
+            <div className="relative flex items-center justify-between border-t border-[#b9d7ec]/70 pt-5 text-[10px] font-semibold text-[#6686a0]">
+              <span>Explore</span><span>Learn</span><span>Create</span>
             </div>
           </div>
         </Reveal>
@@ -234,334 +183,33 @@ function Hero() {
   );
 }
 
-function About() {
-  const principles = [
-    {
-      number: '01',
-      title: 'Stay curious',
-      description: 'Ask questions and keep an open mind.',
-    },
-    {
-      number: '02',
-      title: 'Explore deeply',
-      description: 'Look beyond the surface of an idea.',
-    },
-    {
-      number: '03',
-      title: 'Keep learning',
-      description: 'Let new perspectives shape better thinking.',
-    },
-  ];
-
-  return (
-    <section id="about" className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.82fr_1.18fr] lg:gap-24">
-        <Reveal>
-          <Eyebrow>About me</Eyebrow>
-          <h2 className="max-w-sm font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-            Interested in how ideas become <span className="font-serif font-normal italic text-[#438fc9]">possibilities.</span>
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="max-w-2xl">
-            <div className="space-y-5 text-[15px] leading-[1.9] text-[#587187]">
-              <p>
-                I’m Samarth Tiwari. My interests sit around artificial intelligence,
-                technology, creativity and entrepreneurship.
-              </p>
-              <p>
-                I like understanding how things work, exploring new tools and
-                looking at problems from different angles. I’m especially
-                interested in the space where thoughtful ideas meet practical
-                possibilities.
-              </p>
-              <p>
-                This website is a small window into the subjects I enjoy exploring
-                and the questions that keep me curious.
-              </p>
-            </div>
-
-            <div className="mt-9 grid gap-3 sm:grid-cols-3">
-              {principles.map((item) => (
-                <div
-                  key={item.number}
-                  className="rounded-2xl border border-[#d9eaf6] bg-white/65 p-4"
-                >
-                  <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">
-                    {item.number}
-                  </span>
-                  <h3 className="mt-3 font-display text-sm font-semibold text-[#244968]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-[11px] leading-5 text-[#71889c]">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Interests() {
-  const icons = [BrainCircuit, Globe2, Lightbulb, Compass, Code2];
-
-  return (
-    <section
-      id="thoughts"
-      className="relative px-6 py-24 sm:px-10 sm:py-28 lg:px-12"
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]"
-      />
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Eyebrow>Notes from an open mind</Eyebrow>
-              <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-                Thoughts &amp; questions<span className="text-[#438fc9]">.</span>
-              </h2>
-            </div>
-            <p className="max-w-xs text-sm leading-6 text-[#6b8499]">
-              A living collection of subjects I’m exploring, questions I’m asking and ideas I’m still working through.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {FOCUS_AREAS.map((area, index) => {
-            const Icon = icons[index % icons.length];
-            return (
-              <Reveal key={area.title} delay={index * 0.05}>
-                <article className="group h-full rounded-2xl border border-white/90 bg-white/75 p-6 shadow-[0_12px_35px_-28px_rgba(37,85,125,.22)] transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_20px_45px_-30px_rgba(37,85,125,.28)]">
-                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9] transition group-hover:bg-[#dceefb]">
-                    <Icon size={20} strokeWidth={1.7} />
-                  </div>
-                  <h3 className="mt-6 font-display text-lg font-semibold tracking-[-.03em] text-[#214968]">
-                    {area.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">
-                    {area.description}
-                  </p>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <div className="mt-16 border-t border-[#d7e8f5] pt-10">
-          <Reveal>
-            <Eyebrow>Questions I keep coming back to</Eyebrow>
-            <h3 className="font-display text-2xl font-semibold tracking-[-.045em] text-[#214968] sm:text-3xl">A few open tabs in my mind.</h3>
-          </Reveal>
-          <div className="mt-7 grid gap-3 md:grid-cols-3">
-            {[
-              { number: '01', title: 'What makes technology useful?', body: 'The most interesting tools are not just impressive. They help people do something meaningful, clearly and thoughtfully.' },
-              { number: '02', title: 'Learning by making', body: 'A project can turn a vague question into something concrete. Trying, reviewing and improving is part of understanding.' },
-              { number: '03', title: 'Ideas need iteration', body: 'A first version is a starting point, not a final answer. Good work often comes from noticing what is missing and refining it.' },
-            ].map((note, index) => (
-              <Reveal key={note.number} delay={index * 0.05}>
-                <article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-6">
-                  <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">{note.number} / FIELD NOTE</span>
-                  <h4 className="mt-5 font-display text-lg font-semibold text-[#214968]">{note.title}</h4>
-                  <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{note.body}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-          <p className="mt-5 text-xs text-[#7890a5]">These are evolving notes, not finished essays. I’ll add more as my thinking develops.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StudentSection() {
-  const highlights = [
-    {
-      number: '01',
-      title: 'Learning the fundamentals',
-      description: 'Building a strong foundation through curiosity, questions and consistent learning.',
-      icon: BookOpen,
-    },
-    {
-      number: '02',
-      title: 'Exploring what’s next',
-      description: 'Discovering ideas across AI, technology, creativity and entrepreneurship.',
-      icon: Compass,
-    },
-    {
-      number: '03',
-      title: 'Creating and sharing',
-      description: 'Using this website and my YouTube channel as spaces to express ideas and learn by doing.',
-      icon: Lightbulb,
-    },
-  ];
-
-  return (
-    <section id="journey" className="relative px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]" />
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <Eyebrow>Where I am right now</Eyebrow>
-          <div className="grid gap-5 md:grid-cols-[.9fr_1.1fr] md:items-end">
-            <h2 className="max-w-lg font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-              A student with a mind full of <span className="font-serif font-normal italic text-[#438fc9]">questions.</span>
-            </h2>
-            <p className="max-w-xl text-sm leading-7 text-[#607a91]">
-              I’m at the beginning of a long learning journey. Rather than listing
-              awards or achievements that don’t tell the full story, I’d rather
-              share what I’m learning, what I’m curious about and how I’m growing.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 grid gap-3 md:grid-cols-3">
-          {highlights.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.number} delay={index * 0.06}>
-                <article className="h-full rounded-2xl border border-white/90 bg-white/80 p-6 shadow-[0_12px_35px_-28px_rgba(37,85,125,.22)]">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">{item.number}</span>
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]">
-                      <Icon size={18} strokeWidth={1.7} />
-                    </div>
-                  </div>
-                  <h3 className="mt-6 font-display text-lg font-semibold tracking-[-.03em] text-[#214968]">{item.title}</h3>
-                  <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-        <p className="mt-6 text-xs leading-6 text-[#7890a5]">
-          This is a snapshot of my journey so far — there’s plenty more to learn and discover.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-const CAPABILITIES = [
-  {
-    number: '01',
-    title: 'AI & emerging technology',
-    description: 'Exploring artificial intelligence, language models and how emerging tools can turn ideas into useful experiences.',
-    icon: BrainCircuit,
-    tag: 'Exploring',
-  },
-  {
-    number: '02',
-    title: 'Web design & digital experiences',
-    description: 'Planning and shaping responsive websites, visual identities, page layouts and thoughtful user experiences.',
-    icon: Globe2,
-    tag: 'Building',
-  },
-  {
-    number: '03',
-    title: 'Creative problem-solving',
-    description: 'Breaking ideas down, trying different approaches and looking for clear, practical ways forward.',
-    icon: Lightbulb,
-    tag: 'Developing',
-  },
-  {
-    number: '04',
-    title: 'Research & self-directed learning',
-    description: 'Learning independently, asking questions and connecting ideas across different areas of technology.',
-    icon: BookOpen,
-    tag: 'Practising',
-  },
-  {
-    number: '05',
-    title: 'Product & brand thinking',
-    description: 'Exploring how a concept can become a coherent digital project, from its purpose and identity to its interface.',
-    icon: Compass,
-    tag: 'Exploring',
-  },
+const FOCUS = [
+  { icon: BrainCircuit, title: 'AI & intelligent tools', description: 'Understanding what AI can do, where it helps and how to use it thoughtfully.' },
+  { icon: Code2, title: 'Building for the web', description: 'Learning how websites are structured, designed and made to work across devices.' },
+  { icon: Compass, title: 'Design & product thinking', description: 'Exploring how clear ideas become simple, useful digital experiences.' },
 ];
 
-const SELECTED_WORK = [
-  {
-    number: '01',
-    title: 'Personal portfolio',
-    category: 'Website · Ongoing',
-    description: 'Designed and iterated on my own digital space to bring together my interests, projects and learning journey.',
-    status: 'Ongoing',
-    icon: Globe2,
-    href: 'https://samarthtiwari.com',
-    action: 'Visit website',
-  },
-  {
-    number: '02',
-    title: 'Static Apex',
-    category: 'Concept · In development',
-    description: 'Exploring a futuristic AI-inspired concept and developing its visual direction and identity.',
-    status: 'In development',
-    icon: BrainCircuit,
-    href: '/static-apex',
-    action: 'Explore concept',
-  },
-  {
-    number: '03',
-    title: 'ST visual identity',
-    category: 'Branding · Personal project',
-    description: 'Creating a recognisable ST monogram and a consistent visual language for my online presence.',
-    status: 'Created',
-    icon: Sparkles,
-    href: '/icon.svg',
-    action: 'View brand mark',
-  },
-  {
-    number: '04',
-    title: 'YouTube presence',
-    category: 'Content · Online',
-    description: 'Building an online space to share and explore ideas beyond this website.',
-    status: 'Online',
-    icon: Youtube,
-    href: YOUTUBE_URL,
-    action: 'Visit channel',
-  },
-];
-
-function Capabilities() {
+function FocusSection() {
   return (
-    <section id="capabilities" className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
+    <section className="px-6 py-20 sm:px-10 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="mb-10 grid gap-5 md:grid-cols-[1fr_.8fr] md:items-end">
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>What I’m building</Eyebrow>
-              <h2 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-                Capabilities &amp; interests<span className="text-[#438fc9]">.</span>
-              </h2>
+              <Eyebrow>What I’m exploring</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Areas of curiosity<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-md text-sm leading-7 text-[#607a91]">
-              Skills I’m actively exploring and developing through curiosity,
-              personal projects and hands-on learning.
-            </p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Not a list of expert claims—just the subjects I’m actively interested in learning more about.</p>
           </div>
         </Reveal>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {CAPABILITIES.map((item, index) => {
+        <div className="grid gap-3 md:grid-cols-3">
+          {FOCUS.map((item, index) => {
             const Icon = item.icon;
             return (
-              <Reveal key={item.number} delay={index * 0.045}>
-                <article className="group h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-[#a9d0ed] hover:shadow-[0_20px_45px_-32px_rgba(37,85,125,.3)]">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">{item.number}</span>
-                    <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.12em] text-[#5886a9]">{item.tag}</span>
-                  </div>
-                  <div className="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9] transition group-hover:bg-[#dceefb]">
-                    <Icon size={20} strokeWidth={1.7} />
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-semibold tracking-[-.03em] text-[#214968]">{item.title}</h3>
+              <Reveal key={item.title} delay={index * 0.05}>
+                <article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-6 transition hover:-translate-y-1 hover:border-[#a9d0ed] hover:shadow-[0_20px_45px_-32px_rgba(37,85,125,.3)]">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]"><Icon size={20} /></div>
+                  <h3 className="mt-5 font-display text-lg font-semibold text-[#214968]">{item.title}</h3>
                   <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
                 </article>
               </Reveal>
@@ -575,78 +223,89 @@ function Capabilities() {
 
 function SelectedWork() {
   return (
-    <section id="work" className="relative px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
+    <section id="work" className="relative px-6 py-20 sm:px-10 lg:px-12">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]" />
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Selected work &amp; initiatives</Eyebrow>
-              <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-                Things I’ve been working on<span className="text-[#438fc9]">.</span>
-              </h2>
+              <Eyebrow>Work in progress</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A couple of things I’m making<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">
-              A snapshot of the projects and creative directions taking shape.
-            </p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">A short list of real projects, not filler cards.</p>
           </div>
         </Reveal>
-        <div className="grid gap-3 md:grid-cols-2">
-          {SELECTED_WORK.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.number} delay={index * 0.05}>
-                <article className="group flex h-full flex-col rounded-2xl border border-white/90 bg-white/85 p-6 shadow-[0_12px_35px_-28px_rgba(37,85,125,.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_-30px_rgba(37,85,125,.28)] sm:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]">
-                      <Icon size={20} strokeWidth={1.7} />
-                    </div>
-                    <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.12em] text-[#5886a9]">{item.status}</span>
-                  </div>
-                  <p className="mt-6 text-[10px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">{item.category}</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-.035em] text-[#214968]">{item.title}</h3>
-                  <p className="mt-2 max-w-lg text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
-                  <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined} className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#397fb4] transition hover:gap-3">
-                    {item.action} <ExternalLink size={13} />
-                  </a>
-                </article>
-              </Reveal>
-            );
-          })}
+        <div className="grid gap-4 md:grid-cols-2">
+          <Reveal>
+            <article className="flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/90 p-7 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)] sm:p-8">
+              <div className="flex items-center justify-between">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><Code2 size={22} /></div>
+                <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">Live website</span>
+              </div>
+              <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Personal project</p>
+              <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">This portfolio</h3>
+              <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">A website I’m designing and improving as a place to introduce myself, document what I’m learning and share the projects I make.</p>
+              <dl className="mt-6 grid gap-4 border-t border-[#e5eff7] pt-5 sm:grid-cols-2">
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">My contribution</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Planning, visual design, frontend implementation and iteration.</dd></div>
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">What I’m practising</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Responsive layouts, accessible navigation, page structure and motion.</dd></div>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'].map((tag) => <span key={tag} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{tag}</span>)}
+              </div>
+              <div className="mt-auto flex flex-wrap gap-3 pt-7">
+                <a href="https://samarthtiwari.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f]">Visit website <ArrowUpRight size={14} /></a>
+                <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] px-4 py-3 text-xs font-semibold text-[#315d7e] transition hover:bg-[#f4faff]"><Github size={14} /> Source code</a>
+              </div>
+            </article>
+          </Reveal>
+          <Reveal delay={0.07}>
+            <article className="flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/90 p-7 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)] sm:p-8">
+              <div className="flex items-center justify-between">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
+                <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">Early concept</span>
+              </div>
+              <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration</p>
+              <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
+              <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">An early concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language. It is still taking shape.</p>
+              <dl className="mt-6 grid gap-4 border-t border-[#e5eff7] pt-5 sm:grid-cols-2">
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">Current focus</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">A blue animated wave, orbiting particles and a clear visual identity.</dd></div>
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">Project stage</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Visual concept only; the wider idea is not being presented as a finished product.</dd></div>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {['Concept design', 'SVG', 'CSS animation', 'Visual exploration'].map((tag) => <span key={tag} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{tag}</span>)}
+              </div>
+              <div className="mt-auto flex flex-wrap gap-3 pt-7">
+                <a href="/static-apex" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f]">View concept <ArrowRight size={14} /></a>
+              </div>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>
   );
 }
 
-function Milestones() {
-  const items = [
-    { date: '01', title: 'Started a personal portfolio', detail: 'Created a home for my interests, work in progress and learning journey.' },
-    { date: '02', title: 'Developed an ST visual identity', detail: 'Built a simple monogram and carried the visual language across the website.' },
-    { date: '03', title: 'Exploring Static Apex', detail: 'Started shaping an independent concept and its visual direction.' },
+function BuildProcess() {
+  const steps = [
+    { number: '01', title: 'Understand', description: 'Start with the purpose, the people it should help and the problem worth solving.' },
+    { number: '02', title: 'Make a first version', description: 'Turn the idea into a small, working experience instead of adding features without a reason.' },
+    { number: '03', title: 'Review and refine', description: 'Check the details, test different screen sizes, listen to feedback and improve what matters.' },
   ];
-
   return (
-    <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
+    <section className="px-6 py-20 sm:px-10 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <Eyebrow>Progress over trophies</Eyebrow>
-          <div className="grid gap-5 md:grid-cols-[.9fr_1.1fr] md:items-end">
-            <h2 className="max-w-lg font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-              Small steps. <span className="font-serif font-normal italic text-[#438fc9]">Real progress.</span>
-            </h2>
-            <p className="max-w-xl text-sm leading-7 text-[#607a91]">
-              A few genuine milestones from my learning and building journey so far. I’d rather share real progress than fill this space with awards or claims that don’t belong here.
-            </p>
-          </div>
+          <Eyebrow>From idea to iteration</Eyebrow>
+          <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">How I approach building<span className="text-[#438fc9]">.</span></h2>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">A simple process I’m practising with personal projects—focused on usefulness, clarity and steady improvement.</p>
         </Reveal>
         <div className="mt-9 grid gap-3 md:grid-cols-3">
-          {items.map((item, index) => (
-            <Reveal key={item.date} delay={index * 0.05}>
+          {steps.map((step, index) => (
+            <Reveal key={step.number} delay={index * 0.05}>
               <article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6">
-                <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">MILESTONE {item.date}</span>
-                <h3 className="mt-5 font-display text-lg font-semibold text-[#214968]">{item.title}</h3>
-                <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{item.detail}</p>
+                <span className="font-display text-sm font-semibold tracking-[.12em] text-[#8bb8d8]">{step.number}</span>
+                <h3 className="mt-5 font-display text-xl font-semibold text-[#214968]">{step.title}</h3>
+                <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{step.description}</p>
               </article>
             </Reveal>
           ))}
@@ -656,26 +315,148 @@ function Milestones() {
   );
 }
 
-function StaticApex() {
-  const particles = Array.from({ length: 32 }, (_, index) => (index * 360) / 32);
+function Contact() {
+  return (
+    <section id="contact" className="px-6 pb-8 pt-20 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/90 bg-[linear-gradient(120deg,#1c3852,#294e70_68%,#386b91)] p-8 shadow-[0_25px_75px_-45px_rgba(25,65,99,.3)] sm:p-12 lg:p-14">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-9 md:flex-row md:items-end">
+            <div>
+              <Eyebrow light>Contact</Eyebrow>
+              <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-white sm:text-5xl">Let’s talk about<br />something interesting<span className="text-[#b9e1ff]">.</span></h2>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">Have a question, a thoughtful idea or feedback about a project? You can reach me here.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={'mailto:' + EMAIL} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[#244d70] transition hover:-translate-y-0.5 hover:bg-[#eaf5fd]"><Mail size={15} /> Email me</a>
+              <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/20"><Youtube size={16} /> YouTube <ArrowUpRight size={13} /></a>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
+function Footer() {
+  return (
+    <footer className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-7 text-xs text-[#7890a5] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
+      <a href="/" className="font-display text-sm font-semibold text-[#315b7d]">Samarth Tiwari<span className="text-[#438fc9]">.</span></a>
+      <span>© {new Date().getFullYear()} Samarth Tiwari</span>
+      <div className="flex flex-wrap gap-4">
+        <a href="https://github.com/itssamarthtiwari-dot" target="_blank" rel="noreferrer" className="transition hover:text-[#286b9f]">GitHub <ArrowUpRight className="ml-1 inline" size={12} /></a>
+        <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="transition hover:text-[#286b9f]">YouTube <ArrowUpRight className="ml-1 inline" size={12} /></a>
+      </div>
+    </footer>
+  );
+}
+
+function AboutPage() {
+  return (
+    <main id="main-content" className="relative min-h-screen px-6 pb-16 pt-36 sm:px-10 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#fff_0%,#f2f9ff_55%,#e7f4ff_100%)]" />
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <Eyebrow>A little context</Eyebrow>
+          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">I’m Samarth.<br /><span className="text-[#438fc9]">Still learning. Always curious.</span></h1>
+          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m a student interested in technology, artificial intelligence and the way digital products are designed. I enjoy exploring how things work, trying ideas and learning through projects.</p>
+        </Reveal>
+        <div className="mt-16 grid gap-10 border-t border-[#cfe2f1] pt-10 md:grid-cols-[.8fr_1.2fr]">
+          <Reveal>
+            <Eyebrow>What matters to me</Eyebrow>
+            <h2 className="font-display text-3xl font-semibold tracking-[-.055em] text-[#214968]">Curiosity first.<br />Progress through practice.</h2>
+          </Reveal>
+          <Reveal delay={0.07}>
+            <div className="space-y-5 text-sm leading-7 text-[#607a91]">
+              <p>I don’t want this site to be a collection of inflated titles or claims. I’d rather show what I’m exploring, what I’ve made and how the work develops over time.</p>
+              <p>Right now, this portfolio is one of my main ways to practise: planning a clear experience, shaping its visual identity, building the pages and improving the details.</p>
+              <p>My interests will keep changing as I learn. This page should reflect that honestly.</p>
+            </div>
+          </Reveal>
+        </div>
+        <div className="mt-16">
+          <Reveal><Eyebrow>Current areas of exploration</Eyebrow></Reveal>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {FOCUS.map((item, index) => {
+              const Icon = item.icon;
+              return <Reveal key={item.title} delay={index * 0.05}><article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-5"><Icon size={19} className="text-[#438fc9]" /><h3 className="mt-4 font-display text-base font-semibold text-[#214968]">{item.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{item.description}</p></article></Reveal>;
+            })}
+          </div>
+        </div>
+        <div className="mt-14 flex flex-wrap gap-3">
+          <a href="/#work" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#286b9f]">See current projects <ArrowRight size={15} /></a>
+          <a href={'mailto:' + EMAIL} className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e]">Get in touch <Mail size={14} /></a>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+const NOTES = [
+  {
+    number: '01',
+    title: 'A portfolio should show the work',
+    body: 'A personal website is more useful when it makes the projects easy to find, explains what each one is and gives visitors a working link to explore further.',
+    takeaway: 'Keep the project list short, specific and connected to real work.',
+  },
+  {
+    number: '02',
+    title: 'Visual consistency is part of usability',
+    body: 'Colours, spacing and navigation should feel related from page to page. A design can be expressive without making every section compete for attention.',
+    takeaway: 'Use one visual system and let the content do the talking.',
+  },
+  {
+    number: '03',
+    title: 'A first version is a starting point',
+    body: 'Building this site has made iteration feel practical: notice what is confusing, remove what adds little value, then improve the parts people actually use.',
+    takeaway: 'Improve with a reason, not just to add more effects.',
+  },
+];
+
+function ThoughtsPage() {
+  return (
+    <main id="main-content" className="relative min-h-screen px-6 pb-16 pt-36 sm:px-10 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#fff_0%,#f2f9ff_55%,#e7f4ff_100%)]" />
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <Eyebrow>Notes from the process</Eyebrow>
+          <h1 className="font-display text-5xl font-semibold tracking-[-.075em] text-[#173b5b] sm:text-7xl">Thoughts &amp; <span className="text-[#438fc9]">notes.</span></h1>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">A few practical ideas I’m learning while exploring technology and building this portfolio. These are working notes, not expert advice or finished essays.</p>
+        </Reveal>
+        <div className="mt-14 space-y-4">
+          {NOTES.map((note, index) => (
+            <Reveal key={note.number} delay={index * 0.05}>
+              <article className="grid gap-5 rounded-2xl border border-[#d9eaf6] bg-white/85 p-6 sm:grid-cols-[70px_1fr] sm:p-8">
+                <span className="font-display text-2xl font-semibold tracking-[-.05em] text-[#8bb8d8]">{note.number}</span>
+                <div>
+                  <h2 className="font-display text-xl font-semibold tracking-[-.035em] text-[#214968] sm:text-2xl">{note.title}</h2>
+                  <p className="mt-3 max-w-3xl text-sm leading-7 text-[#6a8195]">{note.body}</p>
+                  <p className="mt-5 border-l-2 border-[#78b4df] pl-4 text-xs font-semibold leading-6 text-[#426f91]">{note.takeaway}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-7 text-xs text-[#7890a5]">I’ll add to these notes as I have more real things to share.</p>
+      </div>
+    </main>
+  );
+}
+
+function StaticApexPage() {
+  const particles = Array.from({ length: 32 }, (_, index) => (index * 360) / 32);
   return (
     <main id="main-content" className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_42%,rgba(173,218,248,.5),transparent_42%),linear-gradient(125deg,#fff_0%,#f5faff_55%,#e8f5ff_100%)]" />
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[.9fr_1.1fr]">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
         <Reveal>
-          <Eyebrow>A concept in progress</Eyebrow>
+          <Eyebrow>Early concept</Eyebrow>
           <h1 className="font-display text-5xl font-semibold leading-[.98] tracking-[-.075em] text-[#173b5b] sm:text-7xl">Static Apex<span className="text-[#438fc9]">.</span></h1>
-          <p className="mt-7 max-w-lg text-base leading-8 text-[#587187]">
-            An independent concept taking shape around a simple question: how can intelligent technology feel more intuitive? I’m exploring the idea and its visual identity before sharing more.
-          </p>
+          <p className="mt-7 max-w-lg text-base leading-8 text-[#587187]">An independent concept exploring how an intelligent technology idea could feel more intuitive. The direction is still evolving, so I’m keeping the details simple for now.</p>
           <p className="mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#79a9ca]">Currently exploring · More soon</p>
-          <a href="/" className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]">
-            Back to portfolio <ArrowRight size={15} />
-          </a>
+          <a href="/" className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]">Back to portfolio <ArrowRight size={15} /></a>
         </Reveal>
-        <Reveal delay={0.12}>
-          <div className="relative mx-auto grid aspect-square w-full max-w-[520px] place-items-center">
+        <Reveal delay={0.1}>
+          <div className="relative mx-auto grid aspect-square w-full max-w-[500px] place-items-center">
             <div aria-hidden className="absolute inset-[8%] rounded-full border border-[#91c4e7]/45" />
             <div aria-hidden className="absolute inset-[17%] rounded-full border border-dashed border-[#91c4e7]/55 apex-orbit" />
             <div className="relative grid aspect-square w-[72%] place-items-center rounded-full">
@@ -688,134 +469,16 @@ function StaticApex() {
                 <path className="apex-wave" d="M200 32 C252 22 294 48 330 83 C367 119 378 164 365 211 C354 261 326 307 282 338 C238 369 184 375 137 354 C88 333 49 296 34 248 C18 197 31 147 61 107 C93 65 145 42 200 32Z" fill="none" stroke="url(#apex-line)" strokeWidth="3" />
                 <path className="apex-wave apex-wave-secondary" d="M200 53 C247 44 288 69 318 101 C348 133 359 174 347 215 C336 257 310 293 271 319 C232 345 188 350 145 331 C102 313 68 281 55 238 C42 196 53 154 80 120 C108 85 153 61 200 53Z" fill="none" stroke="#72b6e4" strokeOpacity=".42" strokeWidth="1.5" />
               </svg>
-              <div className="apex-particles" aria-hidden="true">
-                {particles.map((angle) => <span key={angle} style={{ transform: `rotate(${angle}deg) translateX(164px)` }} />)}
-              </div>
+              <div className="apex-particles" aria-hidden="true">{particles.map((angle) => <span key={angle} style={{ transform: 'rotate(' + angle + 'deg) translateX(164px)' }} />)}</div>
               <div className="relative z-10 text-center">
                 <span className="block font-display text-3xl font-semibold tracking-[-.07em] text-[#245f96] sm:text-4xl">Static</span>
                 <span className="block font-display text-3xl font-semibold tracking-[-.07em] text-[#438fc9] sm:text-4xl">Apex</span>
-                <span className="mt-3 block text-[8px] font-bold uppercase tracking-[.24em] text-[#7ca9ca]">Concept  /  001</span>
               </div>
             </div>
           </div>
         </Reveal>
       </div>
     </main>
-  );
-}
-
-function YouTubeSection() {
-  return (
-    <section id="youtube" className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[.9fr_1.1fr]">
-        <Reveal>
-          <Eyebrow>Find me online</Eyebrow>
-          <h2 className="max-w-md font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-            A little more beyond this page<span className="text-[#438fc9]">.</span>
-          </h2>
-          <p className="mt-5 max-w-md text-sm leading-7 text-[#607a91]">
-            You can also find me on YouTube. Visit my channel and explore what I
-            share there.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <a
-            href={YOUTUBE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#d4e8f7] bg-[linear-gradient(120deg,#e5f3ff,#f8fbff_60%,#e8f4fd)] p-7 shadow-[0_24px_65px_-48px_rgba(44,102,148,.32)] transition hover:-translate-y-1 sm:p-9"
-          >
-            <div
-              aria-hidden
-              className="absolute -right-12 -top-24 h-64 w-64 rounded-full border border-[#8bbde0]/35 transition duration-500 group-hover:scale-110"
-            />
-            <div className="relative flex items-start justify-between">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/85 text-[#397fb4] shadow-sm">
-                <Youtube size={23} />
-              </div>
-              <ArrowUpRight size={20} className="text-[#6d9fc4] transition group-hover:-translate-y-1 group-hover:translate-x-1" />
-            </div>
-            <div className="relative mt-10">
-              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#6792b2]">
-                YouTube channel
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">
-                @itssamarthtiwari
-              </h3>
-              <p className="mt-2 text-sm text-[#66839a]">
-                Visit my channel <ArrowRight size={14} className="ml-1 inline" />
-              </p>
-            </div>
-          </a>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="px-6 pb-8 pt-16 sm:px-10 lg:px-12">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/90 bg-[linear-gradient(120deg,#e5f3ff,#f8fbff_60%,#e8f4fd)] p-8 shadow-[0_25px_75px_-55px_rgba(44,102,148,.32)] sm:p-12 lg:p-14">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-9 md:flex-row md:items-end">
-            <div>
-              <Eyebrow>Get in touch</Eyebrow>
-              <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-                Have an idea?
-                <br />
-                Let’s connect<span className="text-[#438fc9]">.</span>
-              </h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#607a91]">
-                For a conversation, a question or an interesting idea, feel free
-                to reach out.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]"
-              >
-                <Mail size={15} /> Email me
-              </a>
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e] transition hover:bg-white"
-              >
-                <Youtube size={16} /> YouTube <ArrowUpRight size={13} />
-              </a>
-              <a
-                href="https://github.com/itssamarthtiwari-dot/Portfolio"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e] transition hover:bg-white"
-              >
-                <Github size={16} /> GitHub <ArrowUpRight size={13} />
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-
-      <footer className="mx-auto flex max-w-6xl flex-col gap-3 px-1 py-7 text-xs text-[#7890a5] sm:flex-row sm:items-center sm:justify-between">
-        <a
-          href="#home"
-          className="font-display text-sm font-semibold text-[#315b7d]"
-        >
-          Samarth Tiwari<span className="text-[#438fc9]">.</span>
-        </a>
-        <span>© {new Date().getFullYear()} Samarth Tiwari</span>
-        <a
-          href={`mailto:${CONTACT.email}`}
-          className="transition hover:text-[#286b9f]"
-        >
-          {CONTACT.email}
-        </a>
-      </footer>
-    </section>
   );
 }
 
@@ -827,50 +490,32 @@ export default function App() {
 
   useEffect(() => {
     const page = isAboutPage
-      ? { title: 'About Samarth Tiwari', description: 'A little more about Samarth Tiwari, his interests, learning journey and approach to ideas.' }
+      ? { title: 'About Samarth Tiwari', description: 'About Samarth Tiwari, a student exploring technology, AI and digital experiences.' }
       : isThoughtsPage
-        ? { title: 'Thoughts & Questions — Samarth Tiwari', description: 'Field notes, questions and evolving ideas on technology, creativity and learning.' }
+        ? { title: 'Thoughts & Notes — Samarth Tiwari', description: 'Practical notes from learning, exploring technology and building a personal portfolio.' }
         : isStaticApexPage
-          ? { title: 'Static Apex — A Concept in Progress', description: 'Explore Static Apex, an independent concept taking shape around intuitive intelligent technology.' }
-          : { title: 'Samarth Tiwari — Curious by Nature', description: 'Meet Samarth Tiwari: a student exploring artificial intelligence, technology, creativity and learning through personal projects.' };
+          ? { title: 'Static Apex — A Concept in Progress', description: 'An early independent concept exploring intuitive intelligent technology.' }
+          : { title: 'Samarth Tiwari — Learning by Building', description: 'A student exploring technology, artificial intelligence and digital experiences through learning and personal projects.' };
     document.title = page.title;
-    const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute('content', page.description);
-    const canonical = document.querySelector('link[rel="canonical"]');
-    canonical?.setAttribute('href', `https://samarthtiwari.com${currentPath === '/' ? '' : currentPath}`);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://samarthtiwari.com' + (currentPath === '/' ? '' : currentPath));
   }, [currentPath, isAboutPage, isThoughtsPage, isStaticApexPage]);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-hidden bg-[#f8fbff] font-body text-[#173b5b]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3"
-        >
-          Skip to content
-        </a>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
         <Header />
-        {isStaticApexPage ? (
-          <StaticApex />
-        ) : isAboutPage ? (
-          <main id="main-content">
-            <About />
-            <StudentSection />
-          </main>
-        ) : isThoughtsPage ? (
-          <main id="main-content">
-            <Interests />
-          </main>
-        ) : (
+        {isStaticApexPage ? <StaticApexPage /> : isAboutPage ? <AboutPage /> : isThoughtsPage ? <ThoughtsPage /> : (
           <main id="main-content">
             <Hero />
-            <Capabilities />
+            <FocusSection />
             <SelectedWork />
-            <Milestones />
-            <YouTubeSection />
+            <BuildProcess />
             <Contact />
           </main>
         )}
+        <Footer />
       </div>
     </MotionConfig>
   );
