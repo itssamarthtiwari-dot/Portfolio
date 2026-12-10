@@ -9,6 +9,7 @@ const navigation = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Content', href: '#content' },
+  { label: 'Journey', href: '#journey' },
 ];
 
 const pillars = [
@@ -265,6 +266,29 @@ export default function App() {
               <div className="creator-about-step"><b>03</b><div><strong>Keep improving</strong><p>Test, learn, refine and share the progress.</p></div></div>
               <div className="creator-about-panel-foot">LEARN <span>→</span> BUILD <span>→</span> REFINE</div>
             </div>
+          </section>
+
+
+          <section id="skills" className="creator-section creator-skills-section">
+            <div className="creator-section-heading"><div><span className="creator-eyebrow">TOOLS, TECHNOLOGY & CURIOSITY</span><h2>What I’m learning<br /><em>and exploring.</em></h2></div><p>A snapshot of the fields I’m actively exploring — a learning journey, not a claim of expertise in every area.</p></div>
+            <div className="creator-skills-grid">
+              <article className="creator-skill-card"><BrainCircuit size={22}/><h3>AI & intelligent systems</h3><p>Artificial intelligence, personal assistants, privacy-first architecture and useful automation.</p><span>Exploring</span></article>
+              <article className="creator-skill-card"><Code2 size={22}/><h3>Software & web</h3><p>Web development, interactive interfaces, responsive design and product engineering.</p><span>Building</span></article>
+              <article className="creator-skill-card"><Lightbulb size={22}/><h3>Creative & product thinking</h3><p>Turning early ideas into clear concepts, experiments and practical digital experiences.</p><span>Developing</span></article>
+            </div>
+          </section>
+          <section id="journey" className="creator-section creator-journey-section">
+            <div className="creator-section-heading"><div><span className="creator-eyebrow">THE JOURNEY</span><h2>Progress over<br /><em>pretence.</em></h2></div><p>No inflated résumé or invented milestones — just the direction, projects and habits shaping the work.</p></div>
+            <div className="creator-journey-grid">
+              <article><span>01 / FOUNDATION</span><h3>Stay curious</h3><p>Build understanding through questions, fundamentals and consistent learning.</p></article>
+              <article><span>02 / EXPERIMENTS</span><h3>Learn by making</h3><p>Explore ideas through small prototypes, web experiences and creative tests.</p></article>
+              <article><span>03 / CURRENT FOCUS</span><h3>Build with purpose</h3><p>Develop STATIC APEX and keep improving this portfolio as a home for the work.</p></article>
+            </div>
+            <div className="creator-now-card"><div><span className="creator-eyebrow">NOW / 2026</span><h3>Currently building and exploring</h3><p>STATIC APEX · Personal web experiences · AI and product experiments</p></div><a href="https://www.youtube.com/@itssamarthtiwari" target="_blank" rel="noreferrer">Follow the build notes <ArrowUpRight size={15}/></a></div>
+          </section>
+          <section id="content-library" className="creator-section creator-library-section">
+            <div className="creator-section-heading"><div><span className="creator-eyebrow">NOTES & RESOURCES</span><h2>Ideas worth<br /><em>sharing.</em></h2></div><p>Follow along for experiments, useful discoveries and the process behind building.</p></div>
+            <div className="creator-library-card"><div className="creator-library-icon"><Youtube size={24}/></div><div><span className="creator-eyebrow">VIDEO & BUILD NOTES</span><h3>Experiments, learning and technology</h3><p>Updates and explorations are shared through my YouTube channel as they take shape.</p></div><a href="https://www.youtube.com/@itssamarthtiwari" target="_blank" rel="noreferrer">Visit channel <ArrowUpRight size={15}/></a></div>
           </section>
 
           <section id="contact" className="creator-contact-section">
