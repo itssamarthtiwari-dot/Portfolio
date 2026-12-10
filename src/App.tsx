@@ -354,6 +354,73 @@ function Interests() {
   );
 }
 
+function StudentSection() {
+  const highlights = [
+    {
+      number: '01',
+      title: 'Learning the fundamentals',
+      description: 'Building a strong foundation through curiosity, questions and consistent learning.',
+      icon: BookOpen,
+    },
+    {
+      number: '02',
+      title: 'Exploring what’s next',
+      description: 'Discovering ideas across AI, technology, creativity and entrepreneurship.',
+      icon: Compass,
+    },
+    {
+      number: '03',
+      title: 'Creating and sharing',
+      description: 'Using this website and my YouTube channel as spaces to express ideas and learn by doing.',
+      icon: Lightbulb,
+    },
+  ];
+
+  return (
+    <section id="journey" className="relative px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]" />
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <Eyebrow>Where I am right now</Eyebrow>
+          <div className="grid gap-5 md:grid-cols-[.9fr_1.1fr] md:items-end">
+            <h2 className="max-w-lg font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
+              A student with a mind full of <span className="font-serif font-normal italic text-[#438fc9]">questions.</span>
+            </h2>
+            <p className="max-w-xl text-sm leading-7 text-[#607a91]">
+              I’m at the beginning of a long learning journey. Rather than listing
+              awards or achievements that don’t tell the full story, I’d rather
+              share what I’m learning, what I’m curious about and how I’m growing.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-3 md:grid-cols-3">
+          {highlights.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <Reveal key={item.number} delay={index * 0.06}>
+                <article className="h-full rounded-2xl border border-white/90 bg-white/80 p-6 shadow-[0_12px_35px_-28px_rgba(37,85,125,.22)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">{item.number}</span>
+                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]">
+                      <Icon size={18} strokeWidth={1.7} />
+                    </div>
+                  </div>
+                  <h3 className="mt-6 font-display text-lg font-semibold tracking-[-.03em] text-[#214968]">{item.title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+        <p className="mt-6 text-xs leading-6 text-[#7890a5]">
+          This is a snapshot of my journey so far — there’s plenty more to learn and discover.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function YouTubeSection() {
   return (
     <section id="youtube" className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
