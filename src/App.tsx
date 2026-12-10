@@ -245,13 +245,7 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
   const [expanded, setExpanded] = useState(false);
   const Icon = agent.icon;
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      layout
-      whileHover={{ y: -5 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+    <article
       className="group flex h-full flex-col overflow-y-auto rounded-[1.6rem] border border-white/90 bg-white/95 shadow-[0_30px_90px_-42px_rgba(37,85,125,.38)]"
     >
       <div className={'relative shrink-0 overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-7'}>
@@ -272,15 +266,17 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
         {expanded && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-5 space-y-4 overflow-hidden border-t border-[#e5eff7] pt-5"><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">What it could do</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.detail}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">Trust & control</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.safety}</p></div></motion.div>}
         <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">{expanded ? 'Show less' : 'Explore agent'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} /></button>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[number]; index: number; count: number; progress: MotionValue<number> }) {
   const center = count <= 1 ? 0 : index / (count - 1);
-  const scale = useSpring(useTransform(progress, (value) => 1 - Math.min(Math.abs(value - center) * 0.3, 0.14)), { stiffness: 90, damping: 24, mass: 0.45 });
-  const opacity = useSpring(useTransform(progress, (value) => Math.max(0.32, 1 - Math.abs(value - center) * 1.75)), { stiffness: 90, damping: 24, mass: 0.45 });
-  const y = useSpring(useTransform(progress, (value) => Math.min(Math.abs(value - center) * 22, 18)), { stiffness: 90, damping: 24, mass: 0.45 });
+  // Keep scroll-linked styling direct: per-card springs add up and can stutter on mobile.
+  const distance = useTransform(progress, (value) => Math.abs(value - center));
+  const scale = useTransform(distance, [0, 1], [1, 0.86]);
+  const opacity = useTransform(distance, [0, 1], [1, 0.32]);
+  const y = useTransform(distance, [0, 1], [0, 18]);
   return (
     <motion.div className="flex h-[100svh] w-screen shrink-0 items-center justify-center px-5 pb-8 pt-24 sm:px-10 sm:pt-20" style={{ scale, opacity, y }}>
       <div className="h-[min(74svh,690px)] w-[min(88vw,860px)]">
