@@ -221,6 +221,41 @@ function FocusSection() {
   );
 }
 
+const AGENTS = [
+  {
+    name: 'Cortex',
+    category: 'Messaging assistant',
+    status: 'Concept',
+    description: 'A WhatsApp companion designed to help organise conversations, draft replies and prepare messages for your review before anything is sent.',
+    capabilities: ['Message drafting', 'Conversation organisation', 'Review before sending'],
+    icon: MessageCircle,
+  },
+  {
+    name: 'Nova',
+    category: 'Desktop assistant',
+    status: 'Concept',
+    description: 'A desktop helper imagined to open apps, find files and handle everyday PC tasks—with clear permission checks before sensitive changes.',
+    capabilities: ['App launching', 'File discovery', 'Confirm-before-action'],
+    icon: Monitor,
+  },
+  {
+    name: 'Atlas',
+    category: 'Research assistant',
+    status: 'Planned',
+    description: 'A research companion for gathering information from trusted sources, comparing findings and turning long material into clear summaries.',
+    capabilities: ['Web research', 'Source summaries', 'Organised notes'],
+    icon: Search,
+  },
+  {
+    name: 'Orbit',
+    category: 'Personal organiser',
+    status: 'Planned',
+    description: 'A lightweight planning assistant to help structure tasks, prepare reminders and keep track of what needs attention.',
+    capabilities: ['Task planning', 'Reminder preparation', 'Daily overviews'],
+    icon: CalendarDays,
+  },
+];
+
 function SelectedWork() {
   return (
     <section id="work" className="relative px-6 py-20 sm:px-10 lg:px-12">
@@ -229,57 +264,47 @@ function SelectedWork() {
         <Reveal>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Work in progress</Eyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A couple of things I’m making<span className="text-[#438fc9]">.</span></h2>
+              <Eyebrow>Agent projects</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A small team of ideas<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">A short list of real projects, not filler cards.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Personal AI assistant concepts focused on practical everyday tasks. These are ideas in development, not finished or publicly available products.</p>
           </div>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Reveal>
-            <article className="flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/90 p-7 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)] sm:p-8">
-              <div className="flex items-center justify-between">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><Code2 size={22} /></div>
-                <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">Live website</span>
-              </div>
-              <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Personal project</p>
-              <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">This portfolio</h3>
-              <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">A website I’m designing and improving as a place to introduce myself, document what I’m learning and share the projects I make.</p>
-              <dl className="mt-6 grid gap-4 border-t border-[#e5eff7] pt-5 sm:grid-cols-2">
-                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">My contribution</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Planning, visual design, frontend implementation and iteration.</dd></div>
-                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">What I’m practising</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Responsive layouts, accessible navigation, page structure and motion.</dd></div>
-              </dl>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'].map((tag) => <span key={tag} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{tag}</span>)}
-              </div>
-              <div className="mt-auto flex flex-wrap gap-3 pt-7">
-                <a href="https://samarthtiwari.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f]">Visit website <ArrowUpRight size={14} /></a>
-                <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] px-4 py-3 text-xs font-semibold text-[#315d7e] transition hover:bg-[#f4faff]"><Github size={14} /> Source code</a>
-              </div>
-            </article>
-          </Reveal>
-          <Reveal delay={0.07}>
-            <article className="flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/90 p-7 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)] sm:p-8">
-              <div className="flex items-center justify-between">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
-                <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">Early concept</span>
-              </div>
-              <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration</p>
-              <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
-              <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">An early concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language. It is still taking shape.</p>
-              <dl className="mt-6 grid gap-4 border-t border-[#e5eff7] pt-5 sm:grid-cols-2">
-                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">Current focus</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">A blue animated wave, orbiting particles and a clear visual identity.</dd></div>
-                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">Project stage</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Visual concept only; the wider idea is not being presented as a finished product.</dd></div>
-              </dl>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {['Concept design', 'SVG', 'CSS animation', 'Visual exploration'].map((tag) => <span key={tag} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{tag}</span>)}
-              </div>
-              <div className="mt-auto flex flex-wrap gap-3 pt-7">
-                <a href="/static-apex" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f]">View concept <ArrowRight size={14} /></a>
-              </div>
-            </article>
-          </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {AGENTS.map((agent, index) => {
+            const Icon = agent.icon;
+            return (
+              <Reveal key={agent.name} delay={index * 0.045}>
+                <article className="flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/90 p-7 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)] sm:p-8">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><Icon size={22} /></div>
+                    <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">{agent.status}</span>
+                  </div>
+                  <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">{agent.category}</p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">{agent.name}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#6a8195]">{agent.description}</p>
+                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                    {agent.capabilities.map((capability) => <span key={capability} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
+        <Reveal delay={0.1}>
+          <article className="mt-4 flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="flex items-start gap-4">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An evolving visual concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language.</p>
+              </div>
+            </div>
+            <a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a>
+          </article>
+        </Reveal>
+        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">Any future messaging or computer-control features will be designed around user consent, visible actions and confirmation before sending messages or making important changes.</p>
       </div>
     </section>
   );
