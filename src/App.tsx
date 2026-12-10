@@ -6,8 +6,17 @@ import {
   BrainCircuit,
   Code2,
   Compass,
-  Github,
+  CalendarDays,
+  CheckCircle2,
+  ChevronDown,
+  Layers3,
   Mail,
+  MessageCircle,
+  Monitor,
+  Search,
+  ShieldCheck,
+  WandSparkles,
+  Workflow,
   Menu,
   Sparkles,
   Youtube,
@@ -124,6 +133,8 @@ function Hero() {
     <section id="home" className="relative isolate flex min-h-[min(760px,100svh)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_38%,rgba(173,218,248,.48),transparent_38%),linear-gradient(125deg,#fff_0%,#f5faff_48%,#e8f5ff_100%)]" />
       <div aria-hidden className="absolute -right-28 top-28 -z-10 h-80 w-80 rounded-full border border-[#9cc9e8]/25" />
+      <motion.div aria-hidden className="pointer-events-none absolute -right-24 top-28 -z-10 h-80 w-80 rounded-full bg-[#a9d9f7]/25 blur-3xl" animate={{ x: [0, -34, 0], y: [0, 28, 0], scale: [1, 1.12, 1] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }} />
+      <motion.div aria-hidden className="pointer-events-none absolute bottom-8 left-[8%] -z-10 h-40 w-40 rounded-full bg-[#d7edfc]/70 blur-3xl" animate={{ x: [0, 26, 0], y: [0, -18, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
         <div>
           <Reveal><Eyebrow>Student · Curious by nature</Eyebrow></Reveal>
@@ -151,9 +162,9 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.19}>
             <div className="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#b7d5eb]/70 pt-5 text-[11px] font-semibold text-[#6b8499]">
-              <span>Technology</span>
-              <span>AI</span>
-              <span>Web &amp; design</span>
+              <span>AI assistants</span>
+              <span>Automation</span>
+              <span>Human-in-control design</span>
             </div>
           </Reveal>
         </div>
@@ -222,91 +233,71 @@ function FocusSection() {
 }
 
 const AGENTS = [
-  {
-    name: 'Cortex',
-    category: 'Messaging assistant',
-    status: 'Concept',
-    description: 'A WhatsApp companion designed to help organise conversations, draft replies and prepare messages for your review before anything is sent.',
-    capabilities: ['Message drafting', 'Conversation organisation', 'Review before sending'],
-    icon: MessageCircle,
-  },
-  {
-    name: 'Nova',
-    category: 'Desktop assistant',
-    status: 'Concept',
-    description: 'A desktop helper imagined to open apps, find files and handle everyday PC tasks—with clear permission checks before sensitive changes.',
-    capabilities: ['App launching', 'File discovery', 'Confirm-before-action'],
-    icon: Monitor,
-  },
-  {
-    name: 'Atlas',
-    category: 'Research assistant',
-    status: 'Planned',
-    description: 'A research companion for gathering information from trusted sources, comparing findings and turning long material into clear summaries.',
-    capabilities: ['Web research', 'Source summaries', 'Organised notes'],
-    icon: Search,
-  },
-  {
-    name: 'Orbit',
-    category: 'Personal organiser',
-    status: 'Planned',
-    description: 'A lightweight planning assistant to help structure tasks, prepare reminders and keep track of what needs attention.',
-    capabilities: ['Task planning', 'Reminder preparation', 'Daily overviews'],
-    icon: CalendarDays,
-  },
+  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A WhatsApp companion for turning busy conversations into clear next steps—while keeping you in control of every reply.', capabilities: ['Draft replies', 'Summarise chats', 'Extract action items'], detail: 'Cortex could prepare a reply in your tone, pull out dates or tasks from a conversation and organise important chats. A person reviews every message before it is sent.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
+  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop companion imagined to help navigate your PC and handle repetitive, everyday computer tasks.', capabilities: ['Open apps', 'Find files', 'Assist with workflows'], detail: 'Nova could follow a user-approved task, show the actions it intends to take and ask before changing files, installing software or doing anything sensitive.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
+  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research assistant for exploring topics, comparing reliable sources and turning long material into useful summaries.', capabilities: ['Research topics', 'Compare sources', 'Create briefings'], detail: 'Atlas would collect source-backed notes, distinguish facts from uncertainty and provide links so findings can be checked.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
+  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A personal organiser that helps turn loose thoughts into manageable tasks and a realistic plan.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit could group tasks by priority, suggest a manageable order and prepare reminders that the user can approve.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
+  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A privacy-minded helper for checking links, reviewing app permissions and explaining common online risks.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel would explain why a link or permission may be risky and help users make informed choices without collecting more data than needed.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
+  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative partner for turning rough ideas into structured outlines, visual directions and first drafts.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio could help shape a brief, explore a few directions and prepare editable starting points for a human to refine.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
 ];
 
-function SelectedWork() {
+function AgentCard({ agent, index }: { agent: (typeof AGENTS)[number]; index: number }) {
+  const [expanded, setExpanded] = useState(false);
+  const Icon = agent.icon;
   return (
-    <section id="work" className="relative px-6 py-20 sm:px-10 lg:px-12">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]" />
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Eyebrow>Agent projects</Eyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A small team of ideas<span className="text-[#438fc9]">.</span></h2>
-            </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Personal AI assistant concepts focused on practical everyday tasks. These are ideas in development, not finished or publicly available products.</p>
+    <Reveal delay={index * 0.045}>
+      <motion.article layout whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-white/90 bg-white/90 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)]">
+        <div className={'relative overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-7'}>
+          <div aria-hidden className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-[#8bbce0]/30 transition-transform duration-700 group-hover:scale-125" />
+          <div aria-hidden className="absolute -right-2 top-8 h-20 w-20 rounded-full border border-dashed border-[#8bbce0]/40 agent-orbit" />
+          <div className="relative flex items-start justify-between gap-3">
+            <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/80 bg-white/75 text-[#438fc9] shadow-sm"><Icon size={22} /></div>
+            <span className="rounded-full border border-white/90 bg-white/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">{agent.status}</span>
           </div>
-        </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {AGENTS.map((agent, index) => {
-            const Icon = agent.icon;
-            return (
-              <Reveal key={agent.name} delay={index * 0.045}>
-                <article className="flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/90 p-7 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)] sm:p-8">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><Icon size={22} /></div>
-                    <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">{agent.status}</span>
-                  </div>
-                  <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">{agent.category}</p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">{agent.name}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[#6a8195]">{agent.description}</p>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                    {agent.capabilities.map((capability) => <span key={capability} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+          <div className="relative mt-8 flex items-end justify-between gap-3">
+            <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#6694b5]">{agent.category}</p><h3 className="mt-1 font-display text-3xl font-semibold tracking-[-.05em] text-[#214968]">{agent.name}<span className="text-[#438fc9]">.</span></h3></div>
+            <span className="font-mono text-[10px] font-semibold tracking-[.12em] text-[#83a9c7]">{agent.code}</span>
+          </div>
         </div>
-        <Reveal delay={0.1}>
-          <article className="mt-4 flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An evolving visual concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language.</p>
-              </div>
-            </div>
-            <a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a>
-          </article>
-        </Reveal>
-        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">Any future messaging or computer-control features will be designed around user consent, visible actions and confirmation before sending messages or making important changes.</p>
+        <div className="flex flex-1 flex-col p-6 sm:p-7">
+          <p className="text-sm leading-7 text-[#6a8195]">{agent.description}</p>
+          <div className="mt-5 flex flex-wrap gap-2">{agent.capabilities.map((capability) => <span key={capability} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}</div>
+          {expanded && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-5 space-y-4 overflow-hidden border-t border-[#e5eff7] pt-5"><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">What it could do</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.detail}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">Trust & control</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.safety}</p></div></motion.div>}
+          <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">{expanded ? 'Show less' : 'Explore agent'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} /></button>
+        </div>
+      </motion.article>
+    </Reveal>
+  );
+}
+
+function SelectedWork() {
+  const [filter, setFilter] = useState('All');
+  const filters = ['All', 'Concept', 'Planned'];
+  const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
+  return (
+    <section id="work" className="relative overflow-hidden px-6 py-24 sm:px-10 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]" />
+      <div aria-hidden className="pointer-events-none absolute -right-36 top-20 -z-10 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
+      <div className="mx-auto max-w-6xl">
+        <Reveal><div className="mb-9 flex flex-wrap items-end justify-between gap-4"><div><Eyebrow>Agent ecosystem · 06 modules</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A small team of ideas<span className="text-[#438fc9]">.</span></h2></div><p className="max-w-sm text-sm leading-6 text-[#6b8499]">A connected set of assistant concepts for communication, desktop workflows, research, planning, safety and creativity.</p></div></Reveal>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">{filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>{item}</button>)}</div><span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{visibleAgents.length} / {AGENTS.length} agents</span></div>
+        <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{visibleAgents.map((agent) => <AgentCard key={agent.code} agent={agent} index={AGENTS.indexOf(agent)} />)}</motion.div>
+        <Reveal delay={0.1}><article className="mt-5 flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8"><div className="flex items-start gap-4"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p><h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3><p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An evolving visual concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language.</p></div></div><a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a></article></Reveal>
+        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">These are design-stage concepts, not currently connected to WhatsApp, your PC or external accounts. Any future integrations will use explicit permissions, visible actions and confirmation before sending messages or changing files.</p>
       </div>
     </section>
+  );
+}
+
+function AgentFlow() {
+  const stages = [
+    { icon: MessageCircle, title: 'You give a goal', text: 'Describe the outcome in plain language.' },
+    { icon: Workflow, title: 'The right agent plans', text: 'A focused assistant breaks the task into steps.' },
+    { icon: CheckCircle2, title: 'You review actions', text: 'See what will happen and approve sensitive steps.' },
+    { icon: Layers3, title: 'Work gets organised', text: 'Receive a clear result and a useful activity summary.' },
+  ];
+  return (
+    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Designed around your control</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">One ecosystem. Clear boundaries<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">The long-term idea is a set of focused helpers that work together without taking control away from the person using them.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><article className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></article></Reveal>; })}</div></div></section>
   );
 }
 
@@ -536,6 +527,7 @@ export default function App() {
             <Hero />
             <FocusSection />
             <SelectedWork />
+            <AgentFlow />
             <BuildProcess />
             <Contact />
           </main>
