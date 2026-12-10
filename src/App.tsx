@@ -21,8 +21,7 @@ const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
   { label: 'About', href: '#about' },
-  { label: 'Interests', href: '#interests' },
-  { label: 'YouTube', href: '#youtube' },
+  { label: 'Thoughts', href: '#thoughts' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -75,22 +74,16 @@ function Header() {
           Samarth Tiwari<span className="text-[#438fc9]">.</span>
         </a>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-2 rounded-xl border border-[#dceaf5] bg-[#f7fbff]/80 p-1 md:flex">
           {navigation.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-[12px] font-semibold text-[#617b91] transition hover:text-[#286b9f]"
+              className={`rounded-lg px-4 py-2.5 text-xs font-semibold transition ${item.label === 'Contact' ? 'bg-[#244d70] text-white shadow-sm hover:bg-[#286b9f]' : 'text-[#617b91] hover:bg-white hover:text-[#286b9f]'}`}
             >
               {item.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]"
-          >
-            Say hello <ArrowUpRight size={14} />
-          </a>
         </div>
 
         <button
@@ -314,7 +307,7 @@ function Interests() {
 
   return (
     <section
-      id="interests"
+      id="thoughts"
       className="relative px-6 py-24 sm:px-10 sm:py-28 lg:px-12"
     >
       <div
