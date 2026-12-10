@@ -236,30 +236,116 @@ function Contact() {
   </section>;
 }
 
+function PageFooter() {
+  return <footer className="mx-auto mt-20 flex max-w-6xl flex-col gap-3 border-t border-[#b7d5eb]/70 px-6 py-7 text-xs text-[#7890a5] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
+    <a href="/" className="font-display text-sm font-semibold text-[#315b7d]">Samarth Tiwari<span className="text-[#438fc9]">.</span></a>
+    <span>© {new Date().getFullYear()} Samarth Tiwari</span>
+    <a href={\`mailto:\${CONTACT.email}\`} className="transition hover:text-[#286b9f]">{CONTACT.email}</a>
+  </footer>;
+}
+
 function AboutPage() {
   const principles = [
-    ['Stay curious', 'Ask questions, stay open to new perspectives and never assume there is only one way to understand something.'],
-    ['Explore deeply', 'Look beyond the surface of an idea and try to understand the systems and choices behind it.'],
-    ['Learn by doing', 'Turn curiosity into small experiments, thoughtful projects and practical experience.'],
+    ['Stay curious', 'Ask questions, stay open to new perspectives and avoid assuming there is only one way to understand something.'],
+    ['Explore deeply', 'Look beyond the surface and try to understand the systems, decisions and people behind an idea.'],
+    ['Learn by doing', 'Turn curiosity into small experiments, thoughtful projects and practical experience over time.'],
   ];
-  return <main id="main-content" className="min-h-screen px-6 pb-20 pt-36 sm:px-10 lg:px-12">
-    <div className="mx-auto max-w-6xl"><Reveal><Eyebrow>A little about me</Eyebrow><h1 className="max-w-4xl font-display text-5xl font-semibold leading-[.98] tracking-[-.085em] text-[#173b5b] sm:text-7xl">Interested in how ideas become <span className="font-serif font-normal italic text-[#438fc9]">possibilities.</span></h1>
-      <p className="mt-9 max-w-3xl text-base leading-[2] text-[#587187] sm:text-lg">I’m Samarth Tiwari, a student with a strong curiosity about artificial intelligence, technology, creativity and entrepreneurship. I like understanding how things work, exploring new tools and looking at problems from different angles.</p>
-      <p className="mt-5 max-w-3xl text-base leading-[2] text-[#587187] sm:text-lg">This site is a place to collect the subjects I’m exploring, share parts of my journey and give ideas room to develop. I’m still learning, and that is an important part of the story.</p>
-    </Reveal>
-    <Reveal delay={.08}><div className="mt-20 border-t border-[#b7d5eb]/70 pt-10"><Eyebrow>What guides me</Eyebrow><div className="grid gap-4 md:grid-cols-3">{principles.map(([title, desc], i) => <article key={title} className="rounded-2xl border border-white/90 bg-white/70 p-7 shadow-[0_18px_45px_-34px_rgba(37,85,125,.28)]"><span className="text-[10px] font-bold tracking-[.16em] text-[#79a9ca]">0{i + 1}</span><h2 className="mt-5 font-display text-xl font-semibold text-[#214968]">{title}</h2><p className="mt-3 text-sm leading-7 text-[#6a8195]">{desc}</p></article>)}</div></div></Reveal>
-    <div className="mt-16"><a href="/#contact" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#286b9f]">Get in touch <ArrowUpRight size={15} /></a></div></div>
-  </main>;
+  const interests = [
+    ['Artificial intelligence', 'Learning how intelligent systems work and where they can be genuinely useful.'],
+    ['Technology & the web', 'Exploring the tools, products and digital experiences people interact with every day.'],
+    ['Ideas & entrepreneurship', 'Understanding how a useful idea can grow through research, creativity and iteration.'],
+  ];
+  return <>
+    <main id="main-content" className="min-h-screen px-6 pb-8 pt-36 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Reveal><Eyebrow>A little about me</Eyebrow>
+          <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[.98] tracking-[-.085em] text-[#173b5b] sm:text-7xl">Curious about what we can <span className="font-serif font-normal italic text-[#438fc9]">make possible.</span></h1>
+          <p className="mt-9 max-w-3xl text-base leading-[2] text-[#587187] sm:text-lg">I’m Samarth Tiwari, a student interested in artificial intelligence, technology, creativity and entrepreneurship. I enjoy understanding how things work, exploring unfamiliar ideas and looking at problems from different angles.</p>
+          <p className="mt-5 max-w-3xl text-base leading-[2] text-[#587187] sm:text-lg">I’m still at the beginning of my learning journey. This website is a place to document that process, share what I’m exploring and leave room for ideas to develop — not a finished list of achievements.</p>
+        </Reveal>
+
+        <Reveal delay={.06}><div className="mt-12 flex flex-wrap gap-2">
+          {['Student', 'Always learning', 'AI & technology', 'Creative thinking'].map(tag => <span key={tag} className="rounded-full border border-[#c9e0f1] bg-white/75 px-4 py-2 text-xs font-semibold text-[#52738e]">{tag}</span>)}
+        </div></Reveal>
+
+        <Reveal delay={.08}><section className="mt-24 border-t border-[#b7d5eb]/70 pt-10">
+          <Eyebrow>What interests me</Eyebrow>
+          <div className="grid gap-4 md:grid-cols-3">
+            {interests.map(([title, desc], i) => <article key={title} className="rounded-2xl border border-white/90 bg-white/75 p-7 shadow-[0_18px_45px_-34px_rgba(37,85,125,.28)]">
+              <span className="font-display text-xs font-semibold tracking-[.16em] text-[#79a9ca]">0{i + 1}</span>
+              <h2 className="mt-5 font-display text-xl font-semibold tracking-[-.035em] text-[#214968]">{title}</h2>
+              <p className="mt-3 text-sm leading-7 text-[#6a8195]">{desc}</p>
+            </article>)}
+          </div>
+        </section></Reveal>
+
+        <Reveal delay={.1}><section className="mt-24">
+          <div className="grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-start">
+            <div><Eyebrow>What guides me</Eyebrow><h2 className="max-w-sm font-display text-4xl font-semibold leading-[1.08] tracking-[-.07em] text-[#173b5b] sm:text-5xl">A mindset of <span className="font-serif font-normal italic text-[#438fc9]">progress.</span></h2></div>
+            <div className="divide-y divide-[#b7d5eb]/70 border-y border-[#b7d5eb]/70">
+              {principles.map(([title, desc], i) => <article key={title} className="grid gap-3 py-6 sm:grid-cols-[52px_1fr] sm:gap-5">
+                <span className="font-display text-sm font-semibold text-[#8bb8d8]">0{i + 1}</span>
+                <div><h3 className="font-display text-lg font-semibold text-[#214968]">{title}</h3><p className="mt-2 max-w-xl text-sm leading-7 text-[#6a8195]">{desc}</p></div>
+              </article>)}
+            </div>
+          </div>
+        </section></Reveal>
+
+        <Reveal><section className="mt-24 rounded-[2rem] border border-white/90 bg-[linear-gradient(120deg,rgba(255,255,255,.92),rgba(224,242,255,.88))] p-8 shadow-[0_24px_70px_-54px_rgba(40,104,150,.3)] sm:p-11">
+          <Eyebrow>The journey is ongoing</Eyebrow>
+          <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
+            <div><h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-[-.06em] text-[#173b5b] sm:text-4xl">There’s a lot left to learn. That’s the exciting part.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-[#607a91]">I’m focused on staying curious, building a stronger understanding and sharing useful things as I go.</p></div>
+            <a href="/thoughts" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]">Read my thoughts <ArrowUpRight size={15} /></a>
+          </div>
+        </section></Reveal>
+      </div>
+    </main>
+    <PageFooter />
+  </>;
 }
 
 function ThoughtsPage() {
-  const icons = [BrainCircuit, Globe2, Lightbulb, Compass, Code2, Layers3];
-  return <main id="main-content" className="min-h-screen px-6 pb-24 pt-36 sm:px-10 lg:px-12">
-    <div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Notes from a curious mind</Eyebrow><h1 className="font-display text-5xl font-semibold tracking-[-.085em] text-[#173b5b] sm:text-7xl">Areas of <span className="font-serif font-normal italic text-[#438fc9]">curiosity.</span></h1><p className="mt-7 max-w-2xl text-base leading-8 text-[#607a91]">A collection of subjects I enjoy learning about. These interests are always evolving — this page will grow as I discover new questions worth exploring.</p></Reveal>
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{FOCUS_AREAS.map((area, i) => { const Icon = icons[i % icons.length]; return <Reveal key={area.title} delay={i * .05}><article className="group h-full rounded-2xl border border-white/90 bg-white/75 p-7 shadow-[0_18px_45px_-34px_rgba(37,85,125,.28)] backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white"><span className="grid h-12 w-12 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9] transition group-hover:bg-[#dceefb]"><Icon size={21} strokeWidth={1.7} /></span><h2 className="mt-7 font-display text-xl font-semibold tracking-[-.035em] text-[#214968]">{area.title}</h2><p className="mt-3 text-sm leading-7 text-[#6a8195]">{area.description}</p></article></Reveal>; })}</div>
-      <Reveal><div className="mt-20 rounded-[1.75rem] border border-white/90 bg-[linear-gradient(120deg,rgba(255,255,255,.9),rgba(224,242,255,.86))] p-8 sm:p-10"><Eyebrow>Always in progress</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">The best questions lead to better questions.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#607a91]">I’m keeping this space open for ideas, observations and things I learn along the way. More thoughtful notes will appear here as they take shape.</p></div></Reveal>
-    </div>
-  </main>;
+  const themes = [
+    { number: '01', title: 'Artificial intelligence', question: 'How can intelligent tools help people think, learn and create?', detail: 'I’m interested in understanding the ideas behind AI, its practical uses and the responsibility that comes with building and using it.' },
+    { number: '02', title: 'Technology & the web', question: 'What makes a digital product genuinely useful?', detail: 'From interfaces to the systems behind them, I like exploring how thoughtful technology can make everyday experiences clearer and better.' },
+    { number: '03', title: 'Creative thinking', question: 'What happens when different ideas meet?', detail: 'New perspectives often come from connecting subjects, questioning assumptions and looking at familiar problems in a different way.' },
+    { number: '04', title: 'Entrepreneurship', question: 'How does a small idea become something meaningful?', detail: 'I’m curious about the process of spotting problems, understanding people and improving an idea through feedback and iteration.' },
+    { number: '05', title: 'Learning & growth', question: 'How do we turn information into real understanding?', detail: 'I’m exploring ways to learn more deliberately: asking better questions, building foundations and reflecting on what I discover.' },
+    { number: '06', title: 'The future', question: 'Which possibilities are worth preparing for today?', detail: 'I enjoy thinking about how emerging ideas might shape the way we work, communicate and solve problems — while staying grounded in what we know.' },
+  ];
+  return <>
+    <main id="main-content" className="min-h-screen px-6 pb-8 pt-36 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Reveal><Eyebrow>Notes from a curious mind</Eyebrow>
+          <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[.98] tracking-[-.085em] text-[#173b5b] sm:text-7xl">Ideas worth <span className="font-serif font-normal italic text-[#438fc9]">thinking about.</span></h1>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#607a91]">This is my space for questions, observations and subjects I want to understand better. These aren’t expert takes or finished essays — they’re directions I’m exploring as I learn.</p>
+        </Reveal>
+
+        <Reveal delay={.06}><div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-y border-[#b7d5eb]/70 py-5">
+          <span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#7895aa]">Current thinking themes</span>
+          <span className="text-xs font-medium text-[#7895aa]">A living collection · Updated as I learn</span>
+        </div></Reveal>
+
+        <div className="mt-3 divide-y divide-[#b7d5eb]/70">
+          {themes.map((theme, i) => <Reveal key={theme.number} delay={i * .035}>
+            <article className="grid gap-4 py-8 sm:grid-cols-[58px_1fr_1.05fr] sm:gap-7 sm:py-10">
+              <span className="font-display text-sm font-semibold text-[#8bb8d8]">{theme.number}</span>
+              <div><h2 className="font-display text-xl font-semibold tracking-[-.04em] text-[#214968] sm:text-2xl">{theme.title}</h2><p className="mt-3 max-w-sm text-sm font-medium leading-6 text-[#397fb4]">{theme.question}</p></div>
+              <p className="max-w-lg text-sm leading-7 text-[#6a8195]">{theme.detail}</p>
+            </article>
+          </Reveal>)}
+        </div>
+
+        <Reveal><section className="mt-16 rounded-[2rem] border border-white/90 bg-[linear-gradient(120deg,rgba(255,255,255,.92),rgba(224,242,255,.88))] p-8 shadow-[0_24px_70px_-54px_rgba(40,104,150,.3)] sm:p-11">
+          <Eyebrow>More to come</Eyebrow>
+          <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-[-.06em] text-[#173b5b] sm:text-4xl">Good ideas deserve more than a quick take.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#607a91]">As I learn and form clearer perspectives, I’ll use this page for longer notes and reflections. For now, these questions are a map of what I’m curious about.</p>
+          <a href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#397fb4] transition hover:gap-3">A little more about me <ArrowUpRight size={15} /></a>
+        </section></Reveal>
+      </div>
+    </main>
+    <PageFooter />
+  </>;
 }
 
 export default function App() {
