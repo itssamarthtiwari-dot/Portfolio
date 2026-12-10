@@ -29,6 +29,7 @@ const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
   { label: 'Agents', href: '/#work' },
+  { label: 'Static Apex', href: '/static-apex' },
   { label: 'About', href: '/about' },
   { label: 'Thoughts', href: '/thoughts' },
   { label: 'Contact', href: '/#contact' },
@@ -527,36 +528,42 @@ function ThoughtsPage() {
 }
 
 function StaticApexPage() {
-  const particles = Array.from({ length: 32 }, (_, index) => (index * 360) / 32);
+  const particles = Array.from({ length: 48 }, (_, index) => (index * 360) / 48);
   return (
     <main id="main-content" className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_42%,rgba(173,218,248,.5),transparent_42%),linear-gradient(125deg,#fff_0%,#f5faff_55%,#e8f5ff_100%)]" />
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_72%_46%,rgba(126,190,232,.34),transparent_40%),linear-gradient(125deg,#fff_0%,#f4faff_52%,#e7f4ff_100%)]" />
+      <div aria-hidden className="absolute -left-40 top-1/4 -z-10 h-80 w-80 rounded-full border border-[#a9d2ee]/30" />
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[.72fr_1.28fr]">
         <Reveal>
-          <Eyebrow>Early concept</Eyebrow>
+          <Eyebrow>Independent experiment</Eyebrow>
           <h1 className="font-display text-5xl font-semibold leading-[.98] tracking-[-.075em] text-[#173b5b] sm:text-7xl">Static Apex<span className="text-[#438fc9]">.</span></h1>
-          <p className="mt-7 max-w-lg text-base leading-8 text-[#587187]">An independent concept exploring how an intelligent technology idea could feel more intuitive. The direction is still evolving, so I’m keeping the details simple for now.</p>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#79a9ca]">Currently exploring · More soon</p>
-          <a href="/" className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]">Back to portfolio <ArrowRight size={15} /></a>
+          <p className="mt-6 text-sm font-medium tracking-wide text-[#6b8ba5] sm:text-base">An idea in motion.</p>
+          <div className="mt-8 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-[#83a9c7]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#68b5e8] shadow-[0_0_12px_rgba(104,181,232,.8)]" />
+            In progress
+          </div>
         </Reveal>
-        <Reveal delay={0.1}>
-          <div className="relative mx-auto grid aspect-square w-full max-w-[500px] place-items-center">
-            <div aria-hidden className="absolute inset-[8%] rounded-full border border-[#91c4e7]/45" />
-            <div aria-hidden className="absolute inset-[17%] rounded-full border border-dashed border-[#91c4e7]/55 apex-orbit" />
-            <div className="relative grid aspect-square w-[72%] place-items-center rounded-full">
+        <Reveal delay={0.08}>
+          <div className="relative mx-auto grid aspect-square w-full max-w-[660px] place-items-center">
+            <div aria-hidden className="absolute inset-[2%] rounded-full border border-[#91c4e7]/25" />
+            <div aria-hidden className="absolute inset-[9%] rounded-full border border-dashed border-[#91c4e7]/35 apex-orbit" />
+            <div aria-hidden className="absolute inset-[16%] rounded-full bg-[#a7d8f7]/20 blur-3xl" />
+            <div className="relative grid aspect-square w-[82%] place-items-center rounded-full">
               <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute inset-0 h-full w-full overflow-visible">
                 <defs>
-                  <radialGradient id="apex-glow"><stop offset="0%" stopColor="#7bb9e8" stopOpacity=".28" /><stop offset="72%" stopColor="#7bb9e8" stopOpacity=".04" /><stop offset="100%" stopColor="#7bb9e8" stopOpacity="0" /></radialGradient>
-                  <linearGradient id="apex-line"><stop offset="0%" stopColor="#8cc9f0" /><stop offset="50%" stopColor="#286baf" /><stop offset="100%" stopColor="#9bd8fa" /></linearGradient>
+                  <radialGradient id="apex-glow"><stop offset="0%" stopColor="#83c5ef" stopOpacity=".36" /><stop offset="68%" stopColor="#7bb9e8" stopOpacity=".08" /><stop offset="100%" stopColor="#7bb9e8" stopOpacity="0" /></radialGradient>
+                  <linearGradient id="apex-line"><stop offset="0%" stopColor="#a8dcfa" /><stop offset="48%" stopColor="#367fb9" /><stop offset="100%" stopColor="#8ed0f5" /></linearGradient>
                 </defs>
-                <circle cx="200" cy="200" r="174" fill="url(#apex-glow)" />
-                <path className="apex-wave" d="M200 32 C252 22 294 48 330 83 C367 119 378 164 365 211 C354 261 326 307 282 338 C238 369 184 375 137 354 C88 333 49 296 34 248 C18 197 31 147 61 107 C93 65 145 42 200 32Z" fill="none" stroke="url(#apex-line)" strokeWidth="3" />
-                <path className="apex-wave apex-wave-secondary" d="M200 53 C247 44 288 69 318 101 C348 133 359 174 347 215 C336 257 310 293 271 319 C232 345 188 350 145 331 C102 313 68 281 55 238 C42 196 53 154 80 120 C108 85 153 61 200 53Z" fill="none" stroke="#72b6e4" strokeOpacity=".42" strokeWidth="1.5" />
+                <circle cx="200" cy="200" r="190" fill="url(#apex-glow)" />
+                <path className="apex-wave apex-wave-one" d="M200 27 C248 20 284 45 326 77 C366 108 384 159 367 207 C352 258 330 294 282 330 C239 362 186 377 137 352 C88 327 43 296 31 245 C18 194 31 143 67 101 C101 61 151 34 200 27Z" fill="none" stroke="url(#apex-line)" strokeWidth="3.2" />
+                <path className="apex-wave apex-wave-two" d="M200 47 C251 38 292 65 321 99 C351 134 360 174 348 217 C336 260 303 297 267 321 C225 350 183 350 143 332 C98 311 64 279 53 237 C39 190 54 153 82 119 C111 84 153 56 200 47Z" fill="none" stroke="#68afe0" strokeOpacity=".58" strokeWidth="2" />
+                <path className="apex-wave apex-wave-three" d="M200 67 C246 58 282 83 309 112 C335 143 344 179 332 217 C321 254 292 285 258 306 C222 329 183 331 149 314 C110 296 81 269 70 232 C59 195 69 159 96 129 C123 99 160 74 200 67Z" fill="none" stroke="#9bd5f4" strokeOpacity=".7" strokeWidth="1.2" />
               </svg>
-              <div className="apex-particles" aria-hidden="true">{particles.map((angle) => <span key={angle} style={{ transform: 'rotate(' + angle + 'deg) translateX(164px)' }} />)}</div>
+              <div className="apex-particles" aria-hidden="true">{particles.map((angle) => <span key={angle} style={{ transform: 'rotate(' + angle + 'deg) translateX(190px)' }} />)}</div>
+              <div className="apex-particles apex-particles-inner" aria-hidden="true">{particles.slice(0, 24).map((angle, index) => <span key={angle} style={{ transform: 'rotate(' + (angle + 7) + 'deg) translateX(' + (142 + (index % 3) * 8) + 'px)' }} />)}</div>
               <div className="relative z-10 text-center">
-                <span className="block font-display text-3xl font-semibold tracking-[-.07em] text-[#245f96] sm:text-4xl">Static</span>
-                <span className="block font-display text-3xl font-semibold tracking-[-.07em] text-[#438fc9] sm:text-4xl">Apex</span>
+                <span className="block font-display text-4xl font-semibold tracking-[-.075em] text-[#245f96] sm:text-5xl">Static</span>
+                <span className="block font-display text-4xl font-semibold tracking-[-.075em] text-[#438fc9] sm:text-5xl">Apex</span>
               </div>
             </div>
           </div>
