@@ -2400,3 +2400,56 @@ body { color: #173b5b; }
   .apex-orb-halo,.apex-orb-wave,.apex-orb-core,.apex-orb-particles,.apex-particle { animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+
+/* Refined motion layer — subtle ambient movement and tactile interactions */
+.hero-scene::before,
+.hero-scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+.hero-scene::before {
+  width: min(52vw, 620px);
+  aspect-ratio: 1;
+  right: -10%;
+  top: 14%;
+  background: radial-gradient(circle,rgba(115,190,235,.2),rgba(173,220,249,.09) 48%,transparent 72%);
+  filter: blur(12px);
+  animation: ambient-drift 13s ease-in-out infinite alternate;
+}
+.hero-scene::after {
+  width: min(28vw, 300px);
+  aspect-ratio: 1;
+  left: -8%;
+  bottom: 4%;
+  background: radial-gradient(circle,rgba(170,218,248,.18),transparent 70%);
+  filter: blur(10px);
+  animation: ambient-drift 17s ease-in-out infinite alternate-reverse;
+}
+.learning-note-card {
+  transform: translateZ(0);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .45s ease;
+}
+.learning-note-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(102,171,216,.42);
+  box-shadow: 0 26px 58px -34px rgba(38,111,164,.28);
+}
+.apex-orb {
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.apex-orb:hover { transform: scale(1.035); }
+.apex-orb:hover .apex-orb-particles { animation-duration: 18s; }
+@keyframes ambient-drift {
+  0% { transform: translate3d(-2%,0,0) scale(.94); }
+  50% { transform: translate3d(3%,4%,0) scale(1.05); }
+  100% { transform: translate3d(-1%,7%,0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene::before,.hero-scene::after { animation: none !important; }
+  .learning-note-card,.apex-orb { transition: none !important; }
+  .learning-note-card:hover,.apex-orb:hover { transform: none !important; }
+}
