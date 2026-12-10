@@ -129,6 +129,55 @@ function Journey() {
   </section>;
 }
 
+
+const exploration = [
+  { number: '01', title: 'Artificial intelligence', detail: 'How intelligent tools work, where they are useful and how people can use them thoughtfully.' },
+  { number: '02', title: 'The technology around us', detail: 'The products, systems and ideas changing how we learn, communicate and create.' },
+  { number: '03', title: 'Ideas into reality', detail: 'The connection between creative thinking, useful problem-solving and entrepreneurship.' },
+];
+
+function Exploration() {
+  return <section className="px-6 py-20 sm:px-10 sm:py-24 lg:px-12">
+    <div className="mx-auto max-w-6xl">
+      <Reveal><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div><Eyebrow>What I’m exploring</Eyebrow><h2 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] tracking-[-.07em] text-[#173b5b] sm:text-5xl">Questions worth <span className="font-serif font-normal italic text-[#438fc9]">following.</span></h2></div>
+        <p className="max-w-md text-sm leading-7 text-[#607a91]">A few broad directions that keep me curious. I’m treating these as learning paths, not a list of expertise.</p>
+      </div></Reveal>
+      <div className="mt-10 divide-y divide-[#b7d5eb]/70 border-y border-[#b7d5eb]/70">
+        {exploration.map((item, i) => <Reveal key={item.number} delay={i * .05}>
+          <article className="grid gap-3 py-6 sm:grid-cols-[70px_1fr_1.1fr] sm:items-center sm:gap-6">
+            <span className="font-display text-sm font-semibold text-[#8bb8d8]">{item.number}</span>
+            <h3 className="font-display text-xl font-semibold tracking-[-.04em] text-[#214968]">{item.title}</h3>
+            <p className="max-w-lg text-sm leading-6 text-[#6a8195]">{item.detail}</p>
+          </article>
+        </Reveal>)}
+      </div>
+      <div className="mt-7"><a href="/thoughts" className="inline-flex items-center gap-2 text-sm font-semibold text-[#397fb4] transition hover:gap-3">Explore all my interests <ArrowUpRight size={15} /></a></div>
+    </div>
+  </section>;
+}
+
+function Approach() {
+  const steps = [
+    { title: 'Stay curious', copy: 'Start with questions. Look for context before jumping to conclusions.' },
+    { title: 'Understand the details', copy: 'Break complicated ideas into smaller parts and learn how they fit together.' },
+    { title: 'Try, reflect, improve', copy: 'Experiment where possible, notice what works and keep refining the approach.' },
+  ];
+  return <section className="px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
+    <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/90 bg-[linear-gradient(125deg,rgba(255,255,255,.9),rgba(226,243,255,.86))] p-7 shadow-[0_24px_70px_-54px_rgba(40,104,150,.3)] sm:p-10 lg:p-12">
+      <Reveal><div className="grid gap-8 md:grid-cols-[.85fr_1.15fr] md:gap-14">
+        <div><Eyebrow>A work in progress</Eyebrow><h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-.07em] text-[#173b5b] sm:text-5xl">How I like to <span className="font-serif font-normal italic text-[#438fc9]">learn.</span></h2><p className="mt-5 max-w-sm text-sm leading-7 text-[#607a91]">There’s no shortcut to understanding. This is the simple approach I try to bring to new subjects and ideas.</p></div>
+        <div className="space-y-6">
+          {steps.map((step, i) => <div key={step.title} className="grid grid-cols-[42px_1fr] gap-4">
+            <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#c7e0f1] bg-white/80 font-display text-sm font-semibold text-[#438fc9]">0{i + 1}</span>
+            <div><h3 className="font-display text-lg font-semibold text-[#214968]">{step.title}</h3><p className="mt-1 text-sm leading-6 text-[#6a8195]">{step.copy}</p></div>
+          </div>)}
+        </div>
+      </div></Reveal>
+    </div>
+  </section>;
+}
+
 function StaticApex() {
   const particles = Array.from({ length: 42 }, (_, i) => {
     const angle = (i / 42) * Math.PI * 2;
@@ -221,7 +270,7 @@ export default function App() {
     <div className="min-h-screen overflow-hidden bg-[#f5faff] font-body text-[#173b5b]">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
       <Header active={isAbout ? 'About' : isThoughts ? 'Thoughts' : ''} />
-      {isAbout ? <AboutPage /> : isThoughts ? <ThoughtsPage /> : <main id="main-content"><Hero /><Journey /><StaticApex /><YouTubeSection /><Contact /></main>}
+      {isAbout ? <AboutPage /> : isThoughts ? <ThoughtsPage /> : <main id="main-content"><Hero /><Journey /><Exploration /><Approach /><StaticApex /><YouTubeSection /><Contact /></main>}
     </div>
   </MotionConfig>;
 }
