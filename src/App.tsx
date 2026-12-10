@@ -240,7 +240,7 @@ function PageFooter() {
   return <footer className="mx-auto mt-20 flex max-w-6xl flex-col gap-3 border-t border-[#b7d5eb]/70 px-6 py-7 text-xs text-[#7890a5] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
     <a href="/" className="font-display text-sm font-semibold text-[#315b7d]">Samarth Tiwari<span className="text-[#438fc9]">.</span></a>
     <span>© {new Date().getFullYear()} Samarth Tiwari</span>
-    <a href={\`mailto:\${CONTACT.email}\`} className="transition hover:text-[#286b9f]">{CONTACT.email}</a>
+    <a href={"mailto:" + CONTACT.email} className="transition hover:text-[#286b9f]">{CONTACT.email}</a>
   </footer>;
 }
 
