@@ -73,6 +73,13 @@ button {
   outline-offset: 4px;
 }
 
+/* Agent cards and orbit accents */
+.agent-orbit { animation: agent-orbit 18s linear infinite; }
+@keyframes agent-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .agent-orbit { animation: none !important; }
+}
+
 /* Static Apex particle field */
 .apex-orbit {
   animation: apex-orbit-turn 34s linear infinite;
