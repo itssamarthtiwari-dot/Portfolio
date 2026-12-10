@@ -2,9 +2,9 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, BookOpen, Compass, Lightbulb,
-  Mail, Menu, X, Youtube, Sparkles, Globe2, Code2, Layers3,
+  Mail, Menu, X, Youtube, Sparkles, Code2, Layers3,
 } from 'lucide-react';
-import { CONTACT, FOCUS_AREAS } from '@/lib/data';
+import { CONTACT } from '@/lib/data';
 
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 const navigation = [
