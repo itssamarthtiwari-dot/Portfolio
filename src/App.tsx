@@ -41,7 +41,8 @@ function Header({ active = '' }: { active?: string }) {
         </a>
         <div className="hidden items-center gap-1 rounded-xl border border-[#deedf8] bg-[#f7fbff]/80 p-1 md:flex">
           {navigation.map(item => <a key={item.label} href={item.href}
-            aria-current={active === item.label ? 'page' : undefined}\n            className={`rounded-lg px-4 py-2.5 text-xs font-semibold transition ${active === item.label ? 'bg-white text-[#286b9f] shadow-sm' : item.label === 'Contact' ? 'bg-[#244d70] text-white hover:bg-[#286b9f]' : 'text-[#617b91] hover:bg-white hover:text-[#286b9f]'}`}>
+            aria-current={active === item.label ? 'page' : undefined}
+            className={`rounded-lg px-4 py-2.5 text-xs font-semibold transition ${active === item.label ? 'bg-white text-[#286b9f] shadow-sm' : item.label === 'Contact' ? 'bg-[#244d70] text-white hover:bg-[#286b9f]' : 'text-[#617b91] hover:bg-white hover:text-[#286b9f]'}`}>
             {item.label}
           </a>)}
         </div>
