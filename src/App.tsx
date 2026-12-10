@@ -178,6 +178,35 @@ function Approach() {
   </section>;
 }
 
+
+const notebookItems = [
+  { label: 'AI, thoughtfully', title: 'Understand before you use.', copy: 'Look at how a tool works, what it is good at, where it can fall short and how people remain responsible for the result.', prompt: 'What should people understand before trusting an AI tool?', icon: BrainCircuit },
+  { label: 'Technology & the web', title: 'Make complexity feel clear.', copy: 'Explore how useful digital experiences bring together clear interfaces, reliable systems and thoughtful details.', prompt: 'What makes a digital experience feel effortless?', icon: Code2 },
+  { label: 'Ideas & execution', title: 'Turn questions into experiments.', copy: 'Start with a real question, explore different approaches and improve an idea through learning and feedback.', prompt: 'How can a small experiment teach you something valuable?', icon: Layers3 },
+];
+
+function LearningNotebook() {
+  return <section className="px-6 py-20 sm:px-10 sm:py-24 lg:px-12">
+    <div className="mx-auto max-w-6xl">
+      <Reveal><div className="grid gap-5 md:grid-cols-[.9fr_1.1fr] md:items-end">
+        <div><Eyebrow>The learning notebook</Eyebrow><h2 className="max-w-lg font-display text-4xl font-semibold leading-[1.08] tracking-[-.07em] text-[#173b5b] sm:text-5xl">Not just topics. <span className="font-serif font-normal italic text-[#438fc9]">Better questions.</span></h2></div>
+        <p className="max-w-xl text-sm leading-7 text-[#607a91]">A few ideas I want to keep exploring. These are starting points for learning, not claims of expertise or finished conclusions.</p>
+      </div></Reveal>
+      <div className="mt-10 grid gap-3 lg:grid-cols-3">
+        {notebookItems.map((item, i) => { const Icon = item.icon; return <Reveal key={item.label} delay={i * .06}>
+          <article className="group flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/75 p-6 shadow-[0_18px_45px_-34px_rgba(37,85,125,.28)] transition duration-300 hover:-translate-y-1 hover:bg-white sm:p-7">
+            <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">{item.label}</span><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]"><Icon size={18} /></span></div>
+            <h3 className="mt-7 font-display text-xl font-semibold tracking-[-.04em] text-[#214968]">{item.title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-7 text-[#6a8195]">{item.copy}</p>
+            <div className="mt-7 border-t border-[#d9eaf6] pt-5"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#8aa9bf]">A question to explore</p><p className="mt-2 text-sm font-medium leading-6 text-[#397fb4]">{item.prompt}</p></div>
+          </article>
+        </Reveal>; })}
+      </div>
+      <div className="mt-7"><a href="/thoughts" className="inline-flex items-center gap-2 text-sm font-semibold text-[#397fb4] transition hover:gap-3">Explore the topics behind these questions <ArrowUpRight size={15} /></a></div>
+    </div>
+  </section>;
+}
+
 function StaticApex() {
   const particles = Array.from({ length: 42 }, (_, i) => {
     const angle = (i / 42) * Math.PI * 2;
@@ -356,7 +385,7 @@ export default function App() {
     <div className="min-h-screen overflow-hidden bg-[#f5faff] font-body text-[#173b5b]">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
       <Header active={isAbout ? 'About' : isThoughts ? 'Thoughts' : ''} />
-      {isAbout ? <AboutPage /> : isThoughts ? <ThoughtsPage /> : <main id="main-content"><Hero /><Journey /><Exploration /><Approach /><StaticApex /><YouTubeSection /><Contact /></main>}
+      {isAbout ? <AboutPage /> : isThoughts ? <ThoughtsPage /> : <main id="main-content"><Hero /><Journey /><Exploration /><Approach /><LearningNotebook /><StaticApex /><YouTubeSection /><Contact /></main>}
     </div>
   </MotionConfig>;
 }
