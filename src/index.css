@@ -2057,3 +2057,22 @@ body { background:#f8fbff !important; }
 @media (max-width:700px) {
   .creator-mobile-menu { background:rgba(255,255,255,.97); }
 }
+
+
+/* Solid sky-blue page background — no white/blue gradient blend */
+html, body, .creator-site {
+  background: #87ceeb !important;
+}
+.creator-site {
+  background: #87ceeb !important;
+}
+.creator-hero,
+.creator-pillars-section,
+.creator-work-section,
+.creator-about-section,
+.creator-skills-section,
+.creator-journey-section,
+.creator-now-section,
+.creator-library-section {
+  background: #87ceeb !important;
+}
