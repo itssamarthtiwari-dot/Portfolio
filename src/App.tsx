@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDown, ArrowUpRight, BrainCircuit, Compass, Lightbulb, Mail, Menu, X,
-  Youtube, Sparkles, Globe2, BookOpen, Code2, WandSparkles, MessageCircle,
+  Youtube, Sparkles, Globe2, BookOpen, Code2, WandSparkles,
 } from 'lucide-react';
 import { CONTACT, FOCUS_AREAS } from '@/lib/data';
 
