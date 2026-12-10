@@ -225,6 +225,27 @@
           transform: none;
         }
       }
+    
+      /* Keep the not-found page within the portfolio's Arctic Blue visual system. */
+      :root { color-scheme: light; }
+      body {
+        background:
+          radial-gradient(800px 460px at 82% 16%, rgba(67, 143, 201, 0.14), transparent 64%),
+          radial-gradient(640px 400px at 10% 100%, rgba(156, 203, 237, 0.2), transparent 66%),
+          #f8fbff;
+        color: #173b5b;
+      }
+      .card {
+        border-color: rgba(67, 143, 201, 0.18);
+        background: linear-gradient(160deg, rgba(255,255,255,.96), rgba(232,245,255,.88));
+        box-shadow: 0 30px 90px -55px rgba(23,59,91,.25);
+      }
+      .name, .title { color: #173b5b; }
+      .copy { color: #607a91; }
+      .button { background: #244d70; color: #fff; }
+      .button:hover { background: #286b9f; }
+      .ring { border-color: rgba(67,143,201,.12); }
+      .mark { background: linear-gradient(150deg,#397fb4,#244d70); }
     </style>
   </head>
   <body>
