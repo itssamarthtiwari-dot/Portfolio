@@ -787,6 +787,14 @@ function Contact() {
               >
                 <Youtube size={16} /> YouTube <ArrowUpRight size={13} />
               </a>
+              <a
+                href="https://github.com/itssamarthtiwari-dot/Portfolio"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e] transition hover:bg-white"
+              >
+                <Github size={16} /> GitHub <ArrowUpRight size={13} />
+              </a>
             </div>
           </div>
         </Reveal>
