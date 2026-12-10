@@ -53,6 +53,7 @@ function Header({ active = '' }: { active?: string }) {
       </nav>
       {open && <div id="mobile-menu" className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white bg-white/95 p-3 shadow-xl backdrop-blur-xl md:hidden">
         {navigation.map(item => <a key={item.label} href={item.href} onClick={() => setOpen(false)}
+          aria-current={active === item.label ? 'page' : undefined}
           className="block rounded-xl px-4 py-3.5 text-sm font-semibold text-[#355873] transition hover:bg-[#f0f8ff]">{item.label}</a>)}
       </div>}
     </header>
