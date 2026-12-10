@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, BookOpen, Compass, Lightbulb,
@@ -34,14 +34,14 @@ function Eyebrow({ children }: { children: ReactNode }) {
 function Header({ active = '' }: { active?: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-7">
+    <header onKeyDown={event => { if (event.key === 'Escape') setOpen(false); }} className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-7">
       <nav aria-label="Main navigation" className="mx-auto flex h-[68px] max-w-6xl items-center justify-between rounded-2xl border border-white/80 bg-white/80 px-5 shadow-[0_12px_40px_-25px_rgba(28,73,111,.28)] backdrop-blur-2xl sm:px-7">
         <a href="/" onClick={() => setOpen(false)} className="font-display text-[15px] font-bold tracking-[-.045em] text-[#173b5b]">
           Samarth Tiwari<span className="text-[#438fc9]">.</span>
         </a>
         <div className="hidden items-center gap-1 rounded-xl border border-[#deedf8] bg-[#f7fbff]/80 p-1 md:flex">
           {navigation.map(item => <a key={item.label} href={item.href}
-            className={`rounded-lg px-4 py-2.5 text-xs font-semibold transition ${active === item.label ? 'bg-white text-[#286b9f] shadow-sm' : item.label === 'Contact' ? 'bg-[#244d70] text-white hover:bg-[#286b9f]' : 'text-[#617b91] hover:bg-white hover:text-[#286b9f]'}`}>
+            aria-current={active === item.label ? 'page' : undefined}\n            className={`rounded-lg px-4 py-2.5 text-xs font-semibold transition ${active === item.label ? 'bg-white text-[#286b9f] shadow-sm' : item.label === 'Contact' ? 'bg-[#244d70] text-white hover:bg-[#286b9f]' : 'text-[#617b91] hover:bg-white hover:text-[#286b9f]'}`}>
             {item.label}
           </a>)}
         </div>
@@ -222,7 +222,7 @@ function StaticApex() {
         <p className="mt-5 max-w-md text-sm leading-7 text-[#607a91]">A small glimpse of a bigger idea. Static Apex is being shaped quietly — more when the time is right.</p>
       </div></Reveal>
       <Reveal delay={.08}><div className="flex flex-col items-center justify-center py-4">
-        <div className="apex-orb" aria-label="Animated blue particle circle with Static Apex at its centre">
+        <div className="apex-orb" role="img" aria-label="Animated blue particle circle with Static Apex at its centre">
           <div className="apex-orb-halo" /><div className="apex-orb-wave" /><div className="apex-orb-core" />
           <div className="apex-orb-particles" aria-hidden="true">{particles}</div>
           <div className="apex-orb-label"><span>STATIC</span><strong>APEX</strong></div>
@@ -381,8 +381,26 @@ export default function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
   const isAbout = currentPath === '/about';
   const isThoughts = currentPath === '/thoughts';
+
+  useEffect(() => {
+    const page = isAbout
+      ? { title: 'About — Samarth Tiwari', description: 'Learn more about Samarth Tiwari, a student curious about AI, technology, creativity and learning.', path: '/about' }
+      : isThoughts
+        ? { title: 'Thoughts — Samarth Tiwari', description: 'Questions and ideas Samarth Tiwari is exploring across AI, technology, creativity and learning.', path: '/thoughts' }
+        : { title: 'Samarth Tiwari — Curious by Nature', description: 'Meet Samarth Tiwari — curious about artificial intelligence, technology, creativity and the ideas shaping how we learn and create.', path: '/' };
+    const canonicalUrl = `https://samarthtiwari.com${page.path}`;
+    document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', page.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', page.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', page.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', page.description);
+  }, [isAbout, isThoughts]);
+
   return <MotionConfig reducedMotion="user">
-    <div className="min-h-screen overflow-hidden bg-[#f5faff] font-body text-[#173b5b]">
+    <div className="portfolio-shell min-h-screen font-body text-[#173b5b]">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
       <Header active={isAbout ? 'About' : isThoughts ? 'Thoughts' : ''} />
       {isAbout ? <AboutPage /> : isThoughts ? <ThoughtsPage /> : <main id="main-content"><Hero /><Journey /><Exploration /><Approach /><LearningNotebook /><StaticApex /><YouTubeSection /><Contact /></main>}
