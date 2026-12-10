@@ -89,9 +89,6 @@ export default function Cursor() {
       const x = shell.x;
       const y = shell.y;
       const radius = (hovering ? 21 : 18) * (pressed ? 0.93 : 1);
-      const scale = hovering ? 1.04 : 1;
-      const dotX = pointer.x - x;
-      const dotY = pointer.y - y;
 
       context.save();
       context.translate(x, y);
