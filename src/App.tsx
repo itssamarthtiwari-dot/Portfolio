@@ -245,6 +245,13 @@ function SelectedWork() {
               <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Personal project</p>
               <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">This portfolio</h3>
               <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">A website I’m designing and improving as a place to introduce myself, document what I’m learning and share the projects I make.</p>
+              <dl className="mt-6 grid gap-4 border-t border-[#e5eff7] pt-5 sm:grid-cols-2">
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">My contribution</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Planning, visual design, frontend implementation and iteration.</dd></div>
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">What I’m practising</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Responsive layouts, accessible navigation, page structure and motion.</dd></div>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'].map((tag) => <span key={tag} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{tag}</span>)}
+              </div>
               <div className="mt-auto flex flex-wrap gap-3 pt-7">
                 <a href="https://samarthtiwari.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f]">Visit website <ArrowUpRight size={14} /></a>
                 <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] px-4 py-3 text-xs font-semibold text-[#315d7e] transition hover:bg-[#f4faff]"><Github size={14} /> Source code</a>
@@ -260,11 +267,48 @@ function SelectedWork() {
               <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration</p>
               <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
               <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">An early concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language. It is still taking shape.</p>
+              <dl className="mt-6 grid gap-4 border-t border-[#e5eff7] pt-5 sm:grid-cols-2">
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">Current focus</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">A blue animated wave, orbiting particles and a clear visual identity.</dd></div>
+                <div><dt className="text-[10px] font-bold uppercase tracking-[.13em] text-[#83a6c1]">Project stage</dt><dd className="mt-1 text-xs leading-6 text-[#58758d]">Visual concept only; the wider idea is not being presented as a finished product.</dd></div>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {['Concept design', 'SVG', 'CSS animation', 'Visual exploration'].map((tag) => <span key={tag} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{tag}</span>)}
+              </div>
               <div className="mt-auto flex flex-wrap gap-3 pt-7">
                 <a href="/static-apex" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f]">View concept <ArrowRight size={14} /></a>
               </div>
             </article>
           </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BuildProcess() {
+  const steps = [
+    { number: '01', title: 'Understand', description: 'Start with the purpose, the people it should help and the problem worth solving.' },
+    { number: '02', title: 'Make a first version', description: 'Turn the idea into a small, working experience instead of adding features without a reason.' },
+    { number: '03', title: 'Review and refine', description: 'Check the details, test different screen sizes, listen to feedback and improve what matters.' },
+  ];
+  return (
+    <section className="px-6 py-20 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <Eyebrow>From idea to iteration</Eyebrow>
+          <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">How I approach building<span className="text-[#438fc9]">.</span></h2>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">A simple process I’m practising with personal projects—focused on usefulness, clarity and steady improvement.</p>
+        </Reveal>
+        <div className="mt-9 grid gap-3 md:grid-cols-3">
+          {steps.map((step, index) => (
+            <Reveal key={step.number} delay={index * 0.05}>
+              <article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6">
+                <span className="font-display text-sm font-semibold tracking-[.12em] text-[#8bb8d8]">{step.number}</span>
+                <h3 className="mt-5 font-display text-xl font-semibold text-[#214968]">{step.title}</h3>
+                <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{step.description}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -298,7 +342,10 @@ function Footer() {
     <footer className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-7 text-xs text-[#7890a5] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
       <a href="/" className="font-display text-sm font-semibold text-[#315b7d]">Samarth Tiwari<span className="text-[#438fc9]">.</span></a>
       <span>© {new Date().getFullYear()} Samarth Tiwari</span>
-      <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="transition hover:text-[#286b9f]">View source on GitHub <ArrowUpRight className="ml-1 inline" size={12} /></a>
+      <div className="flex flex-wrap gap-4">
+        <a href="https://github.com/itssamarthtiwari-dot" target="_blank" rel="noreferrer" className="transition hover:text-[#286b9f]">GitHub <ArrowUpRight className="ml-1 inline" size={12} /></a>
+        <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="transition hover:text-[#286b9f]">YouTube <ArrowUpRight className="ml-1 inline" size={12} /></a>
+      </div>
     </footer>
   );
 }
@@ -464,6 +511,7 @@ export default function App() {
             <Hero />
             <FocusSection />
             <SelectedWork />
+            <BuildProcess />
             <Contact />
           </main>
         )}
