@@ -2306,3 +2306,97 @@ body { background: #f5faff !important; }
   .creator-current-section { padding-top: 10px; padding-bottom: 65px; }
   .creator-contact-direct { max-width: 100%; font-size: 11px; }
 }
+
+
+/* Portfolio refresh — seamless Arctic sky blend and Static Apex motion */
+html, body {
+  min-height: 100%;
+  background: linear-gradient(125deg,#fff 0%,#f5faff 30%,#e5f3ff 58%,#f4faff 82%,#fff 100%) !important;
+  background-attachment: fixed;
+}
+body { color: #173b5b; }
+::selection { background: rgba(67,143,201,.2); color: #173b5b; }
+.apex-orb {
+  position: relative;
+  width: min(100%, 350px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  filter: drop-shadow(0 18px 35px rgba(52,133,190,.12));
+}
+.apex-orb-halo,.apex-orb-wave,.apex-orb-core,.apex-orb-particles {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.apex-orb-halo {
+  inset: 8%;
+  background: radial-gradient(circle,rgba(111,190,237,.16),rgba(111,190,237,.035) 58%,transparent 72%);
+  filter: blur(8px);
+  animation: apex-halo 5s ease-in-out infinite alternate;
+}
+.apex-orb-wave {
+  inset: 12%;
+  border: 1px solid rgba(54,143,204,.48);
+  background: radial-gradient(ellipse at 34% 28%,rgba(255,255,255,.72),rgba(125,199,239,.12) 48%,rgba(57,143,205,.08) 75%,transparent 78%);
+  box-shadow: inset 0 0 35px rgba(86,170,222,.17),0 0 34px rgba(71,160,218,.14);
+  animation: apex-wave 7s ease-in-out infinite;
+}
+.apex-orb-wave::before,.apex-orb-wave::after {
+  position: absolute;
+  content: "";
+  inset: -5%;
+  border: 1px solid rgba(74,157,211,.26);
+  border-radius: 43% 57% 62% 38% / 47% 42% 58% 53%;
+}
+.apex-orb-wave::before { animation: apex-wave 9s ease-in-out infinite reverse; }
+.apex-orb-wave::after { inset: 7%; border-color: rgba(255,255,255,.68); animation: apex-wave 11s ease-in-out infinite; }
+.apex-orb-core {
+  inset: 25%;
+  background: radial-gradient(circle at 35% 28%,rgba(255,255,255,.98),rgba(219,242,255,.9) 42%,rgba(154,211,244,.72) 100%);
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: inset 0 0 30px rgba(255,255,255,.95),0 0 55px rgba(71,160,218,.2);
+  animation: apex-core 5s ease-in-out infinite;
+}
+.apex-orb-particles { inset: 0; animation: apex-particle-orbit 32s linear infinite; }
+.apex-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: #4d9fd3;
+  box-shadow: 0 0 9px rgba(57,143,205,.8),0 0 18px rgba(107,190,237,.5);
+  animation: apex-particle-pulse 2.8s ease-in-out infinite;
+}
+.apex-particle:nth-child(3n) { width: 6px; height: 6px; background: #a1d7f5; }
+.apex-particle:nth-child(4n) { opacity: .55; }
+.apex-orb-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: #244d70;
+  text-align: center;
+  text-shadow: 0 2px 16px rgba(255,255,255,.9);
+}
+.apex-orb-label span { font-size: 9px; font-weight: 800; letter-spacing: .38em; color: #5599c8; }
+.apex-orb-label strong { font-family: "Space Grotesk",sans-serif; font-size: clamp(2rem,5vw,2.8rem); font-weight: 700; letter-spacing: -.08em; }
+@keyframes apex-wave {
+  0%,100% { border-radius: 48% 52% 56% 44% / 48% 43% 57% 52%; transform: rotate(-8deg) scale(.98); }
+  50% { border-radius: 57% 43% 44% 56% / 42% 57% 43% 58%; transform: rotate(8deg) scale(1.035); }
+}
+@keyframes apex-core { 0%,100% { transform: scale(.97); } 50% { transform: scale(1.04); } }
+@keyframes apex-halo { from { opacity: .55; transform: scale(.94); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes apex-particle-orbit { to { transform: rotate(360deg); } }
+@keyframes apex-particle-pulse { 0%,100% { opacity: .45; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.35); } }
+@media (max-width: 640px) {
+  .apex-orb { width: min(100%, 300px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apex-orb-halo,.apex-orb-wave,.apex-orb-core,.apex-orb-particles,.apex-particle { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
