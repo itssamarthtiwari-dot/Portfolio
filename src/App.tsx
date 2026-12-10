@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -10,6 +10,8 @@ import {
   Menu,
   X,
   Youtube,
+  Github,
+  ExternalLink,
   Globe2,
   Code2,
   Sparkles,
@@ -205,8 +207,8 @@ function Hero() {
             </div>
 
             <div className="relative flex min-h-[260px] flex-col justify-center py-9">
-              <div className="font-display text-[clamp(9rem,20vw,12rem)] font-semibold leading-[.78] tracking-[-.13em] text-[#397fb4]">
-                S<span className="text-[#9bcbed]">.</span>
+              <div aria-label="ST monogram" className="font-display text-[clamp(8rem,19vw,11rem)] font-semibold leading-[.78] tracking-[-.13em] text-[#397fb4]">
+                S<span className="text-[#9bcbed]">T.</span>
               </div>
               <p className="mt-7 max-w-[245px] text-sm leading-6 text-[#58758d]">
                 Learning, questioning and finding new ways to look at the world.
@@ -321,13 +323,13 @@ function Interests() {
         <Reveal>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Things I’m drawn to</Eyebrow>
+              <Eyebrow>Notes from an open mind</Eyebrow>
               <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-[#173b5b] sm:text-5xl">
-                Areas of curiosity<span className="text-[#438fc9]">.</span>
+                Thoughts &amp; questions<span className="text-[#438fc9]">.</span>
               </h2>
             </div>
             <p className="max-w-xs text-sm leading-6 text-[#6b8499]">
-              A few subjects I enjoy learning about and exploring.
+              A living collection of subjects I’m exploring, questions I’m asking and ideas I’m still working through.
             </p>
           </div>
         </Reveal>
@@ -351,6 +353,29 @@ function Interests() {
               </Reveal>
             );
           })}
+        </div>
+
+        <div className="mt-16 border-t border-[#d7e8f5] pt-10">
+          <Reveal>
+            <Eyebrow>Questions I keep coming back to</Eyebrow>
+            <h3 className="font-display text-2xl font-semibold tracking-[-.045em] text-[#214968] sm:text-3xl">A few open tabs in my mind.</h3>
+          </Reveal>
+          <div className="mt-7 grid gap-3 md:grid-cols-3">
+            {[
+              { number: '01', title: 'What makes technology useful?', body: 'The most interesting tools are not just impressive. They help people do something meaningful, clearly and thoughtfully.' },
+              { number: '02', title: 'Learning by making', body: 'A project can turn a vague question into something concrete. Trying, reviewing and improving is part of understanding.' },
+              { number: '03', title: 'Ideas need iteration', body: 'A first version is a starting point, not a final answer. Good work often comes from noticing what is missing and refining it.' },
+            ].map((note, index) => (
+              <Reveal key={note.number} delay={index * 0.05}>
+                <article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-6">
+                  <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">{note.number} / FIELD NOTE</span>
+                  <h4 className="mt-5 font-display text-lg font-semibold text-[#214968]">{note.title}</h4>
+                  <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{note.body}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-[#7890a5]">These are evolving notes, not finished essays. I’ll add more as my thinking develops.</p>
         </div>
       </div>
     </section>
@@ -470,6 +495,8 @@ const SELECTED_WORK = [
     description: 'Designed and iterated on my own digital space to bring together my interests, projects and learning journey.',
     status: 'Ongoing',
     icon: Globe2,
+    href: 'https://samarthtiwari.com',
+    action: 'Visit website',
   },
   {
     number: '02',
@@ -478,6 +505,8 @@ const SELECTED_WORK = [
     description: 'Exploring a futuristic AI-inspired concept and developing its visual direction and identity.',
     status: 'In development',
     icon: BrainCircuit,
+    href: '/static-apex',
+    action: 'Explore concept',
   },
   {
     number: '03',
@@ -486,6 +515,8 @@ const SELECTED_WORK = [
     description: 'Creating a recognisable ST monogram and a consistent visual language for my online presence.',
     status: 'Created',
     icon: Sparkles,
+    href: '/icon.svg',
+    action: 'View brand mark',
   },
   {
     number: '04',
@@ -494,6 +525,8 @@ const SELECTED_WORK = [
     description: 'Building an online space to share and explore ideas beyond this website.',
     status: 'Online',
     icon: Youtube,
+    href: YOUTUBE_URL,
+    action: 'Visit channel',
   },
 ];
 
@@ -573,6 +606,9 @@ function SelectedWork() {
                   <p className="mt-6 text-[10px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">{item.category}</p>
                   <h3 className="mt-2 font-display text-xl font-semibold tracking-[-.035em] text-[#214968]">{item.title}</h3>
                   <p className="mt-2 max-w-lg text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
+                  <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined} className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#397fb4] transition hover:gap-3">
+                    {item.action} <ExternalLink size={13} />
+                  </a>
                 </article>
               </Reveal>
             );
@@ -580,6 +616,91 @@ function SelectedWork() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Milestones() {
+  const items = [
+    { date: '01', title: 'Started a personal portfolio', detail: 'Created a home for my interests, work in progress and learning journey.' },
+    { date: '02', title: 'Developed an ST visual identity', detail: 'Built a simple monogram and carried the visual language across the website.' },
+    { date: '03', title: 'Exploring Static Apex', detail: 'Started shaping an independent concept and its visual direction.' },
+  ];
+
+  return (
+    <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <Eyebrow>Progress over trophies</Eyebrow>
+          <div className="grid gap-5 md:grid-cols-[.9fr_1.1fr] md:items-end">
+            <h2 className="max-w-lg font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
+              Small steps. <span className="font-serif font-normal italic text-[#438fc9]">Real progress.</span>
+            </h2>
+            <p className="max-w-xl text-sm leading-7 text-[#607a91]">
+              A few genuine milestones from my learning and building journey so far. I’d rather share real progress than fill this space with awards or claims that don’t belong here.
+            </p>
+          </div>
+        </Reveal>
+        <div className="mt-9 grid gap-3 md:grid-cols-3">
+          {items.map((item, index) => (
+            <Reveal key={item.date} delay={index * 0.05}>
+              <article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6">
+                <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">MILESTONE {item.date}</span>
+                <h3 className="mt-5 font-display text-lg font-semibold text-[#214968]">{item.title}</h3>
+                <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{item.detail}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StaticApex() {
+  const particles = Array.from({ length: 32 }, (_, index) => (index * 360) / 32);
+
+  return (
+    <main id="main-content" className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_42%,rgba(173,218,248,.5),transparent_42%),linear-gradient(125deg,#fff_0%,#f5faff_55%,#e8f5ff_100%)]" />
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[.9fr_1.1fr]">
+        <Reveal>
+          <Eyebrow>A concept in progress</Eyebrow>
+          <h1 className="font-display text-5xl font-semibold leading-[.98] tracking-[-.075em] text-[#173b5b] sm:text-7xl">Static Apex<span className="text-[#438fc9]">.</span></h1>
+          <p className="mt-7 max-w-lg text-base leading-8 text-[#587187]">
+            An independent concept taking shape around a simple question: how can intelligent technology feel more intuitive? I’m exploring the idea and its visual identity before sharing more.
+          </p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#79a9ca]">Currently exploring · More soon</p>
+          <a href="/" className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]">
+            Back to portfolio <ArrowRight size={15} />
+          </a>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <div className="relative mx-auto grid aspect-square w-full max-w-[520px] place-items-center">
+            <div aria-hidden className="absolute inset-[8%] rounded-full border border-[#91c4e7]/45" />
+            <div aria-hidden className="absolute inset-[17%] rounded-full border border-dashed border-[#91c4e7]/55 apex-orbit" />
+            <div className="relative grid aspect-square w-[72%] place-items-center rounded-full">
+              <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute inset-0 h-full w-full overflow-visible">
+                <defs>
+                  <radialGradient id="apex-glow"><stop offset="0%" stopColor="#7bb9e8" stopOpacity=".28" /><stop offset="72%" stopColor="#7bb9e8" stopOpacity=".04" /><stop offset="100%" stopColor="#7bb9e8" stopOpacity="0" /></radialGradient>
+                  <linearGradient id="apex-line"><stop offset="0%" stopColor="#8cc9f0" /><stop offset="50%" stopColor="#286baf" /><stop offset="100%" stopColor="#9bd8fa" /></linearGradient>
+                </defs>
+                <circle cx="200" cy="200" r="174" fill="url(#apex-glow)" />
+                <path className="apex-wave" d="M200 32 C252 22 294 48 330 83 C367 119 378 164 365 211 C354 261 326 307 282 338 C238 369 184 375 137 354 C88 333 49 296 34 248 C18 197 31 147 61 107 C93 65 145 42 200 32Z" fill="none" stroke="url(#apex-line)" strokeWidth="3" />
+                <path className="apex-wave apex-wave-secondary" d="M200 53 C247 44 288 69 318 101 C348 133 359 174 347 215 C336 257 310 293 271 319 C232 345 188 350 145 331 C102 313 68 281 55 238 C42 196 53 154 80 120 C108 85 153 61 200 53Z" fill="none" stroke="#72b6e4" strokeOpacity=".42" strokeWidth="1.5" />
+              </svg>
+              <div className="apex-particles" aria-hidden="true">
+                {particles.map((angle) => <span key={angle} style={{ transform: `rotate(${angle}deg) translateX(164px)` }} />)}
+              </div>
+              <div className="relative z-10 text-center">
+                <span className="block font-display text-3xl font-semibold tracking-[-.07em] text-[#245f96] sm:text-4xl">Static</span>
+                <span className="block font-display text-3xl font-semibold tracking-[-.07em] text-[#438fc9] sm:text-4xl">Apex</span>
+                <span className="mt-3 block text-[8px] font-bold uppercase tracking-[.24em] text-[#7ca9ca]">Concept  /  001</span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </main>
   );
 }
 
@@ -694,6 +815,22 @@ export default function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
   const isAboutPage = currentPath === '/about';
   const isThoughtsPage = currentPath === '/thoughts';
+  const isStaticApexPage = currentPath === '/static-apex';
+
+  useEffect(() => {
+    const page = isAboutPage
+      ? { title: 'About Samarth Tiwari', description: 'A little more about Samarth Tiwari, his interests, learning journey and approach to ideas.' }
+      : isThoughtsPage
+        ? { title: 'Thoughts & Questions — Samarth Tiwari', description: 'Field notes, questions and evolving ideas on technology, creativity and learning.' }
+        : isStaticApexPage
+          ? { title: 'Static Apex — A Concept in Progress', description: 'Explore Static Apex, an independent concept taking shape around intuitive intelligent technology.' }
+          : { title: 'Samarth Tiwari — Curious by Nature', description: 'Meet Samarth Tiwari: a student exploring artificial intelligence, technology, creativity and learning through personal projects.' };
+    document.title = page.title;
+    const description = document.querySelector('meta[name="description"]');
+    description?.setAttribute('content', page.description);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    canonical?.setAttribute('href', `https://samarthtiwari.com${currentPath === '/' ? '' : currentPath}`);
+  }, [currentPath, isAboutPage, isThoughtsPage, isStaticApexPage]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -705,9 +842,12 @@ export default function App() {
           Skip to content
         </a>
         <Header />
-        {isAboutPage ? (
+        {isStaticApexPage ? (
+          <StaticApex />
+        ) : isAboutPage ? (
           <main id="main-content">
             <About />
+            <StudentSection />
           </main>
         ) : isThoughtsPage ? (
           <main id="main-content">
@@ -718,6 +858,7 @@ export default function App() {
             <Hero />
             <Capabilities />
             <SelectedWork />
+            <Milestones />
             <YouTubeSection />
             <Contact />
           </main>
