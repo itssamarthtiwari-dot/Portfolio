@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { MotionConfig, motion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -241,32 +241,52 @@ const AGENTS = [
   { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative partner for turning rough ideas into structured outlines, visual directions and first drafts.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio could help shape a brief, explore a few directions and prepare editable starting points for a human to refine.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
 ];
 
-function AgentCard({ agent, index }: { agent: (typeof AGENTS)[number]; index: number }) {
+function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
   const [expanded, setExpanded] = useState(false);
   const Icon = agent.icon;
   return (
-    <Reveal delay={index * 0.045}>
-      <motion.article layout whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-white/90 bg-white/90 shadow-[0_16px_45px_-34px_rgba(37,85,125,.25)]">
-        <div className={'relative overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-7'}>
-          <div aria-hidden className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-[#8bbce0]/30 transition-transform duration-700 group-hover:scale-125" />
-          <div aria-hidden className="absolute -right-2 top-8 h-20 w-20 rounded-full border border-dashed border-[#8bbce0]/40 agent-orbit" />
-          <div className="relative flex items-start justify-between gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/80 bg-white/75 text-[#438fc9] shadow-sm"><Icon size={22} /></div>
-            <span className="rounded-full border border-white/90 bg-white/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">{agent.status}</span>
-          </div>
-          <div className="relative mt-8 flex items-end justify-between gap-3">
-            <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#6694b5]">{agent.category}</p><h3 className="mt-1 font-display text-3xl font-semibold tracking-[-.05em] text-[#214968]">{agent.name}<span className="text-[#438fc9]">.</span></h3></div>
-            <span className="font-mono text-[10px] font-semibold tracking-[.12em] text-[#83a9c7]">{agent.code}</span>
-          </div>
+    <motion.article
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      layout
+      whileHover={{ y: -5 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      className="group flex h-full flex-col overflow-y-auto rounded-[1.6rem] border border-white/90 bg-white/95 shadow-[0_30px_90px_-42px_rgba(37,85,125,.38)]"
+    >
+      <div className={'relative shrink-0 overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-7'}>
+        <div aria-hidden className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-[#8bbce0]/30 transition-transform duration-700 group-hover:scale-125" />
+        <div aria-hidden className="absolute -right-2 top-8 h-20 w-20 rounded-full border border-dashed border-[#8bbce0]/40 agent-orbit" />
+        <div className="relative flex items-start justify-between gap-3">
+          <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/80 bg-white/75 text-[#438fc9] shadow-sm"><Icon size={22} /></div>
+          <span className="rounded-full border border-white/90 bg-white/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#5886a9]">{agent.status}</span>
         </div>
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <p className="text-sm leading-7 text-[#6a8195]">{agent.description}</p>
-          <div className="mt-5 flex flex-wrap gap-2">{agent.capabilities.map((capability) => <span key={capability} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}</div>
-          {expanded && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-5 space-y-4 overflow-hidden border-t border-[#e5eff7] pt-5"><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">What it could do</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.detail}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">Trust & control</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.safety}</p></div></motion.div>}
-          <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">{expanded ? 'Show less' : 'Explore agent'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} /></button>
+        <div className="relative mt-8 flex items-end justify-between gap-3">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#6694b5]">{agent.category}</p><h3 className="mt-1 font-display text-3xl font-semibold tracking-[-.05em] text-[#214968]">{agent.name}<span className="text-[#438fc9]">.</span></h3></div>
+          <span className="font-mono text-[10px] font-semibold tracking-[.12em] text-[#83a9c7]">{agent.code}</span>
         </div>
-      </motion.article>
-    </Reveal>
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <p className="text-sm leading-7 text-[#6a8195]">{agent.description}</p>
+        <div className="mt-5 flex flex-wrap gap-2">{agent.capabilities.map((capability) => <span key={capability} className="rounded-full bg-[#eef6fc] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}</div>
+        {expanded && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-5 space-y-4 overflow-hidden border-t border-[#e5eff7] pt-5"><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">What it could do</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.detail}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">Trust & control</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.safety}</p></div></motion.div>}
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">{expanded ? 'Show less' : 'Explore agent'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} /></button>
+      </div>
+    </motion.article>
+  );
+}
+
+function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[number]; index: number; count: number; progress: MotionValue<number> }) {
+  const center = count <= 1 ? 0 : index / (count - 1);
+  const scale = useSpring(useTransform(progress, (value) => 1 - Math.min(Math.abs(value - center) * 0.3, 0.14)), { stiffness: 90, damping: 24, mass: 0.45 });
+  const opacity = useSpring(useTransform(progress, (value) => Math.max(0.32, 1 - Math.abs(value - center) * 1.75)), { stiffness: 90, damping: 24, mass: 0.45 });
+  const y = useSpring(useTransform(progress, (value) => Math.min(Math.abs(value - center) * 22, 18)), { stiffness: 90, damping: 24, mass: 0.45 });
+  return (
+    <motion.div className="flex h-[100svh] w-screen shrink-0 items-center justify-center px-5 pb-8 pt-24 sm:px-10 sm:pt-20" style={{ scale, opacity, y }}>
+      <div className="h-[min(74svh,690px)] w-[min(88vw,860px)]">
+        <AgentCard agent={agent} />
+      </div>
+    </motion.div>
   );
 }
 
@@ -274,15 +294,67 @@ function SelectedWork() {
   const [filter, setFilter] = useState('All');
   const filters = ['All', 'Concept', 'Planned'];
   const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
+  const railRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: railRef, offset: ['start start', 'end end'] });
+  const trackX = useTransform(scrollYProgress, [0, 1], ['0%', `${-((visibleAgents.length - 1) / visibleAgents.length) * 100}%`]);
+  const progressScale = useSpring(scrollYProgress, { stiffness: 85, damping: 25, mass: 0.45 });
+
   return (
-    <section id="work" className="relative overflow-hidden px-6 py-24 sm:px-10 lg:px-12">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]" />
-      <div aria-hidden className="pointer-events-none absolute -right-36 top-20 -z-10 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
-      <div className="mx-auto max-w-6xl">
-        <Reveal><div className="mb-9 flex flex-wrap items-end justify-between gap-4"><div><Eyebrow>Agent ecosystem · 06 modules</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A small team of ideas<span className="text-[#438fc9]">.</span></h2></div><p className="max-w-sm text-sm leading-6 text-[#6b8499]">A connected set of assistant concepts for communication, desktop workflows, research, planning, safety and creativity.</p></div></Reveal>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">{filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>{item}</button>)}</div><span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{visibleAgents.length} / {AGENTS.length} agents</span></div>
-        <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{visibleAgents.map((agent) => <AgentCard key={agent.code} agent={agent} index={AGENTS.indexOf(agent)} />)}</motion.div>
-        <Reveal delay={0.1}><article className="mt-5 flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8"><div className="flex items-start gap-4"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p><h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3><p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An evolving visual concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language.</p></div></div><a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a></article></Reveal>
+    <section id="work" className="relative bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
+      <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+        <Reveal>
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Eyebrow>Agent ecosystem · 06 modules</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A small team of ideas<span className="text-[#438fc9]">.</span></h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Scroll down to move through each assistant. The featured card grows into focus while the previous one softly fades away.</p>
+          </div>
+        </Reveal>
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">
+            {filters.map((item) => (
+              <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>
+                {item}
+              </button>
+            ))}
+          </div>
+          <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{visibleAgents.length} / {AGENTS.length} agents</span>
+        </div>
+      </div>
+
+      <div ref={railRef} className="relative" style={{ height: `${visibleAgents.length}00svh` }}>
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.42),transparent_58%)]" />
+          <motion.div className="relative flex h-full w-max" style={{ x: trackX, width: `${visibleAgents.length * 100}vw` }}>
+            {visibleAgents.map((agent, index) => (
+              <AgentSlide key={agent.code} agent={agent} index={index} count={visibleAgents.length} progress={scrollYProgress} />
+            ))}
+          </motion.div>
+          <div className="absolute inset-x-6 bottom-5 z-10 mx-auto flex max-w-6xl items-center gap-4 sm:inset-x-10">
+            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
+              <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: progressScale }} />
+            </div>
+            <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[.16em] text-[#7899b3]">Scroll to explore</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-12 max-w-6xl px-6 sm:px-10 lg:px-12">
+        <Reveal delay={0.1}>
+          <article className="flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="flex items-start gap-4">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An evolving visual concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language.</p>
+              </div>
+            </div>
+            <a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a>
+          </article>
+        </Reveal>
         <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">These are design-stage concepts, not currently connected to WhatsApp, your PC or external accounts. Any future integrations will use explicit permissions, visible actions and confirmation before sending messages or changing files.</p>
       </div>
     </section>
