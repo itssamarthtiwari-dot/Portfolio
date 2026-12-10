@@ -20,9 +20,9 @@ import { CONTACT, FOCUS_AREAS } from '@/lib/data';
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
-  { label: 'About', href: '#about' },
-  { label: 'Thoughts', href: '#thoughts' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '/about' },
+  { label: 'Thoughts', href: '/thoughts' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 function Reveal({
@@ -67,7 +67,7 @@ function Header() {
         className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-2xl border border-white/85 bg-white/85 px-5 shadow-[0_10px_35px_-24px_rgba(28,73,111,.28)] backdrop-blur-xl sm:px-7"
       >
         <a
-          href="#home"
+          href="/"
           onClick={closeMenu}
           className="font-display text-sm font-bold tracking-[-.04em] text-[#173b5b]"
         >
@@ -160,7 +160,7 @@ function Hero() {
           <Reveal delay={0.15}>
             <div className="mt-9 flex flex-wrap gap-3">
               <a
-                href="#about"
+                href="/about"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_-15px_rgba(36,77,112,.55)] transition hover:-translate-y-0.5 hover:bg-[#286b9f]"
               >
                 Get to know me <ArrowUpRight size={15} />
@@ -462,6 +462,10 @@ function Contact() {
 }
 
 export default function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isAboutPage = currentPath === '/about';
+  const isThoughtsPage = currentPath === '/thoughts';
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-hidden bg-[#f8fbff] font-body text-[#173b5b]">
@@ -472,13 +476,21 @@ export default function App() {
           Skip to content
         </a>
         <Header />
-        <main id="main-content">
-          <Hero />
-          <About />
-          <Interests />
-          <YouTubeSection />
-          <Contact />
-        </main>
+        {isAboutPage ? (
+          <main id="main-content">
+            <About />
+          </main>
+        ) : isThoughtsPage ? (
+          <main id="main-content">
+            <Interests />
+          </main>
+        ) : (
+          <main id="main-content">
+            <Hero />
+            <YouTubeSection />
+            <Contact />
+          </main>
+        )}
       </div>
     </MotionConfig>
   );
