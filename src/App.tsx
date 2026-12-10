@@ -1,10 +1,9 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Github,
   Layers3, Mail, Menu, Sparkles, X, Youtube, Compass, Lightbulb,
 } from 'lucide-react';
-import { PROJECTS } from '@/lib/data';
 
 const navigation = [
   { label: 'About', href: '#about' },
@@ -71,7 +70,7 @@ const contentItems = [
 
 const filters = ['All', 'AI & systems', 'Web & design', 'Experiments'];
 
-function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
       className={className}
