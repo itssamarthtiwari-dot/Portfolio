@@ -271,6 +271,23 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
   );
 }
 
+function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[number]; index: number; count: number; progress: MotionValue<number> }) {
+  const distance = useTransform(progress, (value) => Math.abs(value * Math.max(count - 1, 1) - index));
+  const scale = useTransform(distance, [0, 1, 1.6], [1, 0.88, 0.82]);
+  const opacity = useTransform(distance, [0, 0.82, 1.35], [1, 0.62, 0.16]);
+  const y = useTransform(distance, [0, 1.4], [0, 18]);
+  return (
+    <div className="flex h-[100svh] w-screen shrink-0 items-center justify-center px-5 pb-10 pt-24 sm:px-10 sm:pt-20" style={{ contain: 'layout paint' }}>
+      <motion.div
+        className="h-[min(74svh,690px)] w-[min(88vw,860px)]"
+        style={{ scale, opacity, y, transformOrigin: 'center center', willChange: 'transform, opacity' }}
+      >
+        <AgentCard agent={agent} />
+      </motion.div>
+    </div>
+  );
+}
+
 function SelectedWork() {
   const [filter, setFilter] = useState('All');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -278,10 +295,11 @@ function SelectedWork() {
   const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
   const railRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: railRef, offset: ['start start', 'end end'] });
-  const progressScale = useSpring(scrollYProgress, { stiffness: 85, damping: 25, mass: 0.45 });
+  // Tie the whole rail directly to native scroll progress: no spring lag or
+  // per-frame React state updates. Individual cards derive their depth/fade
+  // from this same motion value.
+  const trackX = useTransform(scrollYProgress, (value) => `${-value * Math.max(visibleAgents.length - 1, 0) * 100}vw`);
 
-  // Render only the focused card. Mounting six full card trees and animating all
-  // of them on every scroll frame was needlessly expensive on mobile devices.
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const nextIndex = Math.min(visibleAgents.length - 1, Math.max(0, Math.round(latest * Math.max(visibleAgents.length - 1, 0))));
     setActiveIndex((current) => current === nextIndex ? current : nextIndex);
@@ -291,10 +309,8 @@ function SelectedWork() {
     setActiveIndex(0);
   }, [filter]);
 
-  const activeAgent = visibleAgents[Math.min(activeIndex, visibleAgents.length - 1)];
-
   return (
-    <section id="work" className="relative bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
+    <section id="work" className="relative isolate overflow-clip bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
       <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
       <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
         <Reveal>
@@ -303,13 +319,13 @@ function SelectedWork() {
               <Eyebrow>Agent ecosystem · 06 modules</Eyebrow>
               <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A small team of ideas<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Scroll down to move through each assistant. The featured card grows into focus while the previous one softly fades away.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Move through the collection. Each assistant takes focus as the next one glides into view.</p>
           </div>
         </Reveal>
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">
             {filters.map((item) => (
-              <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>
+              <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition-colors duration-300 ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>
                 {item}
               </button>
             ))}
@@ -319,20 +335,19 @@ function SelectedWork() {
       </div>
 
       <div ref={railRef} className="relative" style={{ height: `${visibleAgents.length}00svh` }}>
-        <div className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.42),transparent_58%)]" />
-          <div className="relative z-[1] flex h-full w-full items-center justify-center px-5 pb-8 pt-24 sm:px-10 sm:pt-20">
-            <div className="h-[min(74svh,690px)] w-[min(88vw,860px)]">
-              {activeAgent && (
-                <motion.div key={activeAgent.code} initial={{ opacity: 0, y: 14, scale: .975 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .22, ease: 'easeOut' }} className="h-full">
-                  <AgentCard agent={activeAgent} />
-                </motion.div>
-              )}
-            </div>
-          </div>
+        <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ touchAction: 'pan-y' }}>
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.48),transparent_58%)]" />
+          <motion.div
+            className="relative flex h-full"
+            style={{ x: trackX, width: `${visibleAgents.length * 100}vw`, backfaceVisibility: 'hidden' }}
+          >
+            {visibleAgents.map((agent, index) => (
+              <AgentSlide key={agent.code} agent={agent} index={index} count={visibleAgents.length} progress={scrollYProgress} />
+            ))}
+          </motion.div>
           <div className="absolute inset-x-6 bottom-5 z-10 mx-auto flex max-w-6xl items-center gap-4 sm:inset-x-10">
             <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
-              <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: progressScale }} />
+              <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: scrollYProgress }} />
             </div>
             <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[.16em] text-[#7899b3]">{String(Math.min(activeIndex + 1, visibleAgents.length)).padStart(2, '0')} / {String(visibleAgents.length).padStart(2, '0')}</span>
           </div>
@@ -341,7 +356,7 @@ function SelectedWork() {
 
       <div className="mx-auto mt-12 max-w-6xl px-6 sm:px-10 lg:px-12">
         <Reveal delay={0.1}>
-          <article className="flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <article className="flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 shadow-[0_20px_70px_-50px_rgba(37,85,125,.35)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div className="flex items-start gap-4">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
               <div>
