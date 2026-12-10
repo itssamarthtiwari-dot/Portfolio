@@ -424,6 +424,165 @@ function StudentSection() {
   );
 }
 
+const CAPABILITIES = [
+  {
+    number: '01',
+    title: 'AI & emerging technology',
+    description: 'Exploring artificial intelligence, language models and how emerging tools can turn ideas into useful experiences.',
+    icon: BrainCircuit,
+    tag: 'Exploring',
+  },
+  {
+    number: '02',
+    title: 'Web design & digital experiences',
+    description: 'Planning and shaping responsive websites, visual identities, page layouts and thoughtful user experiences.',
+    icon: Globe2,
+    tag: 'Building',
+  },
+  {
+    number: '03',
+    title: 'Creative problem-solving',
+    description: 'Breaking ideas down, trying different approaches and looking for clear, practical ways forward.',
+    icon: Lightbulb,
+    tag: 'Developing',
+  },
+  {
+    number: '04',
+    title: 'Research & self-directed learning',
+    description: 'Learning independently, asking questions and connecting ideas across different areas of technology.',
+    icon: BookOpen,
+    tag: 'Practising',
+  },
+  {
+    number: '05',
+    title: 'Product & brand thinking',
+    description: 'Exploring how a concept can become a coherent digital project, from its purpose and identity to its interface.',
+    icon: Compass,
+    tag: 'Exploring',
+  },
+];
+
+const SELECTED_WORK = [
+  {
+    number: '01',
+    title: 'Personal portfolio',
+    category: 'Website · Ongoing',
+    description: 'Designed and iterated on my own digital space to bring together my interests, projects and learning journey.',
+    status: 'Ongoing',
+    icon: Globe2,
+  },
+  {
+    number: '02',
+    title: 'Static Apex',
+    category: 'Concept · In development',
+    description: 'Exploring a futuristic AI-inspired concept and developing its visual direction and identity.',
+    status: 'In development',
+    icon: BrainCircuit,
+  },
+  {
+    number: '03',
+    title: 'ST visual identity',
+    category: 'Branding · Personal project',
+    description: 'Creating a recognisable ST monogram and a consistent visual language for my online presence.',
+    status: 'Created',
+    icon: Sparkles,
+  },
+  {
+    number: '04',
+    title: 'YouTube presence',
+    category: 'Content · Online',
+    description: 'Building an online space to share and explore ideas beyond this website.',
+    status: 'Online',
+    icon: Youtube,
+  },
+];
+
+function Capabilities() {
+  return (
+    <section id="capabilities" className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <div className="mb-10 grid gap-5 md:grid-cols-[1fr_.8fr] md:items-end">
+            <div>
+              <Eyebrow>What I’m building</Eyebrow>
+              <h2 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
+                Capabilities &amp; interests<span className="text-[#438fc9]">.</span>
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-7 text-[#607a91]">
+              Skills I’m actively exploring and developing through curiosity,
+              personal projects and hands-on learning.
+            </p>
+          </div>
+        </Reveal>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {CAPABILITIES.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <Reveal key={item.number} delay={index * 0.045}>
+                <article className="group h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-[#a9d0ed] hover:shadow-[0_20px_45px_-32px_rgba(37,85,125,.3)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold tracking-[.14em] text-[#79a9ca]">{item.number}</span>
+                    <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.12em] text-[#5886a9]">{item.tag}</span>
+                  </div>
+                  <div className="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9] transition group-hover:bg-[#dceefb]">
+                    <Icon size={20} strokeWidth={1.7} />
+                  </div>
+                  <h3 className="mt-5 font-display text-lg font-semibold tracking-[-.03em] text-[#214968]">{item.title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SelectedWork() {
+  return (
+    <section id="work" className="relative px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]" />
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Eyebrow>Selected work &amp; initiatives</Eyebrow>
+              <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-[#173b5b] sm:text-5xl">
+                Things I’ve been working on<span className="text-[#438fc9]">.</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">
+              A snapshot of the projects and creative directions taking shape.
+            </p>
+          </div>
+        </Reveal>
+        <div className="grid gap-3 md:grid-cols-2">
+          {SELECTED_WORK.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <Reveal key={item.number} delay={index * 0.05}>
+                <article className="group flex h-full flex-col rounded-2xl border border-white/90 bg-white/85 p-6 shadow-[0_12px_35px_-28px_rgba(37,85,125,.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_-30px_rgba(37,85,125,.28)] sm:p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]">
+                      <Icon size={20} strokeWidth={1.7} />
+                    </div>
+                    <span className="rounded-full border border-[#d8eaf7] bg-[#f3f9fe] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.12em] text-[#5886a9]">{item.status}</span>
+                  </div>
+                  <p className="mt-6 text-[10px] font-bold uppercase tracking-[.15em] text-[#79a9ca]">{item.category}</p>
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-.035em] text-[#214968]">{item.title}</h3>
+                  <p className="mt-2 max-w-lg text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function YouTubeSection() {
   return (
     <section id="youtube" className="px-6 py-24 sm:px-10 sm:py-28 lg:px-12">
@@ -557,6 +716,8 @@ export default function App() {
         ) : (
           <main id="main-content">
             <Hero />
+            <Capabilities />
+            <SelectedWork />
             <YouTubeSection />
             <Contact />
           </main>
