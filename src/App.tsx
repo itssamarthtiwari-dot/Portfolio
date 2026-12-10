@@ -7,7 +7,6 @@ import {
   Code2,
   Compass,
   Github,
-  Lightbulb,
   Mail,
   Menu,
   Sparkles,
@@ -48,9 +47,9 @@ function Reveal({
   );
 }
 
-function Eyebrow({ children }: { children: ReactNode }) {
+function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className="mb-4 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#438fc9]">
+    <p className={"mb-4 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] " + (light ? "text-[#d7efff]" : "text-[#438fc9]")}>
       <span className="h-1.5 w-1.5 rounded-full bg-[#65a9d9]" />
       {children}
     </p>
@@ -279,7 +278,7 @@ function Contact() {
         <Reveal>
           <div className="flex flex-col justify-between gap-9 md:flex-row md:items-end">
             <div>
-              <Eyebrow>Contact</Eyebrow>
+              <Eyebrow light>Contact</Eyebrow>
               <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-white sm:text-5xl">Let’s talk about<br />something interesting<span className="text-[#b9e1ff]">.</span></h2>
               <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">Have a question, a thoughtful idea or feedback about a project? You can reach me here.</p>
             </div>
