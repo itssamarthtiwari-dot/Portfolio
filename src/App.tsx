@@ -28,6 +28,7 @@ const EMAIL = 'getsamarthtiwari@gmail.com';
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
+  { label: 'Agents', href: '/#work' },
   { label: 'About', href: '/about' },
   { label: 'Thoughts', href: '/thoughts' },
   { label: 'Contact', href: '/#contact' },
