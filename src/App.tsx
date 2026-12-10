@@ -278,10 +278,11 @@ function SelectedWork() {
   const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
   const railRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: railRef, offset: ['start start', 'end end'] });
+  const trackX = useTransform(scrollYProgress, [0, 1], ['0%', `${-((visibleAgents.length - 1) / visibleAgents.length) * 100}%`]);
   const progressScale = useSpring(scrollYProgress, { stiffness: 85, damping: 25, mass: 0.45 });
 
-  // Render only the focused card. Mounting six full card trees and animating all
-  // of them on every scroll frame was needlessly expensive on mobile devices.
+  // Keep every card in the horizontal rail, but update emphasis only when
+  // the focused slide changes. The track itself follows scroll continuously.
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const nextIndex = Math.min(visibleAgents.length - 1, Math.max(0, Math.round(latest * Math.max(visibleAgents.length - 1, 0))));
     setActiveIndex((current) => current === nextIndex ? current : nextIndex);
@@ -290,8 +291,6 @@ function SelectedWork() {
   useEffect(() => {
     setActiveIndex(0);
   }, [filter]);
-
-  const activeAgent = visibleAgents[Math.min(activeIndex, visibleAgents.length - 1)];
 
   return (
     <section id="work" className="relative bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
@@ -319,17 +318,24 @@ function SelectedWork() {
       </div>
 
       <div ref={railRef} className="relative" style={{ height: `${visibleAgents.length}00svh` }}>
-        <div className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden">
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.42),transparent_58%)]" />
-          <div className="relative z-[1] flex h-full w-full items-center justify-center px-5 pb-8 pt-24 sm:px-10 sm:pt-20">
-            <div className="h-[min(74svh,690px)] w-[min(88vw,860px)]">
-              {activeAgent && (
-                <motion.div key={activeAgent.code} initial={{ opacity: 0, y: 14, scale: .975 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .22, ease: 'easeOut' }} className="h-full">
-                  <AgentCard agent={activeAgent} />
-                </motion.div>
-              )}
-            </div>
-          </div>
+          <motion.div className="relative flex h-full w-max" style={{ x: trackX, width: `${visibleAgents.length * 100}vw` }}>
+            {visibleAgents.map((agent, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <div key={agent.code} className="flex h-[100svh] w-screen shrink-0 items-center justify-center px-5 pb-8 pt-24 sm:px-10 sm:pt-20">
+                  <div
+                    className="h-[min(74svh,690px)] w-[min(88vw,860px)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none"
+                    style={{ transform: `scale(${isActive ? 1 : 0.86}) translateY(${isActive ? 0 : 18}px)`, opacity: isActive ? 1 : 0.32 }}
+                    aria-hidden={!isActive}
+                  >
+                    <AgentCard agent={agent} />
+                  </div>
+                </div>
+              );
+            })}
+          </motion.div>
           <div className="absolute inset-x-6 bottom-5 z-10 mx-auto flex max-w-6xl items-center gap-4 sm:inset-x-10">
             <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
               <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: progressScale }} />
