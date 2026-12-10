@@ -25,7 +25,6 @@ import {
 import BrandMark from '@/components/ui/BrandMark';
 
 const EMAIL = 'getsamarthtiwari@gmail.com';
-const GITHUB_URL = 'https://github.com/itssamarthtiwari-dot/Portfolio';
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
