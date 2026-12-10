@@ -60,7 +60,7 @@ function Header({ active = '' }: { active?: string }) {
 }
 
 function Hero() {
-  return <section className="relative isolate flex min-h-[790px] items-center overflow-hidden px-6 pb-20 pt-36 sm:px-10 lg:px-12">
+  return <section className="hero-scene relative isolate flex min-h-[790px] items-center overflow-hidden px-6 pb-20 pt-36 sm:px-10 lg:px-12">
     <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_42%,rgba(171,218,248,.55),transparent_38%),linear-gradient(120deg,#fff_0%,#f5faff_42%,#e6f4ff_100%)]" />
     <div aria-hidden className="absolute -right-36 top-28 -z-10 h-[480px] w-[480px] rounded-full border border-[#8bbde0]/20" />
     <div aria-hidden className="absolute -right-16 top-48 -z-10 h-[300px] w-[300px] rounded-full border border-[#8bbde0]/25" />
@@ -194,7 +194,7 @@ function LearningNotebook() {
       </div></Reveal>
       <div className="mt-10 grid gap-3 lg:grid-cols-3">
         {notebookItems.map((item, i) => { const Icon = item.icon; return <Reveal key={item.label} delay={i * .06}>
-          <article className="group flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/75 p-6 shadow-[0_18px_45px_-34px_rgba(37,85,125,.28)] transition duration-300 hover:-translate-y-1 hover:bg-white sm:p-7">
+          <article className="learning-note-card group flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/75 p-6 shadow-[0_18px_45px_-34px_rgba(37,85,125,.28)] transition duration-300 hover:-translate-y-1 hover:bg-white sm:p-7">
             <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">{item.label}</span><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]"><Icon size={18} /></span></div>
             <h3 className="mt-7 font-display text-xl font-semibold tracking-[-.04em] text-[#214968]">{item.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-7 text-[#6a8195]">{item.copy}</p>
