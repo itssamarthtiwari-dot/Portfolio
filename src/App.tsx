@@ -272,105 +272,72 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
 }
 
 function SelectedWork() {
-  const sectionRef = useRef<HTMLElement | null>(null);
   const [filter, setFilter] = useState('All');
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeIndexRef = useRef(0);
   const filters = ['All', 'Concept', 'Planned'];
   const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
-  const count = visibleAgents.length;
-  const angle = count ? 360 / count : 0;
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end end'],
+  const railRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: railRef, offset: ['start start', 'end end'] });
+  // Tie the whole rail directly to native scroll progress: no spring lag or
+  // per-frame React state updates. Individual cards derive their depth/fade
+  // from this same motion value.
+  const trackX = useTransform(scrollYProgress, (value) => `${-value * Math.max(visibleAgents.length - 1, 0) * 100}vw`);
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const nextIndex = Math.min(visibleAgents.length - 1, Math.max(0, Math.round(latest * Math.max(visibleAgents.length - 1, 0))));
+    setActiveIndex((current) => current === nextIndex ? current : nextIndex);
   });
-  const scrollRotation = useTransform(scrollYProgress, [0, 1], [0, -360]);
 
   useEffect(() => {
-    const nextIndex = Math.min(count - 1, Math.floor(scrollYProgress.get() * count));
-    activeIndexRef.current = Math.max(0, nextIndex);
-    setActiveIndex(activeIndexRef.current);
-  }, [filter, count, scrollYProgress]);
-
-  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
-    const nextIndex = Math.min(count - 1, Math.floor(progress * count));
-    const safeIndex = Math.max(0, nextIndex);
-    if (safeIndex !== activeIndexRef.current) {
-      activeIndexRef.current = safeIndex;
-      setActiveIndex(safeIndex);
-    }
-  });
+    setActiveIndex(0);
+  }, [filter]);
 
   return (
-    <>
-      <section ref={sectionRef} id="work" className="relative isolate min-h-[280svh] bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)]">
-        <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden py-8">
-          <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
-          <div aria-hidden className="pointer-events-none absolute -left-40 bottom-16 h-96 w-96 rounded-full bg-[#c9e8fb]/20 blur-3xl" />
-          <div className="relative mx-auto w-full max-w-6xl px-6 pt-20 sm:px-10 lg:px-12">
-            <Reveal>
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <Eyebrow>Intelligent tools · 06 concepts</Eyebrow>
-                  <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Specialised agents. Distinct roles<span className="text-[#438fc9]">.</span></h2>
-                </div>
-                <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Scroll to travel around the orbit. Each turn brings another assistant concept into focus.</p>
-              </div>
-            </Reveal>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">
-                {filters.map((item) => (
-                  <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition-colors duration-300 ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>
-                    {item}
-                  </button>
-                ))}
-              </div>
-              <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{count} / {AGENTS.length} agents</span>
+    <section id="work" className="relative isolate overflow-clip bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
+      <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+        <Reveal>
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Eyebrow>Intelligent tools · 06 concepts</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Specialised agents. Distinct roles<span className="text-[#438fc9]">.</span></h2>
             </div>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">A set of specialised assistant concepts, each with a defined job: understand context, reduce repetitive work and make the next action clearer.</p>
           </div>
-
-          <div className="relative mx-auto flex min-h-0 w-full max-w-[1240px] flex-1 items-center justify-center overflow-hidden">
-            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[270px] w-[270px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9cc9e8]/40 shadow-[0_0_90px_-55px_rgba(67,143,201,.6)] sm:h-[430px] sm:w-[430px]" />
-            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#9cc9e8]/35 sm:h-[570px] sm:w-[570px]" />
-            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#79b9e4] shadow-[0_0_28px_10px_rgba(121,185,228,.18)]" />
-            <div className="relative h-[420px] w-full sm:h-[470px]" style={{ perspective: '1550px', perspectiveOrigin: '50% 46%' }}>
-              <motion.div
-                className="absolute left-1/2 top-1/2 h-0 w-0"
-                style={{ transformStyle: 'preserve-3d', rotateY: scrollRotation, willChange: 'transform' }}
-              >
-                {visibleAgents.map((agent, index) => (
-                  <motion.div
-                    key={agent.code}
-                    className="absolute left-1/2 top-1/2 h-[390px] w-[min(84vw,350px)] sm:h-[420px] sm:w-[min(72vw,380px)]"
-                    style={{
-                      transform: 'translate(-50%, -50%) rotateY(' + (index * angle) + 'deg) translateZ(clamp(225px, 31vw, 350px))',
-                      transformStyle: 'preserve-3d',
-                      backfaceVisibility: 'hidden',
-                    }}
-                    animate={{ opacity: index === activeIndex ? 1 : 0.58, scale: index === activeIndex ? 1 : 0.9 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    aria-hidden={index !== activeIndex}
-                  >
-                    <AgentCard agent={agent} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
+        </Reveal>
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">
+            {filters.map((item) => (
+              <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition-colors duration-300 ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>
+                {item}
+              </button>
+            ))}
           </div>
+          <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{visibleAgents.length} / {AGENTS.length} agents</span>
+        </div>
+      </div>
 
-          <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-2 px-6 pb-4 sm:px-10 lg:px-12">
-            <div className="h-1 w-36 overflow-hidden rounded-full bg-[#d5e8f6]">
-              <motion.div className="h-full rounded-full bg-[#438fc9]" style={{ scaleX: scrollYProgress, transformOrigin: 'left' }} />
+      <div ref={railRef} className="relative" style={{ height: `${visibleAgents.length}00svh` }}>
+        <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ touchAction: 'pan-y' }}>
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.48),transparent_58%)]" />
+          <motion.div
+            className="relative flex h-full"
+            style={{ x: trackX, width: `${visibleAgents.length * 100}vw`, backfaceVisibility: 'hidden' }}
+          >
+            {visibleAgents.map((agent, index) => (
+              <AgentSlide key={agent.code} agent={agent} index={index} count={visibleAgents.length} progress={scrollYProgress} />
+            ))}
+          </motion.div>
+          <div className="absolute inset-x-6 bottom-5 z-10 mx-auto flex max-w-6xl items-center gap-4 sm:inset-x-10">
+            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
+              <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: scrollYProgress }} />
             </div>
-            <motion.p key={visibleAgents[activeIndex]?.code} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} className="text-[10px] font-bold uppercase tracking-[.16em] text-[#7899b3]">
-              {visibleAgents[activeIndex]?.name} · {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-            </motion.p>
-            <p className="text-[9px] font-medium uppercase tracking-[.16em] text-[#9ab3c8]">Keep scrolling to explore</p>
+            <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[.16em] text-[#7899b3]">{String(Math.min(activeIndex + 1, visibleAgents.length)).padStart(2, '0')} / {String(visibleAgents.length).padStart(2, '0')}</span>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="relative mx-auto mt-0 max-w-6xl px-6 pb-20 pt-16 sm:px-10 lg:px-12">
+      <div className="mx-auto mt-12 max-w-6xl px-6 sm:px-10 lg:px-12">
         <Reveal delay={0.1}>
           <article className="flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 shadow-[0_20px_70px_-50px_rgba(37,85,125,.35)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div className="flex items-start gap-4">
@@ -385,8 +352,8 @@ function SelectedWork() {
           </article>
         </Reveal>
         <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">Cortex, Nova, Atlas, Orbit, Sentinel and Studio are concepts at different stages—not a claim that six live products are available. Their descriptions outline intended direction; integrations and capabilities will be identified clearly as they become real.</p>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 
