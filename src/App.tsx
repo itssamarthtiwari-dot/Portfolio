@@ -271,46 +271,24 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
   );
 }
 
-function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[number]; index: number; count: number; progress: MotionValue<number> }) {
-  const distance = useTransform(progress, (value) => Math.abs(value * Math.max(count - 1, 1) - index));
-  const scale = useTransform(distance, [0, 1, 1.6], [1, 0.88, 0.82]);
-  const opacity = useTransform(distance, [0, 0.82, 1.35], [1, 0.62, 0.16]);
-  const y = useTransform(distance, [0, 1.4], [0, 18]);
-  return (
-    <div className="flex h-[100svh] w-screen shrink-0 items-center justify-center px-5 pb-10 pt-24 sm:px-10 sm:pt-20" style={{ contain: 'layout paint' }}>
-      <motion.div
-        className="h-[min(74svh,690px)] w-[min(88vw,860px)]"
-        style={{ scale, opacity, y, transformOrigin: 'center center', willChange: 'transform, opacity' }}
-      >
-        <AgentCard agent={agent} />
-      </motion.div>
-    </div>
-  );
-}
-
 function SelectedWork() {
   const [filter, setFilter] = useState('All');
   const [activeIndex, setActiveIndex] = useState(0);
   const filters = ['All', 'Concept', 'Planned'];
   const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
-  const railRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: railRef, offset: ['start start', 'end end'] });
-  // Tie the whole rail directly to native scroll progress: no spring lag or
-  // per-frame React state updates. Individual cards derive their depth/fade
-  // from this same motion value.
-  const trackX = useTransform(scrollYProgress, (value) => `${-value * Math.max(visibleAgents.length - 1, 0) * 100}vw`);
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const nextIndex = Math.min(visibleAgents.length - 1, Math.max(0, Math.round(latest * Math.max(visibleAgents.length - 1, 0))));
-    setActiveIndex((current) => current === nextIndex ? current : nextIndex);
-  });
+  const count = visibleAgents.length;
+  const angle = count ? 360 / count : 0;
 
   useEffect(() => {
     setActiveIndex(0);
   }, [filter]);
 
+  const move = (direction: number) => {
+    setActiveIndex((current) => (current + direction + count) % count);
+  };
+
   return (
-    <section id="work" className="relative isolate overflow-clip bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
+    <section id="work" className="relative isolate overflow-hidden bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
       <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
       <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
         <Reveal>
@@ -319,10 +297,10 @@ function SelectedWork() {
               <Eyebrow>Intelligent tools · 06 concepts</Eyebrow>
               <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Specialised agents. Distinct roles<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">A set of specialised assistant concepts, each with a defined job: understand context, reduce repetitive work and make the next action clearer.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Explore each assistant concept on a rotating orbit. Choose a role to bring it into focus.</p>
           </div>
         </Reveal>
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">
             {filters.map((item) => (
               <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition-colors duration-300 ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>
@@ -330,28 +308,55 @@ function SelectedWork() {
               </button>
             ))}
           </div>
-          <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{visibleAgents.length} / {AGENTS.length} agents</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{count} / {AGENTS.length} agents</span>
         </div>
       </div>
 
-      <div ref={railRef} className="relative" style={{ height: `${visibleAgents.length}00svh` }}>
-        <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ touchAction: 'pan-y' }}>
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.48),transparent_58%)]" />
+      <div className="relative mx-auto flex h-[620px] w-full max-w-[1200px] items-center justify-center overflow-hidden sm:h-[700px]">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9cc9e8]/35 sm:h-[430px] sm:w-[430px]" />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[390px] w-[390px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#9cc9e8]/30 sm:h-[570px] sm:w-[570px]" />
+        <div className="relative h-full w-full" style={{ perspective: '1500px', perspectiveOrigin: '50% 48%' }}>
           <motion.div
-            className="relative flex h-full"
-            style={{ x: trackX, width: `${visibleAgents.length * 100}vw`, backfaceVisibility: 'hidden' }}
+            className="absolute left-1/2 top-1/2 h-[430px] w-[min(78vw,390px)]"
+            style={{ transformStyle: 'preserve-3d', transformOrigin: '50% 50%' }}
+            animate={{ rotateY: -activeIndex * angle }}
+            transition={{ type: 'spring', stiffness: 48, damping: 18, mass: 0.9 }}
           >
-            {visibleAgents.map((agent, index) => (
-              <AgentSlide key={agent.code} agent={agent} index={index} count={visibleAgents.length} progress={scrollYProgress} />
-            ))}
+            {visibleAgents.map((agent, index) => {
+              const radius = typeof window !== 'undefined' && window.innerWidth < 640 ? 250 : 390;
+              return (
+                <motion.div
+                  key={agent.code}
+                  className="absolute inset-0 h-full w-full"
+                  style={{
+                    transform: 'translate(-50%, -50%) rotateY(' + (index * angle) + 'deg) translateZ(' + radius + 'px)',
+                    transformStyle: 'preserve-3d',
+                    backfaceVisibility: 'hidden',
+                  }}
+                  animate={{ opacity: index === activeIndex ? 1 : 0.76, scale: index === activeIndex ? 1 : 0.88 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <AgentCard agent={agent} />
+                </motion.div>
+              );
+            })}
           </motion.div>
-          <div className="absolute inset-x-6 bottom-5 z-10 mx-auto flex max-w-6xl items-center gap-4 sm:inset-x-10">
-            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
-              <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: scrollYProgress }} />
-            </div>
-            <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[.16em] text-[#7899b3]">{String(Math.min(activeIndex + 1, visibleAgents.length)).padStart(2, '0')} / {String(visibleAgents.length).padStart(2, '0')}</span>
-          </div>
         </div>
+        <button type="button" aria-label="Previous agent" onClick={() => move(-1)} className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#cfe2f1] bg-white/90 text-[#315d7e] shadow-lg backdrop-blur transition hover:scale-105 hover:bg-white sm:left-8">
+          <ArrowRight className="rotate-180" size={17} />
+        </button>
+        <button type="button" aria-label="Next agent" onClick={() => move(1)} className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#cfe2f1] bg-white/90 text-[#315d7e] shadow-lg backdrop-blur transition hover:scale-105 hover:bg-white sm:right-8">
+          <ArrowRight size={17} />
+        </button>
+      </div>
+
+      <div className="mx-auto mt-2 flex max-w-6xl flex-col items-center gap-4 px-6 sm:px-10 lg:px-12">
+        <div className="flex items-center justify-center gap-2">
+          {visibleAgents.map((agent, index) => (
+            <button key={agent.code} type="button" aria-label={'Show ' + agent.name} aria-pressed={activeIndex === index} onClick={() => setActiveIndex(index)} className={'h-2 rounded-full transition-all duration-500 ' + (activeIndex === index ? 'w-8 bg-[#438fc9]' : 'w-2 bg-[#b9d5e9] hover:bg-[#78afd6]')} />
+          ))}
+        </div>
+        <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#7899b3]">{visibleAgents[activeIndex]?.name} · {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</p>
       </div>
 
       <div className="mx-auto mt-12 max-w-6xl px-6 sm:px-10 lg:px-12">
