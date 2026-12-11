@@ -47,10 +47,10 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24, filter: 'blur(7px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -64,6 +64,11 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
       {children}
     </p>
   );
+}
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  return <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[#438fc9]" style={{ scaleX: scrollYProgress }} />;
 }
 
 function Header() {
@@ -133,7 +138,8 @@ function Hero() {
   return (
     <section id="home" className="relative isolate flex min-h-[min(760px,100svh)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_38%,rgba(173,218,248,.48),transparent_38%),linear-gradient(125deg,#fff_0%,#f5faff_48%,#e8f5ff_100%)]" />
-      <div aria-hidden className="absolute -right-28 top-28 -z-10 h-80 w-80 rounded-full border border-[#9cc9e8]/25" />
+      <div aria-hidden className="absolute -right-28 top-28 -z-10 h-80 w-80 rounded-full border border-[#9cc9e8]/25 hero-orbit" />
+      <div aria-hidden className="pointer-events-none absolute left-[42%] top-[18%] -z-10 h-2 w-2 rounded-full bg-[#78bce8] shadow-[0_0_24px_8px_rgba(120,188,232,.28)] hero-spark" />
       <motion.div aria-hidden className="pointer-events-none absolute -right-24 top-28 -z-10 h-80 w-80 rounded-full bg-[#a9d9f7]/25 blur-3xl" animate={{ x: [0, -34, 0], y: [0, 28, 0], scale: [1, 1.12, 1] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }} />
       <motion.div aria-hidden className="pointer-events-none absolute bottom-8 left-[8%] -z-10 h-40 w-40 rounded-full bg-[#d7edfc]/70 blur-3xl" animate={{ x: [0, 26, 0], y: [0, -18, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
@@ -148,7 +154,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.09}>
             <p className="mt-7 max-w-[560px] text-base leading-[1.9] text-[#587187] sm:text-lg">
-              I’m Samarth Tiwari. I design and build digital experiences around a simple question: how can technology make a complicated task feel clear? My work explores applied AI, thoughtful software and practical automation—from early concepts to the details that make a product feel complete.
+              I’m Samarth Tiwari. I turn ideas about AI and software into clear interfaces, useful workflows and experiments you can actually explore. I’m interested in the space between what technology can do and what people need it to do: less friction, better decisions and tools that feel understandable from the first interaction.
             </p>
           </Reveal>
           <Reveal delay={0.14}>
@@ -182,7 +188,7 @@ function Hero() {
                 S<span className="text-[#9bcbed]">T.</span>
               </div>
               <p className="mt-7 max-w-[245px] text-sm leading-6 text-[#58758d]">
-                Curiosity creates the question. Building creates the answer.
+                Good ideas deserve more than a good-looking demo. They deserve a thoughtful experience.
               </p>
             </div>
             <div className="relative flex items-center justify-between border-t border-[#b9d7ec]/70 pt-5 text-[10px] font-semibold text-[#6686a0]">
@@ -196,9 +202,9 @@ function Hero() {
 }
 
 const FOCUS = [
-  { icon: BrainCircuit, title: 'Applied AI', description: 'Designing AI around context, useful actions and clear limits—so the result is more than a convincing demo.' },
-  { icon: Code2, title: 'Software & systems', description: 'Bringing front-end craft, application logic and automation together into products that work as one coherent system.' },
-  { icon: Compass, title: 'Product experience', description: 'Turning complex capabilities into calm, intuitive experiences through clear hierarchy, considered motion and useful feedback.' },
+  { icon: BrainCircuit, title: 'Applied AI', description: 'Exploring assistants that understand the task, keep useful context and make their next action easy to inspect.' },
+  { icon: Code2, title: 'Software & systems', description: 'Connecting interface, application logic and automation so the whole experience feels deliberate—not like separate features stitched together.' },
+  { icon: Compass, title: 'Product experience', description: 'Making capable technology feel simple through strong visual hierarchy, responsive feedback and motion that helps explain what is happening.' },
 ];
 
 function FocusSection() {
@@ -219,11 +225,11 @@ function FocusSection() {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={index * 0.05}>
-                <article className="h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-6 transition hover:-translate-y-1 hover:border-[#a9d0ed] hover:shadow-[0_20px_45px_-32px_rgba(37,85,125,.3)]">
+                <motion.article whileHover={{ y: -7, scale: 1.015 }} transition={{ type: 'spring', stiffness: 280, damping: 22 }} className="h-full rounded-2xl border border-[#d9eaf6] bg-white/80 p-6 transition hover:border-[#a9d0ed] hover:shadow-[0_24px_55px_-32px_rgba(37,85,125,.38)]">
                   <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf5fd] text-[#438fc9]"><Icon size={20} /></div>
                   <h3 className="mt-5 font-display text-lg font-semibold text-[#214968]">{item.title}</h3>
                   <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{item.description}</p>
-                </article>
+                </motion.article>
               </Reveal>
             );
           })}
@@ -234,12 +240,12 @@ function FocusSection() {
 }
 
 const AGENTS = [
-  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A WhatsApp-focused assistant concept that turns long, busy conversations into a clear picture of what matters, what needs a reply and which follow-ups are easy to miss.', capabilities: ['Reply suggestions', 'Conversation summaries', 'Action extraction'], detail: 'Cortex is designed to reduce the mental overhead of staying on top of conversations. It would surface decisions and follow-ups, prepare context-aware reply drafts and make it easy to return to the original message before acting.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
-  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop assistant concept for turning an outcome—organise files, find information or complete a routine workflow—into visible, reviewable steps on your computer.', capabilities: ['App navigation', 'File discovery', 'Workflow assistance'], detail: 'Nova explores a more direct relationship with a computer: describe the result, review the proposed steps and guide the workflow as it runs. The goal is capable assistance without mysterious background activity.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
-  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research workspace concept that turns an open-ended question into a structured briefing, keeping key claims connected to the sources that support them.', capabilities: ['Source discovery', 'Evidence comparison', 'Structured briefings'], detail: 'Atlas is imagined as a research workspace: collect relevant sources, compare what they say, separate evidence from interpretation and leave a trail back to the original material.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
-  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A planning assistant concept that brings scattered tasks into focus, showing priorities, dependencies and a realistic next step instead of another overwhelming to-do list.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit would help make the day legible: group related tasks, highlight dependencies and suggest a workable order without treating a plan as fixed when priorities change.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
-  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A digital clarity concept that helps explain suspicious links, unfamiliar permissions and common online risks—what looks unusual, why it matters and what to check next.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel is centred on clarity rather than alarm: explain the warning signs, show why a permission matters and help someone decide what to do next—without unnecessary data collection.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
-  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative-workspace concept for taking a loose idea through a sharper brief, distinct creative directions and an editable first draft.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio would help get past the blank page: clarify the goal, explore different creative routes and prepare editable starting points that remain open to human judgement.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
+  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A WhatsApp assistant concept for finding the signal in busy conversations: the decisions made, replies waiting and follow-ups that could otherwise disappear in the chat.', capabilities: ['Reply suggestions', 'Conversation summaries', 'Action extraction'], detail: 'Cortex is designed to reduce the mental overhead of staying on top of conversations. It would surface decisions and follow-ups, prepare context-aware reply drafts and make it easy to return to the original message before acting.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
+  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop assistant concept that translates a plain-language goal into a visible sequence of computer actions, with clear checkpoints instead of hidden automation.', capabilities: ['App navigation', 'File discovery', 'Workflow assistance'], detail: 'Nova explores a more direct relationship with a computer: describe the result, review the proposed steps and guide the workflow as it runs. The goal is capable assistance without mysterious background activity.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
+  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research workspace concept that turns a broad question into a concise, source-linked briefing—making it easier to compare claims and spot what still needs checking.', capabilities: ['Source discovery', 'Evidence comparison', 'Structured briefings'], detail: 'Atlas is imagined as a research workspace: collect relevant sources, compare what they say, separate evidence from interpretation and leave a trail back to the original material.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
+  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A planning assistant concept that connects scattered tasks, priorities and dependencies into a practical next step—without turning the plan into another task to manage.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit would help make the day legible: group related tasks, highlight dependencies and suggest a workable order without treating a plan as fixed when priorities change.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
+  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A digital-safety concept that explains unfamiliar links and permissions in plain language, helping people understand the signal before deciding what to do.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel is centred on clarity rather than alarm: explain the warning signs, show why a permission matters and help someone decide what to do next—without unnecessary data collection.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
+  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative workspace concept that moves an early thought towards a clear brief, a few distinct directions and an editable starting point.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio would help get past the blank page: clarify the goal, explore different creative routes and prepare editable starting points that remain open to human judgement.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
 ];
 
 function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
@@ -390,7 +396,7 @@ function AgentFlow() {
     { icon: Layers3, title: 'Work gets organised', text: 'The work ends with a result and a readable account of what changed.' },
   ];
   return (
-    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Human-directed automation</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Intelligent automation with you in control<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">Automation should make the work lighter, not make the process invisible. A useful assistant explains its plan, shows what it is changing and leaves meaningful decisions in the user’s hands.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><article className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></article></Reveal>; })}</div></div></section>
+    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Human-directed automation</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Intelligent automation with you in control<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">Automation should remove repetitive effort without hiding responsibility. The useful version makes its plan visible, explains what will change and gives people a clear chance to review consequential actions.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><article className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></article></Reveal>; })}</div></div></section>
   );
 }
 
@@ -406,7 +412,7 @@ function BuildProcess() {
         <Reveal>
           <Eyebrow>A deliberate build process</Eyebrow>
           <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">How ideas become products<span className="text-[#438fc9]">.</span></h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">Start with the real problem, build the smallest complete solution and improve it against real use. Every extra feature should earn its place.</p>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">Start with the friction, make one complete path work and refine it against real use. Add complexity only when it creates a noticeably better outcome.</p>
         </Reveal>
         <div className="mt-9 grid gap-3 md:grid-cols-3">
           {steps.map((step, index) => (
@@ -416,6 +422,44 @@ function BuildProcess() {
                 <h3 className="mt-5 font-display text-xl font-semibold text-[#214968]">{step.title}</h3>
                 <p className="mt-2 text-[13px] leading-6 text-[#6a8195]">{step.description}</p>
               </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PrinciplesSection() {
+  const principles = [
+    { number: '01', title: 'Useful over impressive', text: 'A feature matters when it solves a real problem. The goal is not to add AI everywhere; it is to make the right task easier.' },
+    { number: '02', title: 'Clarity is a feature', text: 'Good interfaces explain what is happening, what needs attention and what will happen next—without making people work it out.' },
+    { number: '03', title: 'Control stays visible', text: 'Automation should show its work. Important actions need understandable permissions, review points and a clear owner.' },
+    { number: '04', title: 'Finish the experience', text: 'The details count: empty states, loading moments, edge cases, responsive layouts and the small transitions between them.' },
+  ];
+  return (
+    <section className="relative isolate overflow-hidden px-6 py-24 sm:px-10 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_50%,rgba(177,218,246,.24),transparent_42%)]" />
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <Eyebrow>Principles, not shortcuts</Eyebrow>
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <h2 className="max-w-xl font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">What makes a build worth using<span className="text-[#438fc9]">.</span></h2>
+            <p className="max-w-sm text-sm leading-7 text-[#6b8499]">The strongest technology is not always the loudest. These are the checks I return to when shaping an idea into an experience.</p>
+          </div>
+        </Reveal>
+        <div className="mt-10 grid gap-3 sm:grid-cols-2">
+          {principles.map((item, index) => (
+            <Reveal key={item.number} delay={index * .07}>
+              <motion.article whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="group relative h-full overflow-hidden rounded-2xl border border-[#d9eaf6] bg-white/80 p-6 sm:p-7">
+                <div aria-hidden className="absolute -right-10 -top-12 h-36 w-36 rounded-full border border-[#b7d9f0]/55 transition-transform duration-700 group-hover:scale-125" />
+                <div className="relative flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-[.16em] text-[#8bb8d8]">{item.number}</span>
+                  <span className="h-2 w-2 rounded-full bg-[#78bce8] shadow-[0_0_16px_rgba(120,188,232,.65)]" />
+                </div>
+                <h3 className="relative mt-8 font-display text-xl font-semibold tracking-[-.035em] text-[#214968]">{item.title}</h3>
+                <p className="relative mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">{item.text}</p>
+              </motion.article>
             </Reveal>
           ))}
         </div>
@@ -620,6 +664,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-x-clip bg-[#f8fbff] font-body text-[#173b5b]">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
+        <ScrollProgress />
         <Header />
         {isStaticApexPage ? <StaticApexPage /> : isAboutPage ? <AboutPage /> : isThoughtsPage ? <ThoughtsPage /> : (
           <main id="main-content">
@@ -628,6 +673,7 @@ export default function App() {
             <SelectedWork />
             <AgentFlow />
             <BuildProcess />
+            <PrinciplesSection />
             <Contact />
           </main>
         )}
