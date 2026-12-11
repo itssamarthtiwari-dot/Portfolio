@@ -138,7 +138,7 @@ function Hero() {
       <motion.div aria-hidden className="pointer-events-none absolute bottom-8 left-[8%] -z-10 h-40 w-40 rounded-full bg-[#d7edfc]/70 blur-3xl" animate={{ x: [0, 26, 0], y: [0, -18, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
         <div>
-          <Reveal><Eyebrow>AI builder · Developer · Independent thinker</Eyebrow></Reveal>
+          <Reveal><Eyebrow>AI builder · Software · Intelligent experiences</Eyebrow></Reveal>
           <Reveal delay={0.04}>
             <h1 className="max-w-[720px] font-display text-[clamp(3.5rem,8vw,6.8rem)] font-semibold leading-[.94] tracking-[-.085em] text-[#173b5b]">
               Ideas into
@@ -148,7 +148,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.09}>
             <p className="mt-7 max-w-[560px] text-base leading-[1.9] text-[#587187] sm:text-lg">
-              I’m Samarth Tiwari. I build digital experiences and explore how AI, automation and software can make complex things feel simple. This is where ideas become experiments, tools and products.
+              I’m Samarth Tiwari. I turn ideas into digital experiences—working across AI, software and automation to make technology more useful, intuitive and considered. This portfolio brings together the systems I’m shaping, the problems I’m exploring and the thinking behind the work.
             </p>
           </Reveal>
           <Reveal delay={0.14}>
@@ -163,9 +163,9 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.19}>
             <div className="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#b7d5eb]/70 pt-5 text-[11px] font-semibold text-[#6b8499]">
-              <span>AI systems</span>
-              <span>Automation</span>
-              <span>Human-centred technology</span>
+              <span>Applied AI</span>
+              <span>Intelligent automation</span>
+              <span>Product experiences</span>
             </div>
           </Reveal>
         </div>
@@ -182,7 +182,7 @@ function Hero() {
                 S<span className="text-[#9bcbed]">T.</span>
               </div>
               <p className="mt-7 max-w-[245px] text-sm leading-6 text-[#58758d]">
-                Exploring what’s possible. Building what’s useful.
+                Curiosity creates the question. Building creates the answer.
               </p>
             </div>
             <div className="relative flex items-center justify-between border-t border-[#b9d7ec]/70 pt-5 text-[10px] font-semibold text-[#6686a0]">
@@ -196,9 +196,9 @@ function Hero() {
 }
 
 const FOCUS = [
-  { icon: BrainCircuit, title: 'AI & intelligent tools', description: 'Designing useful AI experiences, intelligent assistants and practical ways to bring models into everyday workflows.' },
-  { icon: Code2, title: 'Building for the web', description: 'Building digital products and connected workflows that reduce friction and turn repetitive tasks into reliable systems.' },
-  { icon: Compass, title: 'Design & product thinking', description: 'Bringing clarity to complex ideas through thoughtful interfaces, purposeful interactions and careful execution.' },
+  { icon: BrainCircuit, title: 'Applied AI', description: 'Exploring how language models, context and tool use can become dependable assistants—not just impressive demos.' },
+  { icon: Code2, title: 'Software & systems', description: 'Connecting interfaces, logic and automation into coherent products that solve a clear problem from beginning to end.' },
+  { icon: Compass, title: 'Product experience', description: 'Making complex capabilities feel simple through clear information, purposeful interaction and attention to the details people notice.' },
 ];
 
 function FocusSection() {
@@ -234,12 +234,12 @@ function FocusSection() {
 }
 
 const AGENTS = [
-  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A WhatsApp-focused assistant concept that turns long conversations into concise context, suggested replies and clear follow-ups.', capabilities: ['Reply suggestions', 'Conversation summaries', 'Action extraction'], detail: 'Cortex is envisioned as a messaging layer that helps surface what matters in a conversation, prepare responses and identify commitments without losing the original context.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
-  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop-agent concept for translating natural-language instructions into visible, user-approved computer workflows.', capabilities: ['App navigation', 'File discovery', 'Workflow assistance'], detail: 'Nova is designed around a simple idea: describe an outcome, review the proposed steps and let the assistant handle routine interactions while keeping the user informed.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
-  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research assistant concept for moving from an open question to a structured, source-backed briefing.', capabilities: ['Source discovery', 'Evidence comparison', 'Structured briefings'], detail: 'Atlas would collect source-backed notes, distinguish facts from uncertainty and provide links so findings can be checked.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
-  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A planning assistant concept that turns scattered tasks and ideas into a focused, adaptable daily workflow.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit could group tasks by priority, suggest a manageable order and prepare reminders that the user can approve.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
-  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A digital-safety concept focused on making links, permissions and common online risks easier to understand.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel would explain why a link or permission may be risky and help users make informed choices without collecting more data than needed.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
-  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative-workflow concept for turning early ideas into clear briefs, stronger directions and useful first drafts.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio could help shape a brief, explore a few directions and prepare editable starting points for a human to refine.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
+  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A messaging assistant concept for turning busy WhatsApp conversations into useful context—what was said, what needs a reply and what should not get lost.', capabilities: ['Reply suggestions', 'Conversation summaries', 'Action extraction'], detail: 'The idea behind Cortex is simple: spend less time searching through chat history. Surface key details, draft a response that fits the context and pull out follow-ups—while keeping every send under the user’s control.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
+  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop assistant concept that turns a plain-language goal into a sequence of understandable computer actions, with the user able to review and guide the process.', capabilities: ['App navigation', 'File discovery', 'Workflow assistance'], detail: 'Nova explores a more natural way to work with a computer: explain the outcome, see the proposed route, then let routine steps happen with clear feedback and approval at important moments.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
+  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research assistant concept that turns a broad question into a concise briefing, with evidence organised so important claims can be checked.', capabilities: ['Source discovery', 'Evidence comparison', 'Structured briefings'], detail: 'Atlas is imagined as a research workspace: collect relevant sources, compare what they say, separate evidence from interpretation and leave a trail back to the original material.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
+  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A planning assistant concept for turning scattered commitments into a realistic sequence of priorities, next steps and reminders.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit would help make the day legible: group related tasks, highlight dependencies and suggest a workable order without treating a plan as fixed when priorities change.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
+  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A digital-safety concept that explains suspicious links, confusing permissions and common online risks in language people can act on.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel is centred on clarity rather than alarm: explain the warning signs, show why a permission matters and help someone decide what to do next—without unnecessary data collection.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
+  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative assistant concept for moving from a rough thought to a focused brief, a few distinct directions and a workable first draft.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio would help get past the blank page: clarify the goal, explore different creative routes and prepare editable starting points that remain open to human judgement.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
 ];
 
 function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
@@ -319,7 +319,7 @@ function SelectedWork() {
               <Eyebrow>Intelligent tools · 06 concepts</Eyebrow>
               <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Specialised agents. Distinct roles<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Six focused directions for AI-assisted work, each designed around a specific kind of task.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">A set of specialised assistant concepts, each with a defined job: understand context, reduce repetitive work and make the next action clearer.</p>
           </div>
         </Reveal>
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -362,13 +362,13 @@ function SelectedWork() {
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p>
                 <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An evolving visual concept exploring how an intelligent technology idea could have a clear identity and intuitive visual language.</p>
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">A separate experiment in visual identity and intelligent interaction. More will be revealed when the idea is ready.</p>
               </div>
             </div>
             <a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a>
           </article>
         </Reveal>
-        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">These are design-stage concepts, not currently connected to WhatsApp, your PC or external accounts. Any future integrations will use explicit permissions, visible actions and confirmation before sending messages or changing files.</p>
+        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">Cortex, Nova, Atlas, Orbit, Sentinel and Studio are concepts at different stages—not a claim that six live products are available. Their descriptions outline intended direction; integrations and capabilities will be identified clearly as they become real.</p>
       </div>
     </section>
   );
@@ -376,21 +376,21 @@ function SelectedWork() {
 
 function AgentFlow() {
   const stages = [
-    { icon: MessageCircle, title: 'You give a goal', text: 'Set the outcome and the constraints.' },
-    { icon: Workflow, title: 'The right agent plans', text: 'A specialised agent maps a clear path forward.' },
-    { icon: CheckCircle2, title: 'You review actions', text: 'Review the plan and approve important actions.' },
-    { icon: Layers3, title: 'Work gets organised', text: 'Get the result with a traceable summary of what happened.' },
+    { icon: MessageCircle, title: 'You give a goal', text: 'Describe the outcome and what must stay in your control.' },
+    { icon: Workflow, title: 'The right agent plans', text: 'The assistant turns the request into a clear, reviewable plan.' },
+    { icon: CheckCircle2, title: 'You review actions', text: 'You can inspect the steps before consequential actions happen.' },
+    { icon: Layers3, title: 'Work gets organised', text: 'The work ends with a result and a readable account of what changed.' },
   ];
   return (
-    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Human-directed automation</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Automation with you in control<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">The principle behind these concepts is straightforward: delegate repeatable work, keep decisions visible and leave meaningful control with the person using the system.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><article className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></article></Reveal>; })}</div></div></section>
+    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Human-directed automation</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Intelligent automation with you in control<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">Good automation should remove the tedious parts of a task without hiding the important parts. The user should understand what is happening, what needs approval and how to step in.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><article className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></article></Reveal>; })}</div></div></section>
   );
 }
 
 function BuildProcess() {
   const steps = [
-    { number: '01', title: 'Understand', description: 'Define the user, the context and the problem before choosing a solution.' },
-    { number: '02', title: 'Make a first version', description: 'Build the smallest coherent version that proves the core idea.' },
-    { number: '03', title: 'Review and refine', description: 'Test real flows, remove friction and improve the details that make the product dependable.' },
+    { number: '01', title: 'Understand', description: 'Find the friction. Understand who experiences it, when it appears and what a genuinely better outcome looks like.' },
+    { number: '02', title: 'Make a first version', description: 'Make one complete path work before expanding the feature list. A focused first version reveals more than a polished collection of unfinished ideas.' },
+    { number: '03', title: 'Review and refine', description: 'Test the full journey—not just the happy path. Fix confusing states, edge cases and slow moments before adding another layer.' },
   ];
   return (
     <section className="px-6 py-20 sm:px-10 lg:px-12">
@@ -398,7 +398,7 @@ function BuildProcess() {
         <Reveal>
           <Eyebrow>A deliberate build process</Eyebrow>
           <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">How ideas become products<span className="text-[#438fc9]">.</span></h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">A practical approach: understand the problem, build with intent and refine against how the experience actually works.</p>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">A useful product rarely appears fully formed. The process is to understand the real friction, prove the smallest useful solution and keep refining against actual use.</p>
         </Reveal>
         <div className="mt-9 grid gap-3 md:grid-cols-3">
           {steps.map((step, index) => (
@@ -459,7 +459,7 @@ function AboutPage() {
         <Reveal>
           <Eyebrow>Profile</Eyebrow>
           <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">I’m Samarth.<br /><span className="text-[#438fc9]">I build at the edge of ideas and technology.</span></h1>
-          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari — an AI builder and developer interested in intelligent systems, automation and digital products. I enjoy taking a complex idea, finding its useful core and shaping it into an experience people can actually use.</p>
+          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari. My work is driven by a recurring question: how can technology take something complicated and make it feel clear? I explore that question through AI, software and automation—shaping ideas into interfaces, workflows and systems that have a practical purpose.</p>
         </Reveal>
         <div className="mt-16 grid gap-10 border-t border-[#cfe2f1] pt-10 md:grid-cols-[.8fr_1.2fr]">
           <Reveal>
@@ -468,9 +468,9 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={0.07}>
             <div className="space-y-5 text-sm leading-7 text-[#607a91]">
-              <p>I value useful work over impressive-sounding labels. This portfolio is a record of the systems, experiments and ideas I choose to develop—and the thinking behind them.</p>
-              <p>My work sits across AI, software, automation and product design. I’m interested in the full process: defining a problem, shaping the experience, building the system and refining it through use.</p>
-              <p>The focus will evolve as the work does. The standard stays the same: be clear about what exists, what is experimental and what comes next.</p>
+              <p>I care about the distance between an idea and something people can actually use. That means questioning unnecessary features, being precise about what a product does and treating the experience around the technology as part of the product itself.</p>
+              <p>I’m especially interested in the space where AI meets everyday workflows: assistants that understand context, tools that take useful action and interfaces that make those capabilities understandable. I approach each project as a complete experience, not just a technical feature.</p>
+              <p>I want this portfolio to show the work honestly as it develops: what is built, what is being tested and what is still an idea. Clear thinking matters as much as a finished interface.</p>
             </div>
           </Reveal>
         </div>
@@ -496,20 +496,20 @@ const NOTES = [
   {
     number: '01',
     title: 'A product should earn its complexity',
-    body: 'Every feature adds a cost: more decisions, more maintenance and more ways for an experience to become confusing. Complexity should solve a real problem, not decorate a roadmap.',
-    takeaway: 'Start with the smallest feature that creates a meaningful improvement.',
+    body: 'A feature is not automatically an improvement. It adds interface weight, maintenance and another thing a user has to understand. Complexity is worth it when it removes a larger difficulty; otherwise, it is just a longer route to the same outcome.',
+    takeaway: 'Before adding a feature, identify the friction it removes and how you will know it worked.',
   },
   {
     number: '02',
     title: 'Trust is part of the interface',
-    body: 'An interface communicates more than its layout. Clear states, honest labels and predictable behaviour help people understand what a system is doing—and what it is not doing.',
-    takeaway: 'Make system behaviour visible, understandable and reversible.',
+    body: 'Trust is built in the moments when a system is uncertain, waiting or unable to complete a task. Clear status, honest limitations and understandable recovery paths matter just as much as the ideal flow.',
+    takeaway: 'Never make users guess what the system did, what it is doing or how to undo it.',
   },
   {
     number: '03',
-    title: 'Automation should reduce friction, not agency',
-    body: 'The best automation handles repetitive work while preserving meaningful human decisions. Users should know what will happen, approve consequential actions and be able to intervene.',
-    takeaway: 'Automate the routine. Keep people in control of the consequential.',
+    title: 'Intelligent automation should reduce friction, not agency',
+    body: 'Automation is most useful when it takes care of repetition, not responsibility. A system can gather context, prepare options and carry out routine steps, but meaningful decisions should remain visible and appropriately controlled.',
+    takeaway: 'Delegate the steps. Keep ownership of the decision.',
   },
 ];
 
@@ -521,7 +521,7 @@ function ThoughtsPage() {
         <Reveal>
           <Eyebrow>Notes from the process</Eyebrow>
           <h1 className="font-display text-5xl font-semibold tracking-[-.075em] text-[#173b5b] sm:text-7xl">Thoughts &amp; <span className="text-[#438fc9]">notes.</span></h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">Short perspectives on building useful software, designing trustworthy AI and making better product decisions. These notes are ideas in progress, grounded in the work.</p>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">Notes on the decisions behind digital products: where AI helps, where automation needs boundaries and why clarity is often more valuable than another feature. These are considered viewpoints, not universal rules.</p>
         </Reveal>
         <div className="mt-14 space-y-4">
           {NOTES.map((note, index) => (
@@ -537,7 +537,7 @@ function ThoughtsPage() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-7 text-xs text-[#7890a5]">More notes will follow as ideas are tested, challenged and refined.</p>
+        <p className="mt-7 text-xs text-[#7890a5]">I’ll add more as projects create better questions—and as experience changes my answers.</p>
       </div>
     </main>
   );
@@ -553,7 +553,7 @@ function StaticApexPage() {
         <Reveal>
           <Eyebrow>Independent experiment</Eyebrow>
           <h1 className="font-display text-5xl font-semibold leading-[.98] tracking-[-.075em] text-[#173b5b] sm:text-7xl">Static Apex<span className="text-[#438fc9]">.</span></h1>
-          <p className="mt-6 text-sm font-medium tracking-wide text-[#6b8ba5] sm:text-base">A distinct experiment in intelligent identity.</p>
+          <p className="mt-6 text-sm font-medium tracking-wide text-[#6b8ba5] sm:text-base">A quieter experiment. Details will follow when the direction is ready.</p>
           <div className="mt-8 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-[#83a9c7]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#68b5e8] shadow-[0_0_12px_rgba(104,181,232,.8)]" />
             In progress
