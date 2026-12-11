@@ -288,7 +288,7 @@ function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[
   const opacity = useTransform(distance, [0, 0.8, 1.5], [1, 0.92, 0.48]);
   const y = useTransform(distance, [0, 1.5], [0, 14]);
   return (
-    <motion.div className="flex h-full w-screen shrink-0 items-center justify-center px-5 pb-12 pt-16 sm:px-10" style={{ scale, opacity, y, transformOrigin: 'center center', willChange: 'transform, opacity' }}>
+    <motion.div className="flex h-full w-[88vw] shrink-0 items-center justify-center px-3 pb-12 pt-16 sm:px-6" style={{ scale, opacity, y, transformOrigin: 'center center', willChange: 'transform, opacity' }}>
       <div className="h-[min(690px,76svh)] w-full max-w-[780px]">
         <AgentCard agent={agent} />
       </div>
@@ -306,7 +306,7 @@ function SelectedWork() {
   // Tie the whole rail directly to native scroll progress: no spring lag or
   // per-frame React state updates. Individual cards derive their depth/fade
   // from this same motion value.
-  const trackX = useTransform(scrollYProgress, (value) => `${-value * Math.max(visibleAgents.length - 1, 0) * 100}vw`);
+  const trackX = useTransform(scrollYProgress, (value) => `${-value * Math.max(visibleAgents.length - 1, 0) * 88}vw`);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const nextIndex = Math.min(visibleAgents.length - 1, Math.max(0, Math.round(latest * Math.max(visibleAgents.length - 1, 0))));
@@ -347,7 +347,7 @@ function SelectedWork() {
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.48),transparent_58%)]" />
           <motion.div
             className="relative flex h-full"
-            style={{ x: trackX, width: `${visibleAgents.length * 100}vw`, backfaceVisibility: 'hidden' }}
+            style={{ x: trackX, width: `${visibleAgents.length * 88}vw`, backfaceVisibility: 'hidden' }}
           >
             {visibleAgents.map((agent, index) => (
               <AgentSlide key={agent.code} agent={agent} index={index} count={visibleAgents.length} progress={scrollYProgress} />
