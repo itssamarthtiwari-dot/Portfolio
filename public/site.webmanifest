@@ -1,7 +1,7 @@
 {
   "name": "Samarth Tiwari — Building what's next",
   "short_name": "Samarth Tiwari",
-  "description": "Personal portfolio of Samarth Tiwari — exploring AI, building technology and documenting the journey.",
+  "description": "Samarth Tiwari’s portfolio of software, applied AI and thoughtful product experiments.",
   "start_url": "/",
   "id": "/",
   "scope": "/",
@@ -16,7 +16,7 @@
     {
       "name": "Projects",
       "short_name": "Projects",
-      "description": "See what Samarth is building",
+      "description": "Explore selected concepts and experiments",
       "url": "/#work",
       "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
