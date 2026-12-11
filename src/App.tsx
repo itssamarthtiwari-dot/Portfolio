@@ -144,17 +144,17 @@ function Hero() {
       <motion.div aria-hidden className="pointer-events-none absolute bottom-8 left-[8%] -z-10 h-40 w-40 rounded-full bg-[#d7edfc]/70 blur-3xl" animate={{ x: [0, 26, 0], y: [0, -18, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
         <div>
-          <Reveal><Eyebrow>AI builder · Software · Intelligent experiences</Eyebrow></Reveal>
+          <Reveal><Eyebrow>AI systems · Software · Product thinking</Eyebrow></Reveal>
           <Reveal delay={0.04}>
             <h1 className="max-w-[720px] font-display text-[clamp(3.5rem,8vw,6.8rem)] font-semibold leading-[.94] tracking-[-.085em] text-[#173b5b]">
-              Ideas into
+              Building with
               <br />
-              <span className="text-[#438fc9]">intelligent systems.</span>
+              <span className="text-[#438fc9]">intent.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.09}>
             <p className="mt-7 max-w-[560px] text-base leading-[1.9] text-[#587187] sm:text-lg">
-              I’m Samarth Tiwari. I build interfaces, software experiments and AI-assisted workflows around one idea: technology should make the next step clearer. I’m drawn to problems where useful context, thoughtful automation and careful design can turn a complicated process into something people can understand, shape and trust.
+              I’m Samarth Tiwari. I explore how software and AI can make everyday work less complicated. That means building interfaces people can navigate, assistants that make context useful and workflows that show what is happening instead of hiding it. I care about the details between an idea and a result: the decisions, the edge cases and the experience people actually use.
             </p>
           </Reveal>
           <Reveal delay={0.14}>
@@ -170,8 +170,8 @@ function Hero() {
           <Reveal delay={0.19}>
             <div className="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#b7d5eb]/70 pt-5 text-[11px] font-semibold text-[#6b8499]">
               <span>Applied AI</span>
-              <span>Intelligent automation</span>
-              <span>Product experiences</span>
+              <span>Useful automation</span>
+              <span>Interfaces that make sense</span>
             </div>
           </Reveal>
         </div>
@@ -188,7 +188,7 @@ function Hero() {
                 S<span className="text-[#9bcbed]">T.</span>
               </div>
               <p className="mt-7 max-w-[245px] text-sm leading-6 text-[#58758d]">
-                A useful idea is only the beginning. The details are what make it work.
+                The interesting part isn’t just making technology work. It’s making it work well for someone.
               </p>
             </div>
             <div className="relative flex items-center justify-between border-t border-[#b9d7ec]/70 pt-5 text-[10px] font-semibold text-[#6686a0]">
@@ -202,9 +202,9 @@ function Hero() {
 }
 
 const FOCUS = [
-  { icon: BrainCircuit, title: 'Applied AI', description: 'Designing assistants around context, grounded responses and actions people can understand before they happen.' },
-  { icon: Code2, title: 'Software & systems', description: 'Bringing interfaces, application logic and automation together into one coherent experience, from the first interaction to the final result.' },
-  { icon: Compass, title: 'Product experience', description: 'Using hierarchy, interaction and purposeful motion to make complex capabilities feel natural and easy to navigate.' },
+  { icon: BrainCircuit, title: 'Applied AI', description: 'Exploring assistants that can follow a task, work with relevant context and make their limits and next steps clear.' },
+  { icon: Code2, title: 'Software & systems', description: 'Building the connective tissue: the data, states, logic and integrations that make an interface behave reliably beyond the happy path.' },
+  { icon: Compass, title: 'Product experience', description: 'Shaping the moments people notice: clear hierarchy, useful feedback, responsive layouts and motion that explains rather than distracts.' },
 ];
 
 function FocusSection() {
@@ -214,10 +214,10 @@ function FocusSection() {
         <Reveal>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Where ideas take shape</Eyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">The work behind the ideas<span className="text-[#438fc9]">.</span></h2>
+              <Eyebrow>Areas I keep exploring</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Three parts of the same problem<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Three connected lenses guide the work: capable technology, dependable systems and an experience that makes both easy to understand.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">An assistant is only as useful as its context. A system is only as dependable as its details. And neither matters if the experience is difficult to use.</p>
           </div>
         </Reveal>
         <div className="grid gap-3 md:grid-cols-3">
@@ -240,12 +240,12 @@ function FocusSection() {
 }
 
 const AGENTS = [
-  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A WhatsApp assistant concept that turns long, busy conversations into useful context—surfacing key decisions, unanswered messages and follow-ups worth your attention.', capabilities: ['Reply suggestions', 'Conversation summaries', 'Action extraction'], detail: 'Cortex is designed to reduce the mental overhead of staying on top of conversations. It would surface decisions and follow-ups, prepare context-aware reply drafts and make it easy to return to the original message before acting.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
-  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop assistant concept for turning plain-language goals into visible, reviewable computer workflows—with clear checkpoints and no mystery about what happens next.', capabilities: ['App navigation', 'File discovery', 'Workflow assistance'], detail: 'Nova explores a more direct relationship with a computer: describe the result, review the proposed steps and guide the workflow as it runs. The goal is capable assistance without mysterious background activity.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
-  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research workspace concept that turns open-ended questions into structured, source-linked briefings, helping separate strong evidence from assumptions and unanswered questions.', capabilities: ['Source discovery', 'Evidence comparison', 'Structured briefings'], detail: 'Atlas is imagined as a research workspace: collect relevant sources, compare what they say, separate evidence from interpretation and leave a trail back to the original material.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
-  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A planning assistant concept that connects priorities, tasks and dependencies into a realistic next step, while staying flexible when the day changes.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit would help make the day legible: group related tasks, highlight dependencies and suggest a workable order without treating a plan as fixed when priorities change.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
-  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A digital-safety concept that translates unfamiliar links and app permissions into plain-language explanations, so people can make informed decisions without unnecessary alarm.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel is centred on clarity rather than alarm: explain the warning signs, show why a permission matters and help someone decide what to do next—without unnecessary data collection.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
-  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative workspace concept that takes an early idea through a sharper brief and distinct creative directions to an editable first draft.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio would help get past the blank page: clarify the goal, explore different creative routes and prepare editable starting points that remain open to human judgement.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
+  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A WhatsApp companion concept for the moments when important details get buried in chat. It would pull out decisions, open questions and follow-ups, then help prepare a reply with the original conversation close at hand.', capabilities: ['Reply suggestions', 'Conversation summaries', 'Action extraction'], detail: 'The idea is not another chatbot in the conversation. Cortex would organise what has already been said, show where each extracted item came from and help turn a useful summary into a draft or reminder—only after review.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
+  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop-assistant concept for turning an outcome into a sequence of visible steps. Instead of hiding activity in the background, Nova would show the plan, the current action and where a person needs to approve or step in.', capabilities: ['App navigation', 'File discovery', 'Workflow assistance'], detail: 'Nova is about making computer workflows easier to direct. A person describes the outcome; the assistant proposes a sequence, explains the changes and pauses at meaningful checkpoints. The interface should make it obvious what has happened and what remains.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
+  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research workspace concept for moving from a broad question to a traceable briefing: collect relevant sources, compare what they actually say and keep unanswered questions visible.', capabilities: ['Source discovery', 'Evidence comparison', 'Structured briefings'], detail: 'Atlas would make the path from question to conclusion easier to inspect. Claims stay connected to their sources; disagreements are surfaced rather than flattened; and gaps in the research remain visible.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
+  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A planning concept that turns a scattered task list into a workable sequence. It would highlight what matters now, what depends on something else and what can move when priorities change.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit is less about filling a calendar and more about seeing the shape of the work: related tasks, blockers, available time and a sensible next move. Any proposed schedule stays editable.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
+  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A digital-safety concept that explains what a link or permission is asking for, why it may matter and which warning signs deserve a closer look—without sensationalising uncertainty.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel would translate technical signals into understandable guidance. It should explain the reason behind a warning, distinguish a confirmed issue from a possibility and avoid collecting more personal data than the task requires.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
+  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative workspace concept for moving from a rough thought to a usable starting point: define the brief, explore genuinely different directions and create a draft that remains easy to change.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio would focus on the thinking before the final output: clarify the audience and goal, compare creative routes and make the reasoning behind a draft easier to revise.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
 ];
 
 function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
@@ -330,10 +330,10 @@ function SelectedWork() {
         <Reveal>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Project explorations · 06 directions</Eyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A system of agents. One clear purpose<span className="text-[#438fc9]">.</span></h2>
+              <Eyebrow>Selected explorations · 06 concepts</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Different problems. Focused assistants<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Each direction starts with a different everyday problem. The common thread is focused assistance: less searching, less repetition and more clarity—while meaningful decisions stay with the person using it.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">These concepts explore where a focused assistant could help: conversations, desktop workflows, research, planning, digital safety and creative work. They are presented as directions in progress, not as a catalogue of finished products.</p>
           </div>
         </Reveal>
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -434,8 +434,8 @@ function PrinciplesSection() {
   const principles = [
     { number: '01', title: 'Useful over impressive', text: 'A feature matters when it solves a real problem. The goal is not to add AI everywhere; it is to make the right task easier.' },
     { number: '02', title: 'Clarity is a feature', text: 'Good interfaces explain what is happening, what needs attention and what will happen next—without making people work it out.' },
-    { number: '03', title: 'Control stays visible', text: 'Automation should show its work. Important actions need understandable permissions, review points and a clear owner.' },
-    { number: '04', title: 'Finish the experience', text: 'The details count: empty states, loading moments, edge cases, responsive layouts and the small transitions between them.' },
+    { number: '03', title: 'Control stays visible', text: 'Automation should make its work legible. People should be able to see what is proposed, what changed and which decisions still belong to them.' },
+    { number: '04', title: 'Care about the whole journey', text: 'The details count: empty states, loading moments, edge cases, responsive layouts and the small transitions between them.' },
   ];
   return (
     <section className="relative isolate overflow-hidden px-6 py-24 sm:px-10 lg:px-12">
@@ -445,7 +445,7 @@ function PrinciplesSection() {
           <Eyebrow>Principles, not shortcuts</Eyebrow>
           <div className="flex flex-wrap items-end justify-between gap-5">
             <h2 className="max-w-xl font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">What makes a build worth using<span className="text-[#438fc9]">.</span></h2>
-            <p className="max-w-sm text-sm leading-7 text-[#6b8499]">The strongest technology is not always the loudest. These are the checks I return to when shaping an idea into an experience.</p>
+            <p className="max-w-sm text-sm leading-7 text-[#6b8499]">These principles are practical tests, not slogans. They help decide what to build, what to leave out and what needs more work before calling an experience finished.</p>
           </div>
         </Reveal>
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -477,7 +477,7 @@ function Contact() {
             <div>
               <Eyebrow light>Contact</Eyebrow>
               <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-white sm:text-5xl">Let’s build<br />something meaningful<span className="text-[#b9e1ff]">.</span></h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">Have a thoughtful problem, a useful idea or a project that could benefit from a clearer digital experience? I’d be glad to hear about it.</p>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">Have an interesting problem to solve, feedback on something here or an idea worth exploring? Send a note. A clear starting point is more than enough.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={'mailto:' + EMAIL} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[#244d70] transition hover:-translate-y-0.5 hover:bg-[#eaf5fd]"><Mail size={15} /> Email me</a>
@@ -547,21 +547,33 @@ function AboutPage() {
 const NOTES = [
   {
     number: '01',
-    title: 'A product should earn its complexity',
-    body: 'A feature is not automatically an improvement. It adds interface weight, maintenance and another thing a user has to understand. Complexity is worth it when it removes a larger difficulty; otherwise, it is just a longer route to the same outcome.',
-    takeaway: 'Before adding a feature, identify the friction it removes and how you will know it worked.',
+    title: 'A feature should solve a specific problem',
+    body: 'It is easy to mistake a longer feature list for a better product. Every new control asks for attention; every new capability adds states to design, test and maintain. Before adding one, I want to understand the exact moment it improves. If the benefit is difficult to explain, the feature probably needs a clearer purpose.',
+    takeaway: 'Start with the user’s friction, not the technology you want to show.',
   },
   {
     number: '02',
-    title: 'Trust is part of the interface',
-    body: 'Trust is built in the moments when a system is uncertain, waiting or unable to complete a task. Clear status, honest limitations and understandable recovery paths matter just as much as the ideal flow.',
-    takeaway: 'Never make users guess what the system did, what it is doing or how to undo it.',
+    title: 'The interface is where trust becomes visible',
+    body: 'A system earns confidence through ordinary moments: a clear loading state, a useful error, a source attached to an answer, an action that can be reviewed. These details tell people whether the product is dependable. A polished success screen cannot compensate for an unclear process.',
+    takeaway: 'Show the state, explain the limit and make recovery understandable.',
   },
   {
     number: '03',
-    title: 'Intelligent automation should reduce friction, not agency',
-    body: 'Automation is most useful when it takes care of repetition, not responsibility. A system can gather context, prepare options and carry out routine steps, but meaningful decisions should remain visible and appropriately controlled.',
-    takeaway: 'Delegate the steps. Keep ownership of the decision.',
+    title: 'Automation should make work easier to direct',
+    body: 'Removing repetitive steps is useful, but removing visibility is not. People need to understand what an assistant intends to do, what it has already changed and where their judgement is needed. The best workflow is not the one with the fewest clicks at any cost; it is the one that makes progress easy to follow and correct.',
+    takeaway: 'Automate the repetition. Keep the important decisions visible.',
+  },
+  {
+    number: '04',
+    title: 'A prototype should answer a question',
+    body: 'A prototype is most valuable when it tests an assumption: whether a workflow makes sense, whether an interaction is discoverable or whether a capability is useful at all. Adding polish too early can make a weak idea look more convincing than it is. Build just enough to learn something real.',
+    takeaway: 'Know what the prototype is meant to prove before polishing it.',
+  },
+  {
+    number: '05',
+    title: 'Good motion has a job',
+    body: 'Animation can establish hierarchy, show continuity and explain a change of state. It can also slow a page down and compete with the content. I prefer motion that helps people understand where something came from, what is changing or where to look next. If removing it makes the experience clearer, it did not need to be there.',
+    takeaway: 'Use motion to communicate, not to fill empty space.',
   },
 ];
 
