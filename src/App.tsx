@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { MotionConfig, motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { useEffect, useState, type ReactNode } from 'react';
+import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
