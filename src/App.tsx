@@ -169,17 +169,17 @@ function Hero() {
       <motion.div aria-hidden className="pointer-events-none absolute bottom-8 left-[8%] -z-10 h-40 w-40 rounded-full bg-[#d7edfc]/70 blur-3xl" animate={{ x: [0, 26, 0], y: [0, -18, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
         <div>
-          <Reveal><Eyebrow>AI systems · Software · Product thinking</Eyebrow></Reveal>
+          <Reveal><Eyebrow>Applied AI · Software · Thoughtful experiences</Eyebrow></Reveal>
           <Reveal delay={0.04}>
             <h1 className="max-w-[720px] font-display text-[clamp(3.5rem,8vw,6.8rem)] font-semibold leading-[.94] tracking-[-.085em] text-[#173b5b]">
-              Building with
+              Turning complex ideas
               <br />
-              <span className="text-[#438fc9]">intent.</span>
+              <span className="text-[#438fc9]">into clear experiences.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.09}>
             <p className="mt-7 max-w-[560px] text-base leading-[1.9] text-[#587187] sm:text-lg">
-              I’m Samarth Tiwari. I explore how software and AI can make everyday work less complicated. That means building interfaces people can navigate, assistants that make context useful and workflows that show what is happening instead of hiding it. I care about the details between an idea and a result: the decisions, the edge cases and the experience people actually use.
+              I’m Samarth Tiwari. I’m interested in the point where a useful idea becomes something people can actually use. I explore software, applied AI and automation through focused projects—thinking carefully about the problem, shaping a clear experience and making the underlying system understandable. The aim is simple: technology should reduce friction, not add another layer of it.
             </p>
           </Reveal>
           <Reveal delay={0.14}>
@@ -205,7 +205,7 @@ function Hero() {
           <div className="relative overflow-hidden rounded-[2rem] border border-white/90 bg-[linear-gradient(145deg,rgba(255,255,255,.96),rgba(220,239,253,.94))] p-7 shadow-[0_30px_80px_-52px_rgba(34,91,137,.38)] sm:p-9">
             <div aria-hidden className="absolute -right-12 -top-16 h-56 w-56 rounded-full border border-[#83b8df]/35" />
             <div className="relative flex items-center justify-between border-b border-[#b9d7ec]/70 pb-5">
-              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-[#6686a0]">Builder’s desk</span>
+              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-[#6686a0]">A working principle</span>
               <Sparkles size={16} className="text-[#438fc9]" />
             </div>
             <div className="relative flex min-h-[245px] flex-col justify-center py-8">
@@ -213,11 +213,11 @@ function Hero() {
                 S<span className="text-[#9bcbed]">T.</span>
               </div>
               <p className="mt-7 max-w-[245px] text-sm leading-6 text-[#58758d]">
-                The interesting part isn’t just making technology work. It’s making it work well for someone.
+                Good technology should feel considered: clear in purpose, dependable in use and respectful of the person using it.
               </p>
             </div>
             <div className="relative flex items-center justify-between border-t border-[#b9d7ec]/70 pt-5 text-[10px] font-semibold text-[#6686a0]">
-              <span>Think</span><span>Build</span><span>Refine</span>
+              <span>Question</span><span>Design</span><span>Improve</span>
             </div>
           </div>
         </Reveal>
@@ -227,9 +227,9 @@ function Hero() {
 }
 
 const FOCUS = [
-  { icon: BrainCircuit, title: 'Applied AI', description: 'Exploring assistants that can follow a task, work with relevant context and make their limits and next steps clear.' },
-  { icon: Code2, title: 'Software & systems', description: 'Building the connective tissue: the data, states, logic and integrations that make an interface behave reliably beyond the happy path.' },
-  { icon: Compass, title: 'Product experience', description: 'Shaping the moments people notice: clear hierarchy, useful feedback, responsive layouts and motion that explains rather than distracts.' },
+  { icon: BrainCircuit, title: 'Applied AI', description: 'Designing assistants around real tasks, useful context and clear boundaries—not novelty for its own sake.' },
+  { icon: Code2, title: 'Software & systems', description: 'Connecting the pieces behind a product: data, application logic, integrations and the less obvious states that determine whether it holds up.' },
+  { icon: Compass, title: 'Product experience', description: 'Making the experience easier to understand through strong hierarchy, meaningful feedback, responsive design and motion with a purpose.' },
 ];
 
 function FocusSection() {
@@ -239,10 +239,10 @@ function FocusSection() {
         <Reveal>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Areas I keep exploring</Eyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Three parts of the same problem<span className="text-[#438fc9]">.</span></h2>
+              <Eyebrow>Where I focus</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">The work behind a useful product<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">An assistant is only as useful as its context. A system is only as dependable as its details. And neither matters if the experience is difficult to use.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">I look at the whole experience: what the system understands, how reliably it works and whether the interface makes the next step obvious.</p>
           </div>
         </Reveal>
         <div className="grid gap-3 md:grid-cols-3">
@@ -290,7 +290,7 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#6694b5]">{agent.category} <span className="px-1.5 text-[#a4c5dd]">/</span> {agent.code}</p>
             <h3 className="mt-2 font-display text-4xl font-semibold tracking-[-.06em] text-[#214968]">{agent.name}<span className="text-[#438fc9]">.</span></h3>
           </div>
-          <span className="mb-1 hidden text-[10px] font-semibold uppercase tracking-[.16em] text-[#7da4c2] sm:block">Focused assistant</span>
+          <span className="mb-1 hidden text-[10px] font-semibold uppercase tracking-[.16em] text-[#7da4c2] sm:block">Product direction</span>
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-8">
@@ -305,7 +305,7 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
           </motion.div>
         )}
         <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">
-          {expanded ? 'Close details' : 'Explore the direction'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} />
+          {expanded ? 'Hide details' : 'See the thinking'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} />
         </button>
       </div>
     </article>
@@ -355,10 +355,10 @@ function SelectedWork() {
         <Reveal>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Selected explorations · 06 concepts</Eyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Different problems. Focused assistants<span className="text-[#438fc9]">.</span></h2>
+              <Eyebrow>A closer look · 06 directions</Eyebrow>
+              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Six ideas. Six distinct problems<span className="text-[#438fc9]">.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">These concepts explore where a focused assistant could help: conversations, desktop workflows, research, planning, digital safety and creative work. They are presented as directions in progress, not as a catalogue of finished products.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Each concept starts with a different kind of friction—from keeping track of a conversation to understanding research or organising a workflow. They are works in progress, shown to explain the problem, the intended experience and the decisions still to be made.</p>
           </div>
         </Reveal>
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -401,15 +401,15 @@ function SelectedWork() {
             <div className="flex items-start gap-4">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent concept · In progress</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent experiment · In progress</p>
                 <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An independent experiment in visual identity and intelligent interaction. Its direction is intentionally kept under wraps.</p>
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">A separate visual experiment exploring form, motion and interaction. The details can wait until the idea is ready to speak for itself.</p>
               </div>
             </div>
             <a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a>
           </article>
         </Reveal>
-        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">Cortex, Nova, Atlas, Orbit, Sentinel and Studio are concepts at different stages—not a claim that six live products are available. Their descriptions outline intended direction; integrations and capabilities will be identified clearly as they become real.</p>
+        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">Cortex, Nova, Atlas, Orbit, Sentinel and Studio are explorations at different stages. They are not presented as six finished or publicly available products. The descriptions explain the intended direction; actual features and integrations will be labelled as they are built and tested.</p>
       </div>
     </section>
   );
@@ -423,7 +423,7 @@ function AgentFlow() {
     { icon: Layers3, title: 'Work gets organised', text: 'The work ends with a result and a readable account of what changed.' },
   ];
   return (
-    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Human-directed automation</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Intelligent automation with you in control<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">The best automation does more than save clicks. It makes its plan understandable, shows what is changing and leaves important decisions in human hands. The goal is not to remove people from a process; it is to give them more room to focus on the parts that matter.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><motion.article whileHover={{ y: -7, borderColor: "#a9d0ed" }} transition={{ type: "spring", stiffness: 280, damping: 22 }} className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6 shadow-[0_16px_45px_-36px_rgba(37,85,125,.4)]"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></motion.article></Reveal>; })}</div></div></section>
+    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Automation that stays understandable</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Intelligent automation with you in control<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">Automation is useful when it takes care of repetition without making the process harder to follow. A good system explains its plan, makes progress visible and asks for input when a decision matters. People should be able to review, correct and stay in control.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><motion.article whileHover={{ y: -7, borderColor: "#a9d0ed" }} transition={{ type: "spring", stiffness: 280, damping: 22 }} className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6 shadow-[0_16px_45px_-36px_rgba(37,85,125,.4)]"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></motion.article></Reveal>; })}</div></div></section>
   );
 }
 
@@ -437,9 +437,9 @@ function BuildProcess() {
     <section className="px-6 py-20 sm:px-10 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <Eyebrow>From question to working experience</Eyebrow>
+          <Eyebrow>A practical way to build</Eyebrow>
           <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">How I approach a build<span className="text-[#438fc9]">.</span></h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">Start with a real point of friction. Build one complete, understandable path. Then test the details, learn where it breaks and add complexity only when it makes the outcome meaningfully better.</p>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">I start by defining the problem and the outcome. Then I build the smallest complete version that can be tested, pay attention to where it confuses or slows someone down, and improve the experience before adding more complexity.</p>
         </Reveal>
         <div className="mt-9 grid gap-3 md:grid-cols-3">
           {steps.map((step, index) => (
@@ -471,8 +471,8 @@ function PrinciplesSection() {
         <Reveal>
           <Eyebrow>Principles, not shortcuts</Eyebrow>
           <div className="flex flex-wrap items-end justify-between gap-5">
-            <h2 className="max-w-xl font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">The standards behind the work<span className="text-[#438fc9]">.</span></h2>
-            <p className="max-w-sm text-sm leading-7 text-[#6b8499]">These principles are practical tests, not slogans. They help decide what to build, what to leave out and what needs more work before calling an experience finished.</p>
+            <h2 className="max-w-xl font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">What good work should stand up to<span className="text-[#438fc9]">.</span></h2>
+            <p className="max-w-sm text-sm leading-7 text-[#6b8499]">These are working standards rather than slogans. They help me question unnecessary features, make trade-offs visible and judge a product by the experience it creates—not by how much it tries to do.</p>
           </div>
         </Reveal>
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -503,8 +503,8 @@ function Contact() {
           <div className="flex flex-col justify-between gap-9 md:flex-row md:items-end">
             <div>
               <Eyebrow light>Contact</Eyebrow>
-              <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-white sm:text-5xl">Let’s build<br />something meaningful<span className="text-[#b9e1ff]">.</span></h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">Have an interesting problem to solve, feedback on something here or an idea worth exploring? Send a note. A clear starting point is more than enough.</p>
+              <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-white sm:text-5xl">Have a good problem<br />worth solving?<span className="text-[#b9e1ff]">.</span></h2>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">If you have a thoughtful question, useful feedback or an idea you want to explore, send me a note. A short message with a little context is a great place to start.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={'mailto:' + EMAIL} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[#244d70] transition hover:-translate-y-0.5 hover:bg-[#eaf5fd]"><Mail size={15} /> Email me</a>
@@ -538,7 +538,7 @@ function AboutPage() {
         <Reveal>
           <Eyebrow>Profile</Eyebrow>
           <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">I’m Samarth.<br /><span className="text-[#438fc9]">I make ideas useful through software.</span></h1>
-          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari. I’m interested in the practical side of new technology: not just what a model or tool can do, but where it fits into a real workflow. My projects explore assistants, research, planning and creative tools, with attention to the interface and decisions around each capability.</p>
+          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari. I’m drawn to the practical side of technology: what problem it solves, where it belongs in a workflow and what it feels like to use. My work explores software, applied AI and automation through ideas for assistants, research tools and more considered digital experiences. I care about the reasoning behind a feature as much as the feature itself.</p>
         </Reveal>
         <div className="mt-16 grid gap-10 border-t border-[#cfe2f1] pt-10 md:grid-cols-[.8fr_1.2fr]">
           <Reveal>
@@ -547,9 +547,9 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={0.07}>
             <div className="space-y-5 text-sm leading-7 text-[#607a91]">
-              <p>I like taking an idea apart before building it: What problem is actually happening? Which part can software improve? What should stay in a person’s hands? Those questions help keep a project focused and stop the technology from becoming the point of the experience.</p>
-              <p>My current interests sit across applied AI, interface design and automation. I’m particularly curious about assistants that can move between understanding a request and helping complete a task, while making their sources, actions and limits visible.</p>
-              <p>This site brings those explorations together. Some entries are concepts rather than finished products, and I want that distinction to stay explicit. The aim is to show the thinking behind each direction as well as the interface.</p>
+              <p>Before building, I want to understand the friction clearly. What is taking too much effort? What can software genuinely improve? What should remain a human decision? Answering those questions gives a project a useful direction and keeps technology in its proper place: as a means to a better experience.</p>
+              <p>I’m especially interested in assistants that can understand a goal, work with the right context and help move a task forward without hiding what they are doing. That requires more than a capable model: it needs thoughtful interaction design, dependable software and clear boundaries.</p>
+              <p>This site is a record of those explorations. Some are early concepts; others are more developed experiments. I keep that distinction visible because the thinking, the prototype and a dependable finished product are different stages—and each deserves to be represented honestly.</p>
             </div>
           </Reveal>
         </div>
@@ -612,7 +612,7 @@ function ThoughtsPage() {
         <Reveal>
           <Eyebrow>Notes from the process</Eyebrow>
           <h1 className="font-display text-5xl font-semibold tracking-[-.075em] text-[#173b5b] sm:text-7xl">Thoughts &amp; <span className="text-[#438fc9]">notes.</span></h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">Short essays on the choices behind digital products: where AI adds value, where automation needs boundaries and why clarity often beats another feature. Each note is a point of view to test and refine, not a rule that fits every situation.</p>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">A collection of working notes on product decisions: when AI is useful, how automation should behave and why clarity is often more valuable than another feature. These are ideas to question and improve through building, not universal rules.</p>
         </Reveal>
         <div className="mt-14 space-y-4">
           {NOTES.map((note, index) => (
