@@ -666,7 +666,7 @@ export default function App() {
         ? { title: 'Thoughts & Notes — Samarth Tiwari', description: 'Notes on applied AI, software, automation, interface design and building useful technology.' }
         : isStaticApexPage
           ? { title: 'Static Apex — A Concept in Progress', description: 'An early independent concept exploring intuitive intelligent technology.' }
-          : { title: 'Samarth Tiwari — AI Builder & Developer', description: 'Samarth Tiwari explores applied AI, software and automation through focused concepts and thoughtful interfaces.' };
+          : { title: 'Samarth Tiwari — Applied AI & Software', description: 'Explore Samarth Tiwari’s experiments in applied AI, software, intelligent assistants and thoughtful digital experiences.' };
     document.title = page.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://samarthtiwari.com' + (currentPath === '/' ? '' : currentPath));
