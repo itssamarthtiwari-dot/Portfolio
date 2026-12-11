@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { MotionConfig, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
@@ -75,6 +75,26 @@ function ScrollProgress() {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const currentPath = window.location.pathname.replace(/\\/+$/, '') || '/';
+
+  const handleNavigation = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMenuOpen(false);
+    if (!href.startsWith('/#') || currentPath !== '/') return;
+    const target = document.getElementById(href.slice(2));
+    if (!target) return;
+    event.preventDefault();
+    window.history.pushState(null, '', href);
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-7">
@@ -97,6 +117,8 @@ function Header() {
             <a
               key={item.label}
               href={item.href}
+              onClick={(event) => handleNavigation(event, item.href)}
+              aria-current={item.href === '/' + currentPath ? 'page' : undefined}
               className={item.label === 'Contact'
                 ? 'rounded-lg bg-[#244d70] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#286b9f]'
                 : 'rounded-lg px-4 py-2.5 text-xs font-semibold text-[#617b91] transition hover:bg-white hover:text-[#286b9f]'}
@@ -124,7 +146,7 @@ function Header() {
             <a
               key={item.label}
               href={item.href}
-              onClick={() => setMenuOpen(false)}
+              onClick={(event) => handleNavigation(event, item.href)}
               className="block border-b border-[#e8f0f7] px-2 py-3.5 text-sm font-medium text-[#355873] last:border-0"
             >
               {item.label}
