@@ -274,6 +274,7 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
 function SelectedWork() {
   const [filter, setFilter] = useState('All');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [rotation, setRotation] = useState(0);
   const filters = ['All', 'Concept', 'Planned'];
   const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
   const count = visibleAgents.length;
@@ -281,15 +282,27 @@ function SelectedWork() {
 
   useEffect(() => {
     setActiveIndex(0);
+    setRotation(0);
   }, [filter]);
 
   const move = (direction: number) => {
+    if (count < 2) return;
     setActiveIndex((current) => (current + direction + count) % count);
+    setRotation((current) => current + direction * angle);
+  };
+
+  const selectAgent = (index: number) => {
+    if (index === activeIndex || count < 2) return;
+    const forward = (index - activeIndex + count) % count;
+    const shortest = forward > count / 2 ? forward - count : forward;
+    setActiveIndex(index);
+    setRotation((current) => current + shortest * angle);
   };
 
   return (
     <section id="work" className="relative isolate overflow-hidden bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
       <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
+      <div aria-hidden className="pointer-events-none absolute -left-40 bottom-16 h-96 w-96 rounded-full bg-[#c9e8fb]/20 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
         <Reveal>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
@@ -312,40 +325,39 @@ function SelectedWork() {
         </div>
       </div>
 
-      <div className="relative mx-auto flex h-[620px] w-full max-w-[1200px] items-center justify-center overflow-hidden sm:h-[700px]">
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9cc9e8]/35 sm:h-[430px] sm:w-[430px]" />
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[390px] w-[390px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#9cc9e8]/30 sm:h-[570px] sm:w-[570px]" />
-        <div className="relative h-full w-full" style={{ perspective: '1500px', perspectiveOrigin: '50% 48%' }}>
+      <div className="relative mx-auto flex h-[590px] w-full max-w-[1240px] items-center justify-center overflow-hidden sm:h-[700px]">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[270px] w-[270px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9cc9e8]/40 shadow-[0_0_90px_-55px_rgba(67,143,201,.6)] sm:h-[430px] sm:w-[430px]" />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#9cc9e8]/35 sm:h-[570px] sm:w-[570px]" />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#79b9e4] shadow-[0_0_28px_10px_rgba(121,185,228,.18)]" />
+        <div className="relative h-full w-full" style={{ perspective: '1550px', perspectiveOrigin: '50% 46%' }}>
           <motion.div
-            className="absolute left-1/2 top-1/2 h-[430px] w-[min(78vw,390px)]"
-            style={{ transformStyle: 'preserve-3d', transformOrigin: '50% 50%' }}
-            animate={{ rotateY: -activeIndex * angle }}
-            transition={{ type: 'spring', stiffness: 48, damping: 18, mass: 0.9 }}
+            className="absolute left-1/2 top-1/2 h-[420px] w-[min(74vw,370px)] sm:h-[450px] sm:w-[min(72vw,390px)]"
+            style={{ transformStyle: 'preserve-3d', transformOrigin: '50% 50%', willChange: 'transform' }}
+            animate={{ rotateY: -rotation }}
+            transition={{ type: 'spring', stiffness: 34, damping: 22, mass: 1.25 }}
           >
-            {visibleAgents.map((agent, index) => {
-              const radius = typeof window !== 'undefined' && window.innerWidth < 640 ? 250 : 390;
-              return (
-                <motion.div
-                  key={agent.code}
-                  className="absolute inset-0 h-full w-full"
-                  style={{
-                    transform: 'translate(-50%, -50%) rotateY(' + (index * angle) + 'deg) translateZ(' + radius + 'px)',
-                    transformStyle: 'preserve-3d',
-                    backfaceVisibility: 'hidden',
-                  }}
-                  animate={{ opacity: index === activeIndex ? 1 : 0.76, scale: index === activeIndex ? 1 : 0.88 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <AgentCard agent={agent} />
-                </motion.div>
-              );
-            })}
+            {visibleAgents.map((agent, index) => (
+              <motion.div
+                key={agent.code}
+                className="absolute inset-0 h-full w-full"
+                style={{
+                  transform: 'translate(-50%, -50%) rotateY(' + (index * angle) + 'deg) translateZ(clamp(215px, 30vw, 390px))',
+                  transformStyle: 'preserve-3d',
+                  backfaceVisibility: 'hidden',
+                  willChange: 'transform, opacity',
+                }}
+                animate={{ opacity: index === activeIndex ? 1 : 0.72, scale: index === activeIndex ? 1 : 0.9 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <AgentCard agent={agent} />
+              </motion.div>
+            ))}
           </motion.div>
         </div>
-        <button type="button" aria-label="Previous agent" onClick={() => move(-1)} className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#cfe2f1] bg-white/90 text-[#315d7e] shadow-lg backdrop-blur transition hover:scale-105 hover:bg-white sm:left-8">
+        <button type="button" aria-label="Previous agent" onClick={() => move(-1)} disabled={count < 2} className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#cfe2f1] bg-white/90 text-[#315d7e] shadow-[0_12px_30px_-15px_rgba(37,85,125,.45)] backdrop-blur transition duration-300 hover:scale-105 hover:border-[#9cc9e8] hover:bg-white disabled:opacity-40 sm:left-8">
           <ArrowRight className="rotate-180" size={17} />
         </button>
-        <button type="button" aria-label="Next agent" onClick={() => move(1)} className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#cfe2f1] bg-white/90 text-[#315d7e] shadow-lg backdrop-blur transition hover:scale-105 hover:bg-white sm:right-8">
+        <button type="button" aria-label="Next agent" onClick={() => move(1)} disabled={count < 2} className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#cfe2f1] bg-white/90 text-[#315d7e] shadow-[0_12px_30px_-15px_rgba(37,85,125,.45)] backdrop-blur transition duration-300 hover:scale-105 hover:border-[#9cc9e8] hover:bg-white disabled:opacity-40 sm:right-8">
           <ArrowRight size={17} />
         </button>
       </div>
@@ -353,10 +365,12 @@ function SelectedWork() {
       <div className="mx-auto mt-2 flex max-w-6xl flex-col items-center gap-4 px-6 sm:px-10 lg:px-12">
         <div className="flex items-center justify-center gap-2">
           {visibleAgents.map((agent, index) => (
-            <button key={agent.code} type="button" aria-label={'Show ' + agent.name} aria-pressed={activeIndex === index} onClick={() => setActiveIndex(index)} className={'h-2 rounded-full transition-all duration-500 ' + (activeIndex === index ? 'w-8 bg-[#438fc9]' : 'w-2 bg-[#b9d5e9] hover:bg-[#78afd6]')} />
+            <button key={agent.code} type="button" aria-label={'Show ' + agent.name} aria-pressed={activeIndex === index} onClick={() => selectAgent(index)} className={'h-2 rounded-full transition-all duration-700 ' + (activeIndex === index ? 'w-8 bg-[#438fc9] shadow-[0_0_12px_rgba(67,143,201,.35)]' : 'w-2 bg-[#b9d5e9] hover:bg-[#78afd6]')} />
           ))}
         </div>
-        <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#7899b3]">{visibleAgents[activeIndex]?.name} · {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</p>
+        <motion.p key={visibleAgents[activeIndex]?.code} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="text-[10px] font-bold uppercase tracking-[.16em] text-[#7899b3]">
+          {visibleAgents[activeIndex]?.name} · {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+        </motion.p>
       </div>
 
       <div className="mx-auto mt-12 max-w-6xl px-6 sm:px-10 lg:px-12">
