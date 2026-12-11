@@ -9,6 +9,8 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Layers3,
   Mail,
   MessageCircle,
@@ -252,7 +254,7 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
   const [expanded, setExpanded] = useState(false);
   const Icon = agent.icon;
   return (
-    <article className="agent-card-shell group flex h-full flex-col overflow-y-auto rounded-[1.8rem] border border-white/90 bg-white/95 shadow-[0_32px_100px_-48px_rgba(37,85,125,.42)]">
+    <article className="agent-card-shell group flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-white/90 bg-white/95 shadow-[0_32px_100px_-48px_rgba(37,85,125,.42)]">
       <div className={'relative shrink-0 overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-8'}>
         <div aria-hidden className="absolute -right-10 -top-14 h-48 w-48 rounded-full border border-[#8bbce0]/35 transition-transform duration-700 group-hover:scale-110" />
         <div aria-hidden className="absolute right-7 top-7 h-24 w-24 rounded-full border border-dashed border-[#8bbce0]/45 agent-orbit" />
@@ -295,7 +297,7 @@ function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[
   const y = useTransform(distance, [0, 1.5], [0, 14]);
   return (
     <motion.div className="flex h-full w-[76vw] shrink-0 items-center justify-center px-3 pb-12 pt-16 sm:px-6" style={{ scale, opacity, y, transformOrigin: 'center center', willChange: 'transform, opacity' }}>
-      <div className="h-[min(690px,76svh)] w-full max-w-[780px]">
+      <div className="h-[min(760px,92svh)] w-full max-w-[780px]">
         <AgentCard agent={agent} />
       </div>
     </motion.div>
@@ -359,11 +361,13 @@ function SelectedWork() {
               <AgentSlide key={agent.code} agent={agent} index={index} count={visibleAgents.length} progress={scrollYProgress} />
             ))}
           </motion.div>
-          <div className="absolute inset-x-6 bottom-5 z-10 mx-auto flex max-w-6xl items-center gap-4 sm:inset-x-10">
-            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
+          <div className="absolute inset-x-4 bottom-4 z-10 mx-auto flex max-w-6xl items-center gap-3 rounded-2xl border border-white/70 bg-white/75 px-3 py-2.5 shadow-[0_10px_35px_-24px_rgba(28,73,111,.35)] backdrop-blur-xl sm:inset-x-10 sm:gap-4 sm:px-4">
+            <button type="button" aria-label="Previous project" disabled={activeIndex === 0} onClick={() => window.scrollBy({ top: -window.innerHeight * .92, behavior: 'smooth' })} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#d7e8f5] bg-white text-[#315d7e] transition hover:border-[#9bc8e8] hover:bg-[#f2f8fd] disabled:cursor-not-allowed disabled:opacity-35"><ChevronLeft size={16} /></button>
+            <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
               <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: scrollYProgress }} />
             </div>
-            <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[.16em] text-[#7899b3]">{String(Math.min(activeIndex + 1, visibleAgents.length)).padStart(2, '0')} / {String(visibleAgents.length).padStart(2, '0')} <span className="ml-2 hidden sm:inline">· Keep scrolling</span></span>
+            <span aria-live="polite" className="whitespace-nowrap text-[9px] font-bold tabular-nums tracking-[.12em] text-[#7899b3]">{String(Math.min(activeIndex + 1, visibleAgents.length)).padStart(2, '0')} <span className="text-[#b1c5d5]">/</span> {String(visibleAgents.length).padStart(2, '0')}</span>
+            <button type="button" aria-label="Next project" disabled={activeIndex >= visibleAgents.length - 1} onClick={() => window.scrollBy({ top: window.innerHeight * .92, behavior: 'smooth' })} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#244d70] text-white transition hover:bg-[#286b9f] disabled:cursor-not-allowed disabled:opacity-35"><ChevronRight size={16} /></button>
           </div>
         </div>
       </div>
