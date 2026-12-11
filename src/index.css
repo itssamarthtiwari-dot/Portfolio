@@ -17,9 +17,15 @@
 html {
   min-height: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 112px;
   background: #f8fbff;
   -webkit-text-size-adjust: 100%;
+}
+
+#work,
+#contact,
+#main-content {
+  scroll-margin-top: 112px;
 }
 
 body {
