@@ -248,3 +248,46 @@ button, a {
     transition-duration: .01ms !important;
   }
 }
+
+
+.agent-card-shell {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 650ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 650ms cubic-bezier(.22, 1, .36, 1),
+    border-color 450ms ease;
+}
+
+.agent-card-shell::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 25%, rgba(255,255,255,.42) 48%, transparent 68%);
+  transform: translateX(-110%);
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .agent-card-shell:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 38px 110px -48px rgba(37,85,125,.5);
+  }
+
+  .agent-card-shell:hover::after {
+    opacity: 1;
+    animation: soft-sheen 1.15s var(--motion-ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-card-shell,
+  .agent-card-shell::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
