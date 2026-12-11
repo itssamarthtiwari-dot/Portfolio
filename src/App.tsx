@@ -374,7 +374,7 @@ function SelectedWork() {
             <div className="flex items-start gap-4">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent concept · In progress</p>
                 <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
                 <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An independent experiment in visual identity and intelligent interaction. Its direction is intentionally kept under wraps.</p>
               </div>
@@ -410,8 +410,8 @@ function BuildProcess() {
     <section className="px-6 py-20 sm:px-10 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <Eyebrow>A deliberate build process</Eyebrow>
-          <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">How ideas become products<span className="text-[#438fc9]">.</span></h2>
+          <Eyebrow>From question to working experience</Eyebrow>
+          <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">How I approach a build<span className="text-[#438fc9]">.</span></h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b8499]">Start with a real point of friction. Build one complete, understandable path. Then test the details, learn where it breaks and add complexity only when it makes the outcome meaningfully better.</p>
         </Reveal>
         <div className="mt-9 grid gap-3 md:grid-cols-3">
@@ -444,7 +444,7 @@ function PrinciplesSection() {
         <Reveal>
           <Eyebrow>Principles, not shortcuts</Eyebrow>
           <div className="flex flex-wrap items-end justify-between gap-5">
-            <h2 className="max-w-xl font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">What makes a build worth using<span className="text-[#438fc9]">.</span></h2>
+            <h2 className="max-w-xl font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">The standards behind the work<span className="text-[#438fc9]">.</span></h2>
             <p className="max-w-sm text-sm leading-7 text-[#6b8499]">These principles are practical tests, not slogans. They help decide what to build, what to leave out and what needs more work before calling an experience finished.</p>
           </div>
         </Reveal>
@@ -510,19 +510,19 @@ function AboutPage() {
       <div className="mx-auto max-w-5xl">
         <Reveal>
           <Eyebrow>Profile</Eyebrow>
-          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">I’m Samarth.<br /><span className="text-[#438fc9]">I build at the edge of ideas and technology.</span></h1>
-          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari. I keep returning to one question: how can technology make a complicated task feel clear? I explore it through AI, software and automation—turning rough ideas into interfaces, workflows and systems with a practical purpose. I care about the full journey: what a person asks for, what the system does and how clearly the result is understood.</p>
+          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">I’m Samarth.<br /><span className="text-[#438fc9]">I make ideas useful through software.</span></h1>
+          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari. I’m interested in the practical side of new technology: not just what a model or tool can do, but where it fits into a real workflow. My projects explore assistants, research, planning and creative tools, with attention to the interface and decisions around each capability.</p>
         </Reveal>
         <div className="mt-16 grid gap-10 border-t border-[#cfe2f1] pt-10 md:grid-cols-[.8fr_1.2fr]">
           <Reveal>
             <Eyebrow>What matters to me</Eyebrow>
-            <h2 className="font-display text-3xl font-semibold tracking-[-.055em] text-[#214968]">Clarity first.<br />Build with intent.</h2>
+            <h2 className="font-display text-3xl font-semibold tracking-[-.055em] text-[#214968]">Make it useful.<br />Make it understandable.</h2>
           </Reveal>
           <Reveal delay={0.07}>
             <div className="space-y-5 text-sm leading-7 text-[#607a91]">
-              <p>I care about the distance between an idea and something people can genuinely use. That means questioning features that add noise, being precise about what a product can and cannot do, and treating every interaction as part of the product—not decoration around the technology.</p>
-              <p>I’m especially interested in where AI meets everyday workflows: assistants that keep the right context, tools that reduce repetitive work and interfaces that make each capability understandable. A clever model or a working feature is only one part of the job; the experience around it has to make sense too.</p>
-              <p>This portfolio is a working record of that process. I want it to distinguish clearly between what exists, what is being explored and what is still an idea. Honest progress is more useful than a polished claim.</p>
+              <p>I like taking an idea apart before building it: What problem is actually happening? Which part can software improve? What should stay in a person’s hands? Those questions help keep a project focused and stop the technology from becoming the point of the experience.</p>
+              <p>My current interests sit across applied AI, interface design and automation. I’m particularly curious about assistants that can move between understanding a request and helping complete a task, while making their sources, actions and limits visible.</p>
+              <p>This site brings those explorations together. Some entries are concepts rather than finished products, and I want that distinction to stay explicit. The aim is to show the thinking behind each direction as well as the interface.</p>
             </div>
           </Reveal>
         </div>
@@ -617,7 +617,7 @@ function StaticApexPage() {
         <Reveal>
           <Eyebrow>Independent experiment</Eyebrow>
           <h1 className="font-display text-5xl font-semibold leading-[.98] tracking-[-.075em] text-[#173b5b] sm:text-7xl">Static Apex<span className="text-[#438fc9]">.</span></h1>
-          <p className="mt-6 text-sm font-medium tracking-wide text-[#6b8ba5] sm:text-base">A quieter experiment. Details will follow when the direction is ready.</p>
+          <p className="mt-6 text-sm font-medium tracking-wide text-[#6b8ba5] sm:text-base">A visual and interaction experiment. More when the direction is ready.</p>
           <div className="mt-8 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-[#83a9c7]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#68b5e8] shadow-[0_0_12px_rgba(104,181,232,.8)]" />
             In progress
@@ -661,12 +661,12 @@ export default function App() {
 
   useEffect(() => {
     const page = isAboutPage
-      ? { title: 'About Samarth Tiwari', description: 'Samarth Tiwari — AI builder and developer working across intelligent systems, automation and digital products.' }
+      ? { title: 'About Samarth Tiwari', description: 'Samarth Tiwari explores applied AI, software, automation and thoughtful digital experiences.' }
       : isThoughtsPage
-        ? { title: 'Thoughts & Notes — Samarth Tiwari', description: 'Perspectives on applied AI, software, automation, product design and building useful technology.' }
+        ? { title: 'Thoughts & Notes — Samarth Tiwari', description: 'Notes on applied AI, software, automation, interface design and building useful technology.' }
         : isStaticApexPage
           ? { title: 'Static Apex — A Concept in Progress', description: 'An early independent concept exploring intuitive intelligent technology.' }
-          : { title: 'Samarth Tiwari — AI Builder & Developer', description: 'The portfolio of Samarth Tiwari: AI experiments, intelligent agents, software, automation and digital products.' };
+          : { title: 'Samarth Tiwari — AI Builder & Developer', description: 'Samarth Tiwari explores applied AI, software and automation through focused concepts and thoughtful interfaces.' };
     document.title = page.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://samarthtiwari.com' + (currentPath === '/' ? '' : currentPath));
