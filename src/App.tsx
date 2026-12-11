@@ -575,32 +575,32 @@ const NOTES = [
   {
     number: '01',
     title: 'Build for the moment that matters',
-    body: 'It is easy to mistake a longer feature list for a better product. Every new control asks for attention; every new capability adds states to design, test and maintain. Before adding one, I want to understand the exact moment it improves. If the benefit is difficult to explain, the feature probably needs a clearer purpose.',
-    takeaway: 'Start with the user’s friction, not the technology you want to show.',
+    body: 'A feature list can grow long while the actual experience stays exactly the same. Every addition brings another decision, another state and another thing to maintain. I would rather identify one specific moment of friction and improve it properly. If a feature cannot make that moment noticeably easier, it needs a stronger reason to exist.',
+    takeaway: 'Find the moment that needs to improve. Let that decide the feature—not the other way around.',
   },
   {
     number: '02',
     title: 'Trust is built in the details',
-    body: 'A system earns confidence through ordinary moments: a clear loading state, a useful error, a source attached to an answer, an action that can be reviewed. These details tell people whether the product is dependable. A polished success screen cannot compensate for an unclear process.',
-    takeaway: 'Show the state, explain the limit and make recovery understandable.',
+    body: 'Trust rarely comes from a bold promise. It comes from small, repeatable signals: a loading state that explains itself, an error that offers a way forward, an answer that shows its source and an action that can be checked. When something goes wrong, the product should help people understand what happened instead of leaving them to guess.',
+    takeaway: 'Make the system legible when everything works—and especially when it doesn’t.',
   },
   {
     number: '03',
     title: 'Automation should stay easy to direct',
-    body: 'Removing repetitive steps is useful, but removing visibility is not. People need to understand what an assistant intends to do, what it has already changed and where their judgement is needed. The best workflow is not the one with the fewest clicks at any cost; it is the one that makes progress easy to follow and correct.',
-    takeaway: 'Automate the repetition. Keep the important decisions visible.',
+    body: 'Automation can save time and still create more uncertainty if its work happens out of sight. A useful assistant should make its plan inspectable, distinguish a suggestion from a completed action and leave a clear route to pause or correct it. Fewer clicks are not a win if people lose track of what changed.',
+    takeaway: 'A good assistant makes progress easier to direct—not harder to understand.',
   },
   {
     number: '04',
     title: 'Prototype to learn, not to impress',
-    body: 'A prototype is most valuable when it tests an assumption: whether a workflow makes sense, whether an interaction is discoverable or whether a capability is useful at all. Adding polish too early can make a weak idea look more convincing than it is. Build just enough to learn something real.',
-    takeaway: 'Know what the prototype is meant to prove before polishing it.',
+    body: 'A prototype should have a question behind it. Maybe the workflow is unclear, the interaction is hard to discover or the proposed capability does not solve enough of a problem. A focused prototype lets you test that assumption before investing in polish. The result can be a better direction—or a clear reason to stop.',
+    takeaway: 'Build the smallest thing that can teach you something useful.',
   },
   {
     number: '05',
     title: 'Motion should make meaning clearer',
-    body: 'Animation can establish hierarchy, show continuity and explain a change of state. It can also slow a page down and compete with the content. I prefer motion that helps people understand where something came from, what is changing or where to look next. If removing it makes the experience clearer, it did not need to be there.',
-    takeaway: 'Use motion to communicate, not to fill empty space.',
+    body: 'Motion earns its place when it communicates. It can connect two states, guide attention or make a transition feel understandable. But movement also competes for attention and can make an interface feel slower. I want every animation to answer a question: what changed, where should someone look, or how are these moments connected?',
+    takeaway: 'If the motion adds no understanding, remove it.',
   },
 ];
 
