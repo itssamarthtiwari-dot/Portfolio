@@ -252,7 +252,7 @@ function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
   const [expanded, setExpanded] = useState(false);
   const Icon = agent.icon;
   return (
-    <article className="group flex h-full flex-col overflow-y-auto rounded-[1.8rem] border border-white/90 bg-white/95 shadow-[0_32px_100px_-48px_rgba(37,85,125,.42)]">
+    <article className="agent-card-shell group flex h-full flex-col overflow-y-auto rounded-[1.8rem] border border-white/90 bg-white/95 shadow-[0_32px_100px_-48px_rgba(37,85,125,.42)]">
       <div className={'relative shrink-0 overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-8'}>
         <div aria-hidden className="absolute -right-10 -top-14 h-48 w-48 rounded-full border border-[#8bbce0]/35 transition-transform duration-700 group-hover:scale-110" />
         <div aria-hidden className="absolute right-7 top-7 h-24 w-24 rounded-full border border-dashed border-[#8bbce0]/45 agent-orbit" />
@@ -477,7 +477,7 @@ function Contact() {
             <div>
               <Eyebrow light>Contact</Eyebrow>
               <h2 className="font-display text-4xl font-semibold tracking-[-.065em] text-white sm:text-5xl">Let’s build<br />something meaningful<span className="text-[#b9e1ff]">.</span></h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">Have a project in mind, an interesting problem or an idea worth exploring? Get in touch.</p>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-[#d0e2f0]">Have a thoughtful problem, a useful idea or a project that could benefit from a clearer digital experience? I’d be glad to hear about it.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={'mailto:' + EMAIL} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[#244d70] transition hover:-translate-y-0.5 hover:bg-[#eaf5fd]"><Mail size={15} /> Email me</a>
@@ -511,7 +511,7 @@ function AboutPage() {
         <Reveal>
           <Eyebrow>Profile</Eyebrow>
           <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">I’m Samarth.<br /><span className="text-[#438fc9]">I build at the edge of ideas and technology.</span></h1>
-          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari. My work is driven by a recurring question: how can technology take something complicated and make it feel clear? I explore that question through AI, software and automation—shaping ideas into interfaces, workflows and systems that have a practical purpose.</p>
+          <p className="mt-8 max-w-2xl text-base leading-8 text-[#587187]">I’m Samarth Tiwari. I keep returning to one question: how can technology make a complicated task feel clear? I explore it through AI, software and automation—turning rough ideas into interfaces, workflows and systems with a practical purpose. I care about the full journey: what a person asks for, what the system does and how clearly the result is understood.</p>
         </Reveal>
         <div className="mt-16 grid gap-10 border-t border-[#cfe2f1] pt-10 md:grid-cols-[.8fr_1.2fr]">
           <Reveal>
@@ -520,9 +520,9 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={0.07}>
             <div className="space-y-5 text-sm leading-7 text-[#607a91]">
-              <p>I care about the distance between an idea and something people can actually use. That means questioning unnecessary features, being precise about what a product does and treating the experience around the technology as part of the product itself.</p>
-              <p>I’m especially interested in the space where AI meets everyday workflows: assistants that understand context, tools that take useful action and interfaces that make those capabilities understandable. I approach each project as a complete experience, not just a technical feature.</p>
-              <p>I want this portfolio to show the work honestly as it develops: what is built, what is being tested and what is still an idea. Clear thinking matters as much as a finished interface.</p>
+              <p>I care about the distance between an idea and something people can genuinely use. That means questioning features that add noise, being precise about what a product can and cannot do, and treating every interaction as part of the product—not decoration around the technology.</p>
+              <p>I’m especially interested in where AI meets everyday workflows: assistants that keep the right context, tools that reduce repetitive work and interfaces that make each capability understandable. A clever model or a working feature is only one part of the job; the experience around it has to make sense too.</p>
+              <p>This portfolio is a working record of that process. I want it to distinguish clearly between what exists, what is being explored and what is still an idea. Honest progress is more useful than a polished claim.</p>
             </div>
           </Reveal>
         </div>
@@ -573,23 +573,23 @@ function ThoughtsPage() {
         <Reveal>
           <Eyebrow>Notes from the process</Eyebrow>
           <h1 className="font-display text-5xl font-semibold tracking-[-.075em] text-[#173b5b] sm:text-7xl">Thoughts &amp; <span className="text-[#438fc9]">notes.</span></h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">Notes on the decisions behind digital products: where AI helps, where automation needs boundaries and why clarity is often more valuable than another feature. These are considered viewpoints, not universal rules.</p>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">Short essays on the choices behind digital products: where AI adds value, where automation needs boundaries and why clarity often beats another feature. Each note is a point of view to test and refine, not a rule that fits every situation.</p>
         </Reveal>
         <div className="mt-14 space-y-4">
           {NOTES.map((note, index) => (
             <Reveal key={note.number} delay={index * 0.05}>
-              <article className="grid gap-5 rounded-2xl border border-[#d9eaf6] bg-white/85 p-6 sm:grid-cols-[70px_1fr] sm:p-8">
+              <motion.article whileHover={{ y: -5, borderColor: "#a9d0ed" }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className="grid gap-5 rounded-2xl border border-[#d9eaf6] bg-white/85 p-6 shadow-[0_18px_48px_-40px_rgba(37,85,125,.4)] sm:grid-cols-[70px_1fr] sm:p-8">
                 <span className="font-display text-2xl font-semibold tracking-[-.05em] text-[#8bb8d8]">{note.number}</span>
                 <div>
                   <h2 className="font-display text-xl font-semibold tracking-[-.035em] text-[#214968] sm:text-2xl">{note.title}</h2>
                   <p className="mt-3 max-w-3xl text-sm leading-7 text-[#6a8195]">{note.body}</p>
                   <p className="mt-5 border-l-2 border-[#78b4df] pl-4 text-xs font-semibold leading-6 text-[#426f91]">{note.takeaway}</p>
                 </div>
-              </article>
+              </motion.article>
             </Reveal>
           ))}
         </div>
-        <p className="mt-7 text-xs text-[#7890a5]">I’ll add more as projects create better questions—and as experience changes my answers.</p>
+        <p className="mt-7 text-xs text-[#7890a5]">More notes will follow as the work raises better questions and new experience changes the answers.</p>
       </div>
     </main>
   );
