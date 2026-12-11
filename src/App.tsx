@@ -687,6 +687,21 @@ export default function App() {
   const isStaticApexPage = currentPath === '/static-apex';
 
   useEffect(() => {
+    if (currentPath !== '/' || !window.location.hash) return;
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [currentPath]);
+
+  useEffect(() => {
     const page = isAboutPage
       ? { title: 'About Samarth Tiwari', description: 'Samarth Tiwari explores applied AI, software, automation and thoughtful digital experiences.' }
       : isThoughtsPage
