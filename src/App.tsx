@@ -75,7 +75,7 @@ function ScrollProgress() {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const currentPath = window.location.pathname.replace(/\\/+$/, '') || '/';
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/' ;
 
   const handleNavigation = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     setMenuOpen(false);
@@ -84,7 +84,8 @@ function Header() {
     if (!target) return;
     event.preventDefault();
     window.history.pushState(null, '', href);
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   useEffect(() => {
@@ -118,7 +119,7 @@ function Header() {
               key={item.label}
               href={item.href}
               onClick={(event) => handleNavigation(event, item.href)}
-              aria-current={item.href === '/' + currentPath ? 'page' : undefined}
+              aria-current={item.href.startsWith('/#') ? (currentPath === '/' && window.location.hash === item.href.slice(1) ? 'location' : undefined) : item.href === currentPath ? 'page' : undefined}
               className={item.label === 'Contact'
                 ? 'rounded-lg bg-[#244d70] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#286b9f]'
                 : 'rounded-lg px-4 py-2.5 text-xs font-semibold text-[#617b91] transition hover:bg-white hover:text-[#286b9f]'}
