@@ -127,7 +127,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="home" className="relative isolate flex min-h-[min(760px,100svh)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
+    <section id="home" className="scroll-mt-28 relative isolate flex min-h-[min(760px,100svh)] items-center overflow-hidden px-6 pb-20 pt-32 sm:px-10 lg:px-12">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_38%,rgba(173,218,248,.48),transparent_38%),linear-gradient(125deg,#fff_0%,#f5faff_48%,#e8f5ff_100%)]" />
       <div aria-hidden className="absolute -right-28 top-28 -z-10 h-80 w-80 rounded-full border border-[#9cc9e8]/25 hero-orbit" />
       <div aria-hidden className="pointer-events-none absolute left-[42%] top-[18%] -z-10 h-2 w-2 rounded-full bg-[#78bce8] shadow-[0_0_24px_8px_rgba(120,188,232,.28)] hero-spark" />
@@ -234,7 +234,7 @@ function SelectedWork() {
   const projectRequest = `mailto:${EMAIL}?subject=Project%20access%20request`;
 
   return (
-    <section id="work" className="relative overflow-hidden bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
+    <section id="work" className="scroll-mt-28 relative overflow-hidden bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
       <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
       <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
         <Reveal>
@@ -368,7 +368,7 @@ function PrinciplesSection() {
 
 function Contact() {
   return (
-    <section id="contact" className="px-6 pb-8 pt-20 sm:px-10 lg:px-12">
+    <section id="contact" className="scroll-mt-28 px-6 pb-8 pt-20 sm:px-10 lg:px-12">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/90 bg-[linear-gradient(120deg,#1c3852,#294e70_68%,#386b91)] p-8 shadow-[0_25px_75px_-45px_rgba(25,65,99,.3)] sm:p-12 lg:p-14">
         <Reveal>
           <div className="flex flex-col justify-between gap-9 md:flex-row md:items-end">
@@ -601,18 +601,28 @@ function StaticApexPage() {
 
 export default function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
-  const isProjectsPage = currentPath === '/projects';\n  const isAboutPage = currentPath === '/about';
+  const isProjectsPage = currentPath === '/projects';
+  const isAboutPage = currentPath === '/about';
   const isThoughtsPage = currentPath === '/thoughts';
   const isStaticApexPage = currentPath === '/static-apex';
 
   useEffect(() => {
-    const page = isAboutPage
-      ? { title: 'About Samarth Tiwari', description: 'Samarth Tiwari — AI builder and developer working across intelligent systems, automation and digital products.' }
-      : isThoughtsPage
-        ? { title: 'Thoughts & Notes — Samarth Tiwari', description: 'Perspectives on applied AI, software, automation, product design and building useful technology.' }
-        : isStaticApexPage
-          ? { title: 'Static Apex — A Concept in Progress', description: 'An early independent concept exploring intuitive intelligent technology.' }
-          : { title: 'Samarth Tiwari — AI Builder & Developer', description: 'The portfolio of Samarth Tiwari: AI experiments, intelligent agents, software, automation and digital products.' };
+    if (currentPath === '/' && window.location.hash) {
+      const targetId = decodeURIComponent(window.location.hash.slice(1));
+      requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }, [currentPath]);
+
+  useEffect(() => {
+    const page = isProjectsPage
+      ? { title: 'Projects — Samarth Tiwari', description: 'A library of projects, tools and products by Samarth Tiwari. New releases are in preparation.' }
+      : isAboutPage
+        ? { title: 'About Samarth Tiwari', description: 'Samarth Tiwari — AI builder and developer working across intelligent systems, automation and digital products.' }
+        : isThoughtsPage
+          ? { title: 'Thoughts & Notes — Samarth Tiwari', description: 'Perspectives on applied AI, software, automation, product design and building useful technology.' }
+          : isStaticApexPage
+            ? { title: 'Static Apex — A Concept in Progress', description: 'An early independent concept exploring intuitive intelligent technology.' }
+            : { title: 'Samarth Tiwari — AI Builder & Developer', description: 'The portfolio of Samarth Tiwari: AI experiments, intelligent agents, software, automation and digital products.' };
     document.title = page.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://samarthtiwari.com' + (currentPath === '/' ? '' : currentPath));
