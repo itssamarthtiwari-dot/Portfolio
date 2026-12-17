@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
+import { MotionConfig, motion, useScroll } from 'framer-motion';
 import {
   ArrowUpRight,
+  BrainCircuit,
   Code2,
   Compass,
   Mail,
