@@ -408,49 +408,92 @@ function ProjectsPage() {
         <Reveal>
           <Eyebrow>Project library</Eyebrow>
           <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">
-            Built with intent.<br /><span className="text-[#438fc9]">Shared when ready.</span>
+            Built with intent.<br /><span className="text-[#438fc9]">Shared as it grows.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">
-            This is where finished tools, experiments and products will live. I’m preparing the first releases, so the library is intentionally empty for now.
+            A closer look at the products and experiments taking shape. Each project has its own purpose, progress and place to explore.
           </p>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-14 rounded-[2rem] border border-[#d6e8f5] bg-white/75 p-8 shadow-[0_24px_70px_-48px_rgba(35,83,123,.32)] backdrop-blur-sm sm:p-12">
-            <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-              <div className="max-w-xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#c9e1f2] bg-[#f1f8fe] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#438fc9]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#69b4e7]" /> First releases in preparation
-                </span>
-                <h2 className="mt-6 font-display text-3xl font-semibold tracking-[-.055em] text-[#214968] sm:text-4xl">Nothing published just yet.</h2>
-                <p className="mt-4 text-sm leading-7 text-[#6a8195]">
-                  I’d rather publish useful, finished work than fill this page with placeholders. When a project is ready, its page will explain what it does, who it helps and how to access it.
+          <article className="group relative mt-14 overflow-hidden rounded-[2rem] border border-[#cfe2f1] bg-white/85 shadow-[0_28px_85px_-52px_rgba(35,83,123,.4)] backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:border-[#a9cfe9] hover:shadow-[0_34px_95px_-48px_rgba(35,83,123,.42)]">
+            <div aria-hidden className="absolute -right-24 -top-28 h-80 w-80 rounded-full border border-[#9cc9e8]/35 transition-transform duration-700 group-hover:scale-110" />
+            <div aria-hidden className="absolute -right-8 -top-12 h-64 w-64 rounded-full bg-[#dceffc]/55 blur-3xl" />
+            <div className="relative grid lg:grid-cols-[1.05fr_.95fr]">
+              <div className="flex flex-col items-start p-8 sm:p-11 lg:p-14">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#c9e1f2] bg-[#f1f8fe] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#438fc9]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#69b4e7]" />
+                  Featured project · In development
+                </div>
+                <div className="mt-8 flex items-center gap-3">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#c9e1f2] bg-[linear-gradient(145deg,#f7fbff,#e4f2fc)] text-[#347fb7] shadow-sm">
+                    <BrainCircuit size={24} strokeWidth={1.6} />
+                  </span>
+                  <span className="font-display text-sm font-semibold tracking-[.22em] text-[#6b8ba5]">CORTEX</span>
+                </div>
+                <h2 className="mt-6 font-display text-4xl font-semibold tracking-[-.07em] text-[#173b5b] sm:text-5xl">
+                  Conversations,<br /><span className="text-[#438fc9]">with intelligence.</span>
+                </h2>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-[#607a91] sm:text-base">
+                  Cortex is an AI-powered workspace for WhatsApp Business. Shape an assistant around your business knowledge, manage customer conversations in one inbox and step in whenever a human response matters.
                 </p>
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {['AI assistant', 'WhatsApp Business', 'Knowledge base', 'Human handoff'].map((tag) => (
+                    <span key={tag} className="rounded-full border border-[#d9eaf6] bg-[#f5faff] px-3 py-1.5 text-[10px] font-semibold text-[#54758f]">{tag}</span>
+                  ))}
+                </div>
+                <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://cortex.samarthtiwari.com"
+                    aria-label="Visit Cortex"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-16px_rgba(36,77,112,.6)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#286b9f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#438fc9]"
+                  >
+                    Visit Cortex <ArrowUpRight size={16} aria-hidden />
+                  </a>
+                  <span className="text-[11px] text-[#7890a5]">A product in active development</span>
+                </div>
               </div>
-              <div className="grid h-28 w-28 shrink-0 place-items-center self-start rounded-[1.75rem] border border-[#d6e8f5] bg-[linear-gradient(145deg,#f7fbff,#e6f3fc)] text-[#438fc9] sm:self-center">
-                <Code2 size={38} strokeWidth={1.35} />
+
+              <div className="relative flex min-h-[330px] items-center justify-center overflow-hidden border-t border-[#d9eaf6] bg-[radial-gradient(ellipse_at_50%_42%,rgba(164,211,243,.42),transparent_66%),linear-gradient(145deg,#f3f9fe,#e8f4fc)] p-7 sm:min-h-[390px] lg:border-l lg:border-t-0">
+                <div aria-hidden className="absolute h-[310px] w-[310px] rounded-full border border-[#a8cde8]/45 sm:h-[390px] sm:w-[390px]" />
+                <div aria-hidden className="absolute h-[250px] w-[250px] rounded-full border border-dashed border-[#9bc4e3]/55 sm:h-[320px] sm:w-[320px]" />
+                <div className="relative w-full max-w-[340px] rotate-[-2deg] rounded-[1.5rem] border border-white bg-white/95 p-5 shadow-[0_28px_70px_-35px_rgba(36,77,112,.38)] transition-transform duration-500 group-hover:rotate-0">
+                  <div className="flex items-center gap-3 border-b border-[#e3eef6] pb-4">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#eaf5fd] text-[#347fb7]"><BrainCircuit size={18} /></span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold text-[#214968]">Cortex assistant</p>
+                      <p className="mt-1 flex items-center gap-1.5 text-[9px] text-[#7c94a7]"><span className="h-1.5 w-1.5 rounded-full bg-[#69b88a]" /> Conversation preview</p>
+                    </div>
+                    <Sparkles size={15} className="text-[#438fc9]" />
+                  </div>
+                  <div className="py-5">
+                    <p className="mb-3 text-center text-[8px] font-bold uppercase tracking-[.16em] text-[#9ab0c1]">A more helpful first response</p>
+                    <div className="ml-auto max-w-[86%] rounded-2xl rounded-br-sm bg-[#f0f5f8] px-3.5 py-3 text-[10px] leading-5 text-[#45647d]">
+                      Can you tell me about your services?
+                    </div>
+                    <div className="mt-3 max-w-[90%] rounded-2xl rounded-bl-sm bg-[#e6f3fc] px-3.5 py-3 text-[10px] leading-5 text-[#244d70]">
+                      Absolutely. I can explain the services using the information this business has added to its knowledge base.
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 border-t border-[#e3eef6] pt-3 text-[9px] text-[#8198aa]">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-[#e5f6ec] text-[#26945c]"><Code2 size={11} /></span>
+                    Grounded in business knowledge · Human takeover available
+                  </div>
+                </div>
+                <div className="absolute bottom-7 right-5 rounded-xl border border-[#d5e8f5] bg-white/95 px-3.5 py-2.5 shadow-lg sm:bottom-10 sm:right-8">
+                  <p className="text-[9px] font-semibold text-[#214968]">People stay in control</p>
+                  <p className="mt-1 text-[8px] text-[#7891a5]">Take over at any time</p>
+                </div>
               </div>
             </div>
-            <div className="mt-10 grid gap-4 border-t border-[#e0edf6] pt-7 sm:grid-cols-2">
-              <div className="rounded-2xl bg-[#f4f9fd] p-5">
-                <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#438fc9]">Free releases</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-[#214968]">Open access</h3>
-                <p className="mt-2 text-xs leading-6 text-[#71889b]">Free tools and resources will be labelled clearly when they are available.</p>
-              </div>
-              <div className="rounded-2xl bg-[#f4f9fd] p-5">
-                <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#438fc9]">Paid releases</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-[#214968]">Clear pricing</h3>
-                <p className="mt-2 text-xs leading-6 text-[#71889b]">Any paid product will show its price and what is included before purchase.</p>
-              </div>
-            </div>
-          </div>
+          </article>
         </Reveal>
 
         <Reveal delay={0.13}>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#d5e6f2] pt-7">
-            <p className="text-sm text-[#6a8195]">Have a question about something in development?</p>
-            <a href={'mailto:' + EMAIL + '?subject=Project%20enquiry'} className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]">
-              <Mail size={15} /> Get in touch <ArrowUpRight size={14} />
+            <p className="text-sm text-[#6a8195]">More projects will appear here as they are ready to share.</p>
+            <a href={'mailto:' + EMAIL + '?subject=Project%20enquiry'} className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e] transition hover:-translate-y-0.5 hover:bg-white">
+              <Mail size={15} /> Discuss a project <ArrowUpRight size={14} />
             </a>
           </div>
         </Reveal>
