@@ -231,8 +231,6 @@ function FocusSection() {
 }
 
 function SelectedWork() {
-  const projectRequest = `mailto:${EMAIL}?subject=Project%20access%20request`;
-
   return (
     <section id="work" className="scroll-mt-28 relative overflow-hidden bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
       <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
@@ -281,11 +279,11 @@ function SelectedWork() {
               </p>
             </div>
             <a
-              href={projectRequest}
+              href="/projects"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#244d70] px-6 py-4 text-sm font-semibold text-white shadow-[0_12px_28px_-16px_rgba(36,77,112,.6)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#286b9f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#438fc9]"
             >
-              <Mail size={16} aria-hidden />
-              Get my projects
+              <ArrowUpRight size={16} aria-hidden />
+              Explore projects
               <ArrowUpRight size={15} aria-hidden />
             </a>
           </div>
