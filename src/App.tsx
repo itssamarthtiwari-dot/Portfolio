@@ -19,7 +19,7 @@ const EMAIL = 'getsamarthtiwari@gmail.com';
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
-  { label: 'Projects', href: '/#work' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Static Apex', href: '/static-apex' },
   { label: 'About', href: '/about' },
   { label: 'Thoughts', href: '/thoughts' },
@@ -401,6 +401,66 @@ function Footer() {
   );
 }
 
+function ProjectsPage() {
+  return (
+    <main id="main-content" className="relative min-h-screen overflow-hidden px-6 pb-20 pt-36 sm:px-10 lg:px-12">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_82%_18%,rgba(173,218,248,.42),transparent_34%),linear-gradient(125deg,#fff_0%,#f3f9ff_55%,#e8f5ff_100%)]" />
+      <div aria-hidden className="pointer-events-none absolute -right-32 top-44 h-96 w-96 rounded-full border border-[#9cc9e8]/25" />
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <Eyebrow>Project library</Eyebrow>
+          <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-[-.075em] text-[#173b5b] sm:text-7xl">
+            Built with intent.<br /><span className="text-[#438fc9]">Shared when ready.</span>
+          </h1>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587187]">
+            This is where finished tools, experiments and products will live. I’m preparing the first releases, so the library is intentionally empty for now.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <div className="mt-14 rounded-[2rem] border border-[#d6e8f5] bg-white/75 p-8 shadow-[0_24px_70px_-48px_rgba(35,83,123,.32)] backdrop-blur-sm sm:p-12">
+            <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-xl">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#c9e1f2] bg-[#f1f8fe] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#438fc9]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#69b4e7]" /> First releases in preparation
+                </span>
+                <h2 className="mt-6 font-display text-3xl font-semibold tracking-[-.055em] text-[#214968] sm:text-4xl">Nothing published just yet.</h2>
+                <p className="mt-4 text-sm leading-7 text-[#6a8195]">
+                  I’d rather publish useful, finished work than fill this page with placeholders. When a project is ready, its page will explain what it does, who it helps and how to access it.
+                </p>
+              </div>
+              <div className="grid h-28 w-28 shrink-0 place-items-center self-start rounded-[1.75rem] border border-[#d6e8f5] bg-[linear-gradient(145deg,#f7fbff,#e6f3fc)] text-[#438fc9] sm:self-center">
+                <Code2 size={38} strokeWidth={1.35} />
+              </div>
+            </div>
+            <div className="mt-10 grid gap-4 border-t border-[#e0edf6] pt-7 sm:grid-cols-2">
+              <div className="rounded-2xl bg-[#f4f9fd] p-5">
+                <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#438fc9]">Free releases</p>
+                <h3 className="mt-3 font-display text-lg font-semibold text-[#214968]">Open access</h3>
+                <p className="mt-2 text-xs leading-6 text-[#71889b]">Free tools and resources will be labelled clearly when they are available.</p>
+              </div>
+              <div className="rounded-2xl bg-[#f4f9fd] p-5">
+                <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#438fc9]">Paid releases</p>
+                <h3 className="mt-3 font-display text-lg font-semibold text-[#214968]">Clear pricing</h3>
+                <p className="mt-2 text-xs leading-6 text-[#71889b]">Any paid product will show its price and what is included before purchase.</p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.13}>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#d5e6f2] pt-7">
+            <p className="text-sm text-[#6a8195]">Have a question about something in development?</p>
+            <a href={'mailto:' + EMAIL + '?subject=Project%20enquiry'} className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#286b9f]">
+              <Mail size={15} /> Get in touch <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </main>
+  );
+}
+
 function AboutPage() {
   return (
     <main id="main-content" className="relative min-h-screen px-6 pb-16 pt-36 sm:px-10 lg:px-12">
@@ -434,7 +494,7 @@ function AboutPage() {
           </div>
         </div>
         <div className="mt-14 flex flex-wrap gap-3">
-          <a href="/#work" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#286b9f]">Explore the agents <ArrowRight size={15} /></a>
+          <a href="/projects" className="inline-flex items-center gap-2 rounded-xl bg-[#244d70] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#286b9f]">Explore projects <ArrowRight size={15} /></a>
           <a href={'mailto:' + EMAIL} className="inline-flex items-center gap-2 rounded-xl border border-[#bfd8eb] bg-white/75 px-5 py-3.5 text-sm font-semibold text-[#315d7e]">Get in touch <Mail size={14} /></a>
         </div>
       </div>
@@ -541,7 +601,7 @@ function StaticApexPage() {
 
 export default function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
-  const isAboutPage = currentPath === '/about';
+  const isProjectsPage = currentPath === '/projects';\n  const isAboutPage = currentPath === '/about';
   const isThoughtsPage = currentPath === '/thoughts';
   const isStaticApexPage = currentPath === '/static-apex';
 
@@ -556,7 +616,7 @@ export default function App() {
     document.title = page.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://samarthtiwari.com' + (currentPath === '/' ? '' : currentPath));
-  }, [currentPath, isAboutPage, isThoughtsPage, isStaticApexPage]);
+  }, [currentPath, isProjectsPage, isAboutPage, isThoughtsPage, isStaticApexPage]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -564,7 +624,7 @@ export default function App() {
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
         <ScrollProgress />
         <Header />
-        {isStaticApexPage ? <StaticApexPage /> : isAboutPage ? <AboutPage /> : isThoughtsPage ? <ThoughtsPage /> : (
+        {isProjectsPage ? <ProjectsPage /> : isStaticApexPage ? <StaticApexPage /> : isAboutPage ? <AboutPage /> : isThoughtsPage ? <ThoughtsPage /> : (
           <main id="main-content">
             <Hero />
             <FocusSection />
