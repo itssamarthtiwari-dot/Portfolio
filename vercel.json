@@ -6,6 +6,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/projects",
+      "destination": "/"
+    },
+    {
       "source": "/about",
       "destination": "/"
     },
