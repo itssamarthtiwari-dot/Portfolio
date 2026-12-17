@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { MotionConfig, motion, useScroll } from 'framer-motion';
 import {
   ArrowUpRight,
+  ArrowRight,
   BrainCircuit,
   Code2,
   Compass,
