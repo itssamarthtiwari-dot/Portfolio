@@ -1,25 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { MotionConfig, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useState, type ReactNode } from 'react';
+import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowRight,
   ArrowUpRight,
-  BrainCircuit,
   Code2,
   Compass,
-  CalendarDays,
-  CheckCircle2,
-  ChevronDown,
-  Layers3,
   Mail,
-  MessageCircle,
-  Monitor,
-  Search,
-  ShieldCheck,
-  WandSparkles,
-  Workflow,
   Menu,
   Sparkles,
   Youtube,
+  Download,
   X,
 } from 'lucide-react';
 import BrandMark from '@/components/ui/BrandMark';
@@ -28,7 +17,7 @@ const EMAIL = 'getsamarthtiwari@gmail.com';
 const YOUTUBE_URL = 'https://www.youtube.com/@itssamarthtiwari';
 
 const navigation = [
-  { label: 'Agents', href: '/#work' },
+  { label: 'Projects', href: '/#work' },
   { label: 'Static Apex', href: '/static-apex' },
   { label: 'About', href: '/about' },
   { label: 'Thoughts', href: '/thoughts' },
@@ -239,164 +228,71 @@ function FocusSection() {
   );
 }
 
-const AGENTS = [
-  { name: 'Cortex', code: 'CX-01', category: 'Messaging', status: 'Concept', description: 'A WhatsApp assistant concept for finding the signal in busy conversations: the decisions made, replies waiting and follow-ups that could otherwise disappear in the chat.', capabilities: ['Reply suggestions', 'Conversation summaries', 'Action extraction'], detail: 'Cortex is designed to reduce the mental overhead of staying on top of conversations. It would surface decisions and follow-ups, prepare context-aware reply drafts and make it easy to return to the original message before acting.', safety: 'No silent sending. Message access and sending would require explicit account permission and a final review.', icon: MessageCircle, accent: 'from-[#d9efff] to-[#f2f9ff]' },
-  { name: 'Nova', code: 'NV-02', category: 'Desktop control', status: 'Concept', description: 'A desktop assistant concept that translates a plain-language goal into a visible sequence of computer actions, with clear checkpoints instead of hidden automation.', capabilities: ['App navigation', 'File discovery', 'Workflow assistance'], detail: 'Nova explores a more direct relationship with a computer: describe the result, review the proposed steps and guide the workflow as it runs. The goal is capable assistance without mysterious background activity.', safety: 'Visible action history, permission boundaries and confirmation before important changes.', icon: Monitor, accent: 'from-[#dce9ff] to-[#f4f7ff]' },
-  { name: 'Atlas', code: 'AT-03', category: 'Research', status: 'Planned', description: 'A research workspace concept that turns a broad question into a concise, source-linked briefing—making it easier to compare claims and spot what still needs checking.', capabilities: ['Source discovery', 'Evidence comparison', 'Structured briefings'], detail: 'Atlas is imagined as a research workspace: collect relevant sources, compare what they say, separate evidence from interpretation and leave a trail back to the original material.', safety: 'Source-first answers with uncertainty clearly labelled; no pretending that an unverified claim is a fact.', icon: Search, accent: 'from-[#dff5f4] to-[#f4fbfb]' },
-  { name: 'Orbit', code: 'OR-04', category: 'Productivity', status: 'Planned', description: 'A planning assistant concept that connects scattered tasks, priorities and dependencies into a practical next step—without turning the plan into another task to manage.', capabilities: ['Plan tasks', 'Prepare reminders', 'Daily overview'], detail: 'Orbit would help make the day legible: group related tasks, highlight dependencies and suggest a workable order without treating a plan as fixed when priorities change.', safety: 'The user controls schedules, notifications and any changes to their calendar.', icon: CalendarDays, accent: 'from-[#e8e5ff] to-[#f8f7ff]' },
-  { name: 'Sentinel', code: 'ST-05', category: 'Digital safety', status: 'Planned', description: 'A digital-safety concept that explains unfamiliar links and permissions in plain language, helping people understand the signal before deciding what to do.', capabilities: ['Link checks', 'Permission reviews', 'Safety explanations'], detail: 'Sentinel is centred on clarity rather than alarm: explain the warning signs, show why a permission matters and help someone decide what to do next—without unnecessary data collection.', safety: 'Privacy by design; no covert monitoring, credential collection or hidden tracking.', icon: ShieldCheck, accent: 'from-[#e0f3e9] to-[#f6fbf7]' },
-  { name: 'Studio', code: 'SD-06', category: 'Creative tools', status: 'Planned', description: 'A creative workspace concept that moves an early thought towards a clear brief, a few distinct directions and an editable starting point.', capabilities: ['Idea development', 'Content outlines', 'Creative briefs'], detail: 'Studio would help get past the blank page: clarify the goal, explore different creative routes and prepare editable starting points that remain open to human judgement.', safety: 'Clearly identifies generated drafts and keeps final creative decisions with the user.', icon: WandSparkles, accent: 'from-[#ffe9e0] to-[#fff8f5]' },
-];
-
-function AgentCard({ agent }: { agent: (typeof AGENTS)[number] }) {
-  const [expanded, setExpanded] = useState(false);
-  const Icon = agent.icon;
-  return (
-    <article className="group flex h-full flex-col overflow-y-auto rounded-[1.8rem] border border-white/90 bg-white/95 shadow-[0_32px_100px_-48px_rgba(37,85,125,.42)]">
-      <div className={'relative shrink-0 overflow-hidden bg-gradient-to-br ' + agent.accent + ' p-6 sm:p-8'}>
-        <div aria-hidden className="absolute -right-10 -top-14 h-48 w-48 rounded-full border border-[#8bbce0]/35 transition-transform duration-700 group-hover:scale-110" />
-        <div aria-hidden className="absolute right-7 top-7 h-24 w-24 rounded-full border border-dashed border-[#8bbce0]/45 agent-orbit" />
-        <div className="relative flex items-start justify-between gap-3">
-          <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/90 bg-white/80 text-[#438fc9] shadow-sm"><Icon size={22} /></div>
-          <span className="rounded-full border border-white/90 bg-white/80 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.14em] text-[#5886a9]">{agent.status}</span>
-        </div>
-        <div className="relative mt-8 flex items-end justify-between gap-3">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#6694b5]">{agent.category} <span className="px-1.5 text-[#a4c5dd]">/</span> {agent.code}</p>
-            <h3 className="mt-2 font-display text-4xl font-semibold tracking-[-.06em] text-[#214968]">{agent.name}<span className="text-[#438fc9]">.</span></h3>
-          </div>
-          <span className="mb-1 hidden text-[10px] font-semibold uppercase tracking-[.16em] text-[#7da4c2] sm:block">Focused assistant</span>
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col p-6 sm:p-8">
-        <p className="max-w-2xl text-sm leading-7 text-[#58758d] sm:text-[15px]">{agent.description}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {agent.capabilities.map((capability) => <span key={capability} className="rounded-full border border-[#deebf5] bg-[#f2f8fd] px-3 py-1.5 text-[10px] font-semibold text-[#527b9a]">{capability}</span>)}
-        </div>
-        {expanded && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-5 space-y-4 overflow-hidden border-t border-[#e5eff7] pt-5">
-            <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">The direction</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.detail}</p></div>
-            <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Trust & control</p><p className="mt-2 text-xs leading-6 text-[#58758d]">{agent.safety}</p></div>
-          </motion.div>
-        )}
-        <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-6 inline-flex items-center gap-2 self-start text-xs font-bold text-[#397fb4] transition hover:text-[#214968]">
-          {expanded ? 'Close details' : 'Explore the direction'} <ChevronDown size={14} className={'transition-transform ' + (expanded ? 'rotate-180' : '')} />
-        </button>
-      </div>
-    </article>
-  );
-}
-
-function AgentSlide({ agent, index, count, progress }: { agent: (typeof AGENTS)[number]; index: number; count: number; progress: import('framer-motion').MotionValue<number> }) {
-  const position = useTransform(progress, [0, 1], [0, Math.max(count - 1, 0)]);
-  const distance = useTransform(position, (value) => Math.abs(index - value));
-  const scale = useTransform(distance, [0, 0.8, 1.5], [1, 0.96, 0.88]);
-  const opacity = useTransform(distance, [0, 0.8, 1.5], [1, 0.92, 0.48]);
-  const y = useTransform(distance, [0, 1.5], [0, 14]);
-  return (
-    <motion.div className="flex h-full w-[76vw] shrink-0 items-center justify-center px-3 pb-12 pt-16 sm:px-6" style={{ scale, opacity, y, transformOrigin: 'center center', willChange: 'transform, opacity' }}>
-      <div className="h-[min(690px,76svh)] w-full max-w-[780px]">
-        <AgentCard agent={agent} />
-      </div>
-    </motion.div>
-  );
-}
-
 function SelectedWork() {
-  const [filter, setFilter] = useState('All');
-  const [activeIndex, setActiveIndex] = useState(0);
-  const filters = ['All', 'Concept', 'Planned'];
-  const visibleAgents = AGENTS.filter((agent) => filter === 'All' || agent.status === filter);
-  const railRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: railRef, offset: ['start start', 'end end'] });
-  // Tie the whole rail directly to native scroll progress: no spring lag or
-  // per-frame React state updates. Individual cards derive their depth/fade
-  // from this same motion value.
-  const trackX = useTransform(scrollYProgress, (value) => `${-value * Math.max(visibleAgents.length - 1, 0) * 76}vw`);
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const nextIndex = Math.min(visibleAgents.length - 1, Math.max(0, Math.round(latest * Math.max(visibleAgents.length - 1, 0))));
-    setActiveIndex((current) => current === nextIndex ? current : nextIndex);
-  });
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [filter]);
+  const projectRequest = `mailto:${EMAIL}?subject=Project%20access%20request`;
 
   return (
-    <section id="work" className="relative isolate overflow-clip bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
+    <section id="work" className="relative overflow-hidden bg-[linear-gradient(125deg,#edf7ff_0%,#f8fbff_55%,#e8f4fd_100%)] py-24">
       <div aria-hidden className="pointer-events-none absolute -right-36 top-20 h-80 w-80 rounded-full border border-[#9cc9e8]/30" />
       <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
         <Reveal>
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+          <Eyebrow>Projects &amp; releases</Eyebrow>
+          <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+            <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.05] tracking-[-.065em] text-[#173b5b] sm:text-5xl">
+              Useful work, ready to <span className="text-[#438fc9]">explore.</span>
+            </h2>
+            <p className="max-w-xl text-sm leading-7 text-[#6b8499]">
+              A growing collection of practical projects, tools and experiments. Some releases will be free to use; others will be paid products, with access and pricing made clear before you get them.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid gap-8 border-y border-[#cfe2f1] py-8 md:grid-cols-2 md:gap-12">
+          <Reveal delay={0.04}>
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-[#b9d9ef] bg-white text-[#438fc9]"><Download size={17} /></span>
+              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#438fc9]">Free projects</p>
+            </div>
+            <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-.045em] text-[#214968]">Useful things, freely shared.</h3>
+            <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">
+              Selected tools, starter projects and resources will be available to explore or download at no cost.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-[#b9d9ef] bg-white text-[#438fc9]"><Sparkles size={17} /></span>
+              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#438fc9]">Paid projects</p>
+            </div>
+            <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-.045em] text-[#214968]">More capability, clearly priced.</h3>
+            <p className="mt-3 max-w-lg text-sm leading-7 text-[#6a8195]">
+              Complete products and premium releases may have a one-time price or subscription. You’ll see the price and what’s included before choosing to buy.
+            </p>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.14}>
+          <div className="flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <Eyebrow>Project explorations · 06 directions</Eyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">A system of agents. One clear purpose<span className="text-[#438fc9]">.</span></h2>
+              <h3 className="font-display text-2xl font-semibold tracking-[-.045em] text-[#214968]">Want to get a project?</h3>
+              <p className="mt-2 max-w-xl text-sm leading-7 text-[#6a8195]">
+                Ask about available releases, request access or find out which projects are free and which are paid.
+              </p>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#6b8499]">Each agent starts with a specific kind of friction. Together, they explore how focused assistants could research, organise, create and act—without taking control away from the person using them.</p>
+            <a
+              href={projectRequest}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#244d70] px-6 py-4 text-sm font-semibold text-white shadow-[0_12px_28px_-16px_rgba(36,77,112,.6)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#286b9f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#438fc9]"
+            >
+              <Mail size={16} aria-hidden />
+              Get my projects
+              <ArrowUpRight size={15} aria-hidden />
+            </a>
           </div>
         </Reveal>
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter agents">
-            {filters.map((item) => (
-              <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={'rounded-full border px-4 py-2 text-[11px] font-semibold transition-colors duration-300 ' + (filter === item ? 'border-[#244d70] bg-[#244d70] text-white shadow-md' : 'border-[#cfe2f1] bg-white/80 text-[#5d7d97] hover:border-[#8bbce0]')}>
-                {item}
-              </button>
-            ))}
-          </div>
-          <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#88a5bc]">{visibleAgents.length} of {AGENTS.length} explorations</span>
-        </div>
-      </div>
-
-      <div ref={railRef} className="relative" style={{ height: `${Math.max(visibleAgents.length, 1) * 92}svh` }}>
-        <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ touchAction: 'pan-y' }} aria-label="Scroll through project explorations">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(190,225,248,.48),transparent_58%)]" />
-          <motion.div
-            className="relative flex h-full"
-            style={{ x: trackX, width: `${visibleAgents.length * 76}vw`, backfaceVisibility: 'hidden' }}
-          >
-            {visibleAgents.map((agent, index) => (
-              <AgentSlide key={agent.code} agent={agent} index={index} count={visibleAgents.length} progress={scrollYProgress} />
-            ))}
-          </motion.div>
-          <div className="absolute inset-x-6 bottom-5 z-10 mx-auto flex max-w-6xl items-center gap-4 sm:inset-x-10">
-            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#c9dfef]">
-              <motion.div className="h-full origin-left rounded-full bg-[#438fc9]" style={{ scaleX: scrollYProgress }} />
-            </div>
-            <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[.16em] text-[#7899b3]">{String(Math.min(activeIndex + 1, visibleAgents.length)).padStart(2, '0')} / {String(visibleAgents.length).padStart(2, '0')} <span className="ml-2 hidden sm:inline">· Keep scrolling</span></span>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto mt-12 max-w-6xl px-6 sm:px-10 lg:px-12">
-        <Reveal delay={0.1}>
-          <article className="flex flex-col gap-6 rounded-[1.6rem] border border-[#d6e9f7] bg-white/85 p-7 shadow-[0_20px_70px_-50px_rgba(37,85,125,.35)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#eaf5fd] text-[#438fc9]"><BrainCircuit size={22} /></div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#79a9ca]">Independent exploration · Early concept</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.04em] text-[#214968]">Static Apex</h3>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#6a8195]">An independent experiment in visual identity and intelligent interaction. Its direction is intentionally kept under wraps.</p>
-              </div>
-            </div>
-            <a href="/static-apex" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#244d70] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#286b9f] sm:self-center">View concept <ArrowRight size={14} /></a>
-          </article>
-        </Reveal>
-        <p className="mt-5 max-w-3xl text-[11px] leading-6 text-[#7890a5]">Cortex, Nova, Atlas, Orbit, Sentinel and Studio are concepts at different stages—not a claim that six live products are available. Their descriptions outline intended direction; integrations and capabilities will be identified clearly as they become real.</p>
+        <p className="mt-7 text-[10px] leading-6 text-[#7890a5]">
+          Only released projects will be presented as available. Free and paid access, pricing and requirements will be labelled clearly.
+        </p>
       </div>
     </section>
-  );
-}
-
-function AgentFlow() {
-  const stages = [
-    { icon: MessageCircle, title: 'You give a goal', text: 'Describe the outcome and what must stay in your control.' },
-    { icon: Workflow, title: 'The right agent plans', text: 'The assistant turns the request into a clear, reviewable plan.' },
-    { icon: CheckCircle2, title: 'You review actions', text: 'You can inspect the steps before consequential actions happen.' },
-    { icon: Layers3, title: 'Work gets organised', text: 'The work ends with a result and a readable account of what changed.' },
-  ];
-  return (
-    <section className="px-6 py-20 sm:px-10 lg:px-12"><div className="mx-auto max-w-6xl"><Reveal><Eyebrow>Human-directed automation</Eyebrow><h2 className="font-display text-3xl font-semibold tracking-[-.06em] text-[#173b5b] sm:text-4xl">Intelligent automation with you in control<span className="text-[#438fc9]">.</span></h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b8499]">Automation should remove repetitive effort without hiding responsibility. The useful version makes its plan visible, explains what will change and gives people a clear chance to review consequential actions.</p></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stages.map((stage, index) => { const Icon = stage.icon; return <Reveal key={stage.title} delay={index * .06}><article className="relative h-full rounded-2xl border border-[#d9eaf6] bg-white/85 p-6"><div className="flex items-center justify-between"><span className="font-mono text-xs text-[#9abbd4]">0{index + 1}</span><Icon size={19} className="text-[#438fc9]" /></div><h3 className="mt-7 font-display text-lg font-semibold text-[#214968]">{stage.title}</h3><p className="mt-2 text-xs leading-6 text-[#6a8195]">{stage.text}</p></article></Reveal>; })}</div></div></section>
   );
 }
 
@@ -671,7 +567,6 @@ export default function App() {
             <Hero />
             <FocusSection />
             <SelectedWork />
-            <AgentFlow />
             <BuildProcess />
             <PrinciplesSection />
             <Contact />
